@@ -7,8 +7,9 @@ const DESCRIPTION =
   'Which Claude data visualization skill to use for each job — picking the right chart, publication-quality figures in matplotlib or plotly, dashboards from a CSV, self-contained HTML dashboards, and infographic layouts.';
 
 export const metadata: Metadata = {
-  title: `${TITLE} | Claude Code Playbooks Blog`,
-  description: DESCRIPTION,
+  title: 'Claude Dataviz Skills: Best Data Visualization Skills',
+  description:
+    'Which Claude data visualization (dataviz) skill to use: picking the right chart, matplotlib or plotly figures, dashboards from a CSV, and infographics.',
   alternates: { canonical: '/blog/claude-dataviz-skills' },
   openGraph: {
     title: TITLE,

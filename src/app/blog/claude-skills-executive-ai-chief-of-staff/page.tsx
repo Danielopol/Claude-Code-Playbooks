@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { BlogPostLayout } from '@/components/BlogPostLayout';
 
 export const metadata: Metadata = {
-  title: 'Claude as Your AI Chief of Staff: Skills and a Copy-Paste Prompt for Executives | Claude Code Playbooks Blog',
-  description: 'How executives use Claude Skills to build an AI chief of staff — daily briefings, priority management, decision frameworks, and strategic advisory. Your inbox is 6 apps. Your priorities live in your head. Claude Skills unify both.',
+  title: 'Claude Chief of Staff Skills + Copy-Paste Prompt',
+  description: 'Claude Skills that turn Claude into an AI chief of staff for executives: daily briefings, priority management, decision frameworks, plus a copy-paste prompt.',
   alternates: { canonical: '/blog/claude-skills-executive-ai-chief-of-staff' },
   openGraph: {
     title: 'Claude as Your AI Chief of Staff: Skills and a Copy-Paste Prompt for Executives',

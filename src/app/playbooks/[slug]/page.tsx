@@ -117,25 +117,28 @@ export async function generateMetadata({ params }: PlaybookPageProps): Promise<M
     return { title: 'Playbook Not Found' };
   }
 
+  const seoTitle = playbook.seoTitle ?? playbook.title;
+  const seoDescription = playbook.seoDescription ?? playbook.description;
+
   return {
-    title: `${playbook.title} | Claude Code Playbooks`,
-    description: playbook.description,
+    title: `${seoTitle} | Claude Code Playbooks`,
+    description: seoDescription,
     alternates: {
       canonical: `/playbooks/${slug}`,
     },
     // follow stays on so crawlers still pass through to the related playbooks.
     ...(playbook.noindex && { robots: { index: false, follow: true } }),
     openGraph: {
-      title: playbook.title,
-      description: playbook.description,
+      title: seoTitle,
+      description: seoDescription,
       url: `https://www.claudecodehq.com/playbooks/${slug}`,
       type: 'article',
       images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: playbook.title,
-      description: playbook.description,
+      title: seoTitle,
+      description: seoDescription,
       images: ['https://www.claudecodehq.com/og-image.jpg'],
     },
   };

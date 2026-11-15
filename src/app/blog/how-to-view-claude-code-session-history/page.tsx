@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { BlogPostLayout } from '@/components/BlogPostLayout';
 
 export const metadata: Metadata = {
-  title: 'Claude Code: List & Resume Past Sessions (Commands + History Location) | Claude Code Playbooks Blog',
-  description: 'Run claude --resume to list and reopen past Claude Code sessions, or claude --continue to jump back into the last one. Plus where session history is stored (~/.claude/projects), how to search it, and how to recover lost code.',
+  title: 'Claude Code: List & Resume Previous Sessions + History',
+  description: 'Run claude --resume to list and reopen previous Claude Code sessions, or claude --continue for the last one. Plus where history lives (~/.claude/projects).',
   alternates: { canonical: '/blog/how-to-view-claude-code-session-history' },
   openGraph: {
     title: 'Claude Code: List & Resume Past Sessions (Commands + History Location)',

@@ -434,13 +434,6 @@ const parsed = JSON.parse(raw);`}
           <p className="font-semibold text-foreground mb-1">n8n Workflow Playbook</p>
           <p className="text-sm text-muted-foreground">Copy-paste Claude Code instructions for building and debugging n8n automations end-to-end.</p>
         </Link>
-        <Link
-          href="/playbooks/api-integration"
-          className="block p-4 bg-[#161b22] border border-[#30363d] rounded-lg hover:border-[#22d3ee] transition-colors"
-        >
-          <p className="font-semibold text-foreground mb-1">API Integration Playbook</p>
-          <p className="text-sm text-muted-foreground">Wire Claude into any REST API — auth, retries, pagination, and response mapping.</p>
-        </Link>
       </div>
       <p>
         If you want to go further with Claude in agentic pipelines — tool use, multi-step reasoning,

@@ -1,6 +1,6 @@
 ---
 title: "Changelog Generator"
-description: "Generate release notes from git commits, updates, or feature lists"
+description: "Turn git commits, diffs or feature lists into a Keep a Changelog file and plain-language release notes, grouped into Added, Changed, Fixed and Security."
 seoHook: "Nobody on your team writes release notes because it means reading through 200 git commits and turning cryptic messages like 'fix stuff' into something users actually understand. So your changelog is 6 months behind."
 targetAudience: "engineering leads managing releases, DevOps engineers automating deployment pipelines, product managers communicating updates to users, open source maintainers, developer advocates documenting features"
 exampleUseCase: "\"Generate release notes for v2.4.0 from our last 200 commits\" → Categorized changelog (features, fixes, breaking changes) with user-friendly descriptions, contributor credits, and migration notes for breaking changes"
@@ -62,6 +62,37 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 ```
+
+## Two Formats From the Same Changes
+
+The template produces two outputs, because developers and customers want different things:
+
+| Format | For | What it looks like |
+|--------|-----|--------------------|
+| Keep a Changelog | Developers and your `CHANGELOG.md` | Version headings with dates, and changes grouped into Added, Changed, Deprecated, Removed, Fixed and Security |
+| Release notes | Customers and announcement posts | A "What's New" page with plain-language feature highlights, improvements and fixes, without commit jargon |
+
+## Example: From Commits to a Changelog Entry
+
+Give Claude conventional commits like these:
+
+```
+feat: add dark mode support
+fix: resolve login timeout issue
+docs: update API documentation
+```
+
+It returns an entry such as:
+
+```markdown
+## [2.1.0] - 2026-01-29
+### Added
+- Dark mode support across all pages
+### Fixed
+- Login timeout issue on slow connections
+```
+
+Test and chore commits count as internal and stay out of the public changelog, and security fixes get their own section.
 
 ## Best Practices
 

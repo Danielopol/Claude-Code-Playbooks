@@ -173,6 +173,8 @@ export async function getPlaybookSource(slug: string): Promise<Playbook | null> 
     createdAt: frontmatter.createdAt,
     updatedAt: frontmatter.updatedAt,
     noindex: frontmatter.noindex === true,
+    seoTitle: frontmatter.seoTitle,
+    seoDescription: frontmatter.seoDescription,
     content,
     claudeMdTemplate,
   };

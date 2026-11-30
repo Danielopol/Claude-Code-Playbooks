@@ -52,6 +52,8 @@ export interface Playbook {
   createdAt: string;
   updatedAt?: string;
   noindex?: boolean;
+  seoTitle?: string;
+  seoDescription?: string;
   content: string;
   claudeMdTemplate?: string;
 }
@@ -83,4 +85,12 @@ export interface PlaybookFrontmatter {
    * "Claude Code Playbooks".
    */
   ownWork?: boolean;
+  /**
+   * Search-result overrides. When set, they replace title/description in the
+   * <title>, meta description and social tags only; the page H1, cards and
+   * plugin catalog keep using title/description. Keep seoTitle <= ~45 chars
+   * (the " | Claude Code Playbooks" suffix is added) and seoDescription <= ~155.
+   */
+  seoTitle?: string;
+  seoDescription?: string;
 }

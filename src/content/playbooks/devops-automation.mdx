@@ -1,6 +1,6 @@
 ---
 title: "DevOps Automation Assistant"
-description: "DevOps and IT Ops automation - CI/CD, monitoring, incident management, and infrastructure workflows"
+description: "Automate CI/CD notifications, deployment pipelines with rollback, alert routing by severity, incident response and postmortems, and scheduled maintenance."
 seoHook: "Your CI pipeline broke at 2 AM, the monitoring alert went to a dead Slack channel, and the incident runbook is a Google Doc from 2023 that nobody updated. DevOps shouldn't mean firefighting the same problems every sprint."
 targetAudience: "DevOps engineers automating repetitive infrastructure tasks, SREs building incident response workflows, platform engineers setting up CI/CD pipelines, engineering managers reducing operational toil, solo developers who are also their own ops team"
 exampleUseCase: "\"Set up automated incident response for our production services\" → n8n-based workflow that monitors health endpoints, creates incident tickets, pages on-call via PagerDuty, and posts status updates to Slack — triggered automatically on failure"
@@ -40,3 +40,30 @@ mv ~/Downloads/CLAUDE.md ~/Documents/DevopsAutomation/
 cd ~/Documents/DevopsAutomation
 claude
 ```
+
+## What You Can Ask Claude
+
+- "Set up Slack notifications for GitHub pushes, new pull requests and failed builds"
+- "Design a build → staging → production pipeline with manual approval and automatic rollback"
+- "Route alerts by severity: critical to PagerDuty and SMS, low to a logging channel"
+- "Write an incident response runbook and a postmortem template"
+- "Automate certificate renewal, weekly patching and backup checks"
+
+## What the Template Covers
+
+| Area | What you get |
+|------|--------------|
+| CI/CD notifications | Push, pull request and workflow-result messages for Slack, with reviewers assigned from CODEOWNERS |
+| Deployment pipeline | Build, staging and production stages, a manual approval gate, backups before release, smoke tests, and rollback that opens an incident |
+| Alert routing | Alerts from Prometheus, Datadog, CloudWatch and New Relic routed by severity, with response times and escalation, and team routing by service |
+| Alert templates | Messages for high CPU, critical memory, full disks, error-rate spikes and high latency |
+| Incident management | Automatic severity, incident channels, paging, regular status updates, and resolution steps that schedule a postmortem |
+| Postmortems | Summary, timeline, root cause, impact, action items and lessons learned |
+| Infrastructure | Server provisioning with Terraform and Ansible, plus scheduled certificate renewal, patching, log rotation and backup verification |
+| Kubernetes | Image-triggered deployments, CPU-based scaling and automatic rollback when health checks fail |
+
+## Example Output
+
+Ask "Set up deployment notifications for GitHub Actions" and Claude returns a workflow triggered by GitHub's `workflow_run` webhook, with three Slack message formats (deployment started, successful and failed). Each includes the branch, commit, duration and links to the logs, and failures mention the on-call engineer.
+
+The template's examples are built on n8n's IT Ops workflow templates, but the same structure works with GitHub Actions, GitLab CI or any automation tool you already use.

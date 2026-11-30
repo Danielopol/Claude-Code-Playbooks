@@ -1,6 +1,6 @@
 ---
 title: "Smart File Organizer"
-description: "Organize and rename files based on content analysis"
+description: "Rename and sort messy files by what's inside them: date-first naming rules, ready-made folder structures, duplicate detection and a before/after move plan."
 seoHook: "Your files are named IMG_4023.jpg, Document(1).pdf, and final_FINAL_v3_USE_THIS.docx. You can't find anything without searching, and searching doesn't work because nothing is named sensibly. Your folder structure was 'temporary' three years ago."
 targetAudience: "anyone with thousands of poorly named files, photographers organizing years of photos, professionals reorganizing project archives, teams standardizing shared drive structures, people migrating files between systems who want clean organization"
 exampleUseCase: "\"Organize my project files into a sensible structure\" → Files analyzed by content and metadata, renamed with consistent conventions (date-project-description), sorted into logical folders, and a before/after report showing what moved where"
@@ -48,6 +48,35 @@ claude
 ### Analyze Files
 
 ### Organize
+
+## Naming Conventions
+
+The template uses date-first names, so files sort chronologically in any folder:
+
+| File type | Pattern | Example |
+|-----------|---------|---------|
+| Documents | Date_Category_Description_v1 | `2026-01-29_Contract_ClientName_NDA_v1.pdf` |
+| Images | Date_Event_Description_NNN | `2026-01-29_ProductLaunch_HeroImage_001.png` |
+| Invoices and receipts | Date_Vendor_Amount_InvoiceNumber | `2026-01-29_Adobe_149.99_INV-12345.pdf` |
+| Meeting notes | Date_MeetingType_Topic | `2026-01-29_TeamSync_Q1Planning.md` |
+
+Names use underscores or hyphens instead of spaces, include the client or project, and carry a version number when a file goes through drafts.
+
+## Folder Structures
+
+Claude can start from one of three layouts and adapt it to your files:
+
+- **Personal documents:** Admin (finance, insurance, legal), Work, Personal and a yearly Archive
+- **Project-based:** numbered stages from Planning and Design through Development, Deliverables and Admin
+- **Client or vendor:** one folder per client with Contracts, Projects, Invoices, Communications and Assets
+
+## Duplicates and Automation Rules
+
+Claude reports exact duplicates with where each copy lives and how much space you'd recover, and lists near-duplicates such as `report_v1` and `report_v2` with what differs. You can also set rules that run every time, for example:
+
+- PDFs containing "Invoice" go to Finance/Invoices/Year/Month and are renamed with date, vendor and amount
+- Screenshots go into monthly folders with a timestamp name
+- Downloads older than 30 days are archived, sorted or flagged for deletion
 
 ## Output Format
 

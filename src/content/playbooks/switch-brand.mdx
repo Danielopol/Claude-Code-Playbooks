@@ -1,9 +1,9 @@
 ---
-title: "Switch Brand"
-description: "Switch active brand profile."
-seoHook: "Marketing teams lose hours to ad-hoc, inconsistent switch brand work — Switch active brand profile. Use when: changing brand context in multi-client or agency workflows. This playbook turns the process into a repeatable, brand-aware workflow."
+title: "Switch Brand Profile for Multi-Client Marketing"
+description: "Switch the active brand profile in the Digital Marketing Pro plugin so every later output uses that client's voice, compliance rules and business context."
+seoHook: "Agencies juggling several clients risk the worst kind of mistake: a campaign written in one client's voice, or under another client's compliance rules."
 targetAudience: "digital marketers, marketing managers, growth marketers"
-exampleUseCase: "\"Run /switch-brand for our brand\" → Switch Brand workflow output with brand context, structured inputs captured, process steps executed, and a complete deliverable ready for review."
+exampleUseCase: "\"Switch to the Acme brand\" → A list of configured brands with the active one marked, the switch to Acme, and a confirmation of its industry, business model and primary channel"
 category: "marketing-content"
 difficulty: "intermediate"
 timeToSetup: "15 minutes"
@@ -15,7 +15,7 @@ createdAt: "2026-04-14"
 
 ## What This Does
 
-Switch active brand profile.
+Agencies and consultants who run several brands through the Digital Marketing Pro plugin keep one profile per client: voice, compliance rules, industry and channels. This workflow lists the configured brands, switches the active one, and confirms the switch, so every later command (content, campaigns, reports) uses the right client's context.
 
 ---
 
@@ -37,7 +37,8 @@ Open the folder in Claude Code and describe your goal. Claude will prompt you fo
 
 ## Inputs You'll Need
 
-Claude will prompt for the brand context, objective, and any asset references needed to produce the deliverable.
+- **Brand to switch to**: pick it from the list of configured brands, or give its slug
+- **At least one configured brand profile**: create one with the plugin's brand setup command first if the list is empty
 
 ## How It Works
 
@@ -63,4 +64,7 @@ After switching, confirm:
 
 ## What You Get
 
-A complete, brand-aligned deliverable ready to review, share, or hand off to execution.
+- The list of configured brands, with the active one marked
+- The newly active brand's name and slug
+- Its key profile details: industry, business model and primary channel
+- A reminder that all marketing outputs now use that brand's voice, compliance rules and context

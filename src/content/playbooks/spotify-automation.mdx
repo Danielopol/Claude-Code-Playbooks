@@ -1,6 +1,6 @@
 ---
 title: "Spotify Integration & Analytics"
-description: "Automate Spotify music playback, playlist management, and audio analysis workflows"
+description: "Control Spotify playback, build smart playlists filtered by energy, tempo and mood, and get recommendations from audio features through the Spotify Web API."
 seoHook: "Managing Spotify playlists, analyzing listening trends, and integrating music data into your workflows requires repetitive API calls and manual curation. This playbook automates Spotify playback control, playlist management, audio feature analysis, and listening analytics."
 targetAudience: "music curators automating playlist creation and management based on audio features, podcast producers integrating Spotify analytics into their production workflow, music data analysts studying listening patterns and audio feature trends, content creators building mood-based or activity-based playlist generators, developers integrating Spotify data into music recommendation or fitness applications"
 exampleUseCase: "\"Create an automated workout playlist based on BPM and energy levels\" → Spotify pipeline: Spotify API authentication and library scanning, audio feature analysis (tempo, energy, danceability) across saved tracks, automated playlist creation filtering by BPM range and energy threshold, track ordering for warm-up to peak intensity progression, and listening analytics dashboard showing playlist performance"
@@ -42,6 +42,40 @@ claude
 ```
 
 ---
+
+## What You Can Ask Claude
+
+- "Create a workout playlist of tracks above 120 BPM with high energy"
+- "Make me a fresh daily mix every morning based on what I played recently"
+- "Find songs similar to these two tracks but calmer"
+- "Analyze the mood of my saved tracks"
+
+## What the Template Covers
+
+| Capability | What it does |
+|------------|--------------|
+| Playback control | Play, pause, skip, volume, shuffle, repeat, seek and moving playback to another device |
+| Playlist management | Create playlists, add tracks, and build smart playlists from criteria like energy, tempo and genre that refresh on a schedule |
+| Music discovery | Recommendations seeded by tracks, artists or genres, tuned with target energy, danceability and mood (valence) |
+| Audio analysis | Spotify's audio features for each track: acousticness, danceability, energy, instrumentalness, liveness, loudness, speechiness, tempo, valence, key and mode |
+| Workflows | A daily mix generator and a party mode that plays high-energy recommendations with crossfade |
+
+## Example: A Smart Workout Playlist
+
+The template describes a smart playlist as a set of rules:
+
+```yaml
+smart_playlist:
+  name: "Workout Mix"
+  criteria:
+    energy: "> 0.8"
+    tempo: "> 120"
+    genres: ["electronic", "pop"]
+  limit: 50
+  refresh: weekly
+```
+
+Claude turns this into Spotify Web API calls: it searches your library or gets recommendations, filters by audio features, then creates the playlist and adds the matching tracks. You need a Spotify developer app and the playlist and playback scopes it asks for.
 
 ## Best Practices
 

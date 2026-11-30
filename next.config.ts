@@ -48,6 +48,8 @@ const nextConfig: NextConfig = {
         ['recipe-research-synthesizer', 'research-synthesizer'],
         ['lead-research', 'lead-research-assistant'],
         ['recipe-meeting-notes-actions', 'meeting-notes-to-actions'],
+        // Same source file (andreolf ship_blog.md); the blog links to blog-post-writer.
+        ['ship-blog-post', 'blog-post-writer'],
       ].map(([from, to]) => ({
         source: `/playbooks/${from}`,
         destination: `/playbooks/${to}`,

@@ -19,6 +19,7 @@ npm run deploy     # Manual cf:build + deploy (needs `npx wrangler login`); norm
 
 ### Hosting (Cloudflare Workers via OpenNext)
 - Config: `wrangler.jsonc`, `open-next.config.ts`. ISR cache in R2 (`claude-code-playbooks-opennext-cache`), revalidation queue in a Durable Object
+- `enableCacheInterception` (`open-next.config.ts`) answers cached pages before the Next.js server loads, which is most of the Worker's CPU time. Cache hits show `x-opennext-cache: HIT`. Home and `/playbooks` read `searchParams`, so they still render on every request. Each deploy starts a fresh page cache, so batch deploys when you can
 - A Worker has no project filesystem. `src/lib/playbooks.ts` reads MDX/templates from disk when it can, else through the ASSETS binding: templates from `/templates/`, MDX from `/_content/` (copied by `scripts/cloudflare-assets.mjs`, 404'd for the public by `src/middleware.ts`). Don't add new runtime `fs` reads elsewhere
 - `next.config.ts` `headers()` don't reach static assets; static-path headers live in `public/_headers`
 - Analytics: PostHog (`src/components/PostHogInit.tsx`, `track` from `src/lib/analytics.ts`, `trackServer` for server events). Needs `NEXT_PUBLIC_POSTHOG_KEY` at build time. Production builds send browser events through `/ingest` (reverse proxy to PostHog EU in `cloudflare-worker.ts`, the Worker entry that wraps OpenNext) so ad blockers don't drop them

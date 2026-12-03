@@ -94,6 +94,7 @@ export function AdvertiseForm() {
           <option value="tool-listing">Tool Listing</option>
           <option value="category">Category Sponsor</option>
           <option value="site-wide">Site-wide Sponsor</option>
+          <option value="sponsored-article">Sponsored Article</option>
           <option value="not-sure">Not sure yet</option>
         </select>
       </div>

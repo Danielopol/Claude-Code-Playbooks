@@ -14,13 +14,13 @@ export const revalidate = 1800;
 
 export const metadata: Metadata = {
   title: 'Advertise | Claude Code Playbooks',
-  description: 'Put your tool in front of professionals who use Claude to get real work done. Tool listings, category sponsorships and site-wide placements — clearly labeled, reviewed for fit.',
+  description: 'Put your tool in front of professionals who use Claude to get real work done. Tool listings, category and site-wide sponsorships and sponsored articles — clearly labeled, reviewed for fit.',
   alternates: {
     canonical: '/advertise',
   },
   openGraph: {
     title: 'Advertise | Claude Code Playbooks',
-    description: 'Tool listings, category sponsorships and site-wide placements on Claude Code Playbooks.',
+    description: 'Tool listings, category and site-wide sponsorships and sponsored articles on Claude Code Playbooks.',
     url: 'https://www.claudecodehq.com/advertise',
     type: 'website',
     images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Advertise | Claude Code Playbooks',
-    description: 'Tool listings, category sponsorships and site-wide placements on Claude Code Playbooks.',
+    description: 'Tool listings, category and site-wide sponsorships and sponsored articles on Claude Code Playbooks.',
     images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
@@ -125,6 +125,20 @@ function getPlacements(pageviews: string): {
       ],
       featured: true,
     },
+    {
+      name: 'Sponsored Article',
+      price: '$350',
+      term: 'one-time · prepaid',
+      blurb: 'One clearly labeled article about your product.',
+      includes: [
+        'Labeled Sponsored at the top, with rel="sponsored" on paid links',
+        'If we haven’t tried the product ourselves, the article says so',
+        'We write it. If you send a draft, we edit it heavily, at the same price',
+        'No promised verdict, ranking or SEO value',
+        'At most two sponsored articles a month',
+        'Publish date agreed before you pay; full refund if we decide not to publish',
+      ],
+    },
   ];
 }
 
@@ -132,12 +146,13 @@ const STEPS = [
   { title: 'Apply', body: 'Tell us about your tool. Takes two minutes.' },
   { title: 'We review fit', body: 'We reply within 3 business days, yes or no.' },
   { title: 'You pay', body: 'If it’s a match, we send a payment link.' },
-  { title: 'You go live', body: 'Within 5 business days of payment.' },
+  { title: 'You go live', body: 'Within 5 business days of payment. Articles on the date we agreed.' },
 ];
 
 const RULES = [
   'Every paid placement is labeled Sponsored.',
-  'Sponsored links carry rel="sponsored". We don’t sell dofollow links, guest posts or link insertions.',
+  'Sponsored links carry rel="sponsored". We don’t sell dofollow links or link insertions.',
+  'We keep editorial control of sponsored articles and can turn down any topic or draft. We don’t add paid mentions to existing playbooks or guides.',
   'Payment never changes which playbooks we publish, how we describe them, or where they rank on the site.',
   'We review every application and turn down tools that aren’t a fit for our readers. You only pay after approval.',
   'Sponsor copy can’t claim or imply endorsement by Anthropic. This site is independent and not affiliated with Anthropic.',
@@ -257,7 +272,7 @@ export default async function AdvertisePage() {
             Browse the tools directory &rarr;
           </Link>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2">
           {placements.map((p) => (
             <div
               key={p.name}

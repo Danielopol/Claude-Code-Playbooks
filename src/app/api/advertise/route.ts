@@ -17,6 +17,7 @@ const PLACEMENTS: Record<string, string> = {
   'tool-listing': 'Tool Listing',
   category: 'Category Sponsor',
   'site-wide': 'Site-wide Sponsor',
+  'sponsored-article': 'Sponsored Article',
   'not-sure': 'Not sure yet',
 };
 

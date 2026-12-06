@@ -1,6 +1,6 @@
 'use client';
 
-import { track } from '@vercel/analytics';
+import { track } from '@/lib/analytics';
 import { ArrowRight } from 'lucide-react';
 import { housePromoHref, type PromoCopy } from '@/lib/house-promo';
 import { cn } from '@/lib/utils';

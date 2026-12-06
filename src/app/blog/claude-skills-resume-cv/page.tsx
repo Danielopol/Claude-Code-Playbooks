@@ -41,6 +41,8 @@ function H2({ children }: { children: React.ReactNode }) {
     </h2>
   );
 }
+// Lets BlogPostLayout place the inline cards between sections.
+H2.blogHeading = true;
 
 function Prompt({ children }: { children: React.ReactNode }) {
   return (

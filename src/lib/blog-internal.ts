@@ -10,6 +10,21 @@ import { BlogPost } from '@/types/blog';
  */
 export const internalBlogPosts: BlogPost[] = [
   {
+    id: 'practice-ai-skills-at-work',
+    slug: 'practice-ai-skills-at-work',
+    title: 'How to Get Better at AI at Work: 7 Ten-Minute Drills for Office Workers',
+    description: 'Reading about AI does not make you better at it. Seven short drills you can run in ChatGPT, Claude, Gemini or Copilot this week: fixing a vague prompt, catching invented facts, turning meetings into actions, spotting hidden instructions and deciding what not to hand over, each with a way to grade yourself.',
+    category: 'guide',
+    difficulty: 'basic',
+    readingTime: '11 min read',
+    featured: true,
+    thumbnailType: 'default',
+    thumbnailTitle: 'AI Skills Drills',
+    tags: ['ai skills for office workers', 'how to get better at ai', 'practice ai at work', 'ai training for employees', 'prompt practice', 'ai literacy', 'chatgpt claude copilot'],
+    createdAt: '2026-12-06',
+    author: 'Claude Code Playbooks',
+  },
+  {
     id: 'breaking-into-private-equity-investment-banking-ai-toolkit',
     slug: 'breaking-into-private-equity-investment-banking-ai-toolkit',
     title: 'Breaking Into PE or IB: The AI-Native Analyst Toolkit',

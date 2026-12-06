@@ -31,7 +31,7 @@ const RULES: [RegExp, string, TopicId][] = [
   [/mental-wellness/, 'mental wellness', 'health-wellness'],
   [/legal|contract-review|compliance/, 'legal professionals', 'legal'],
   [/executive/, 'busy professionals', 'consulting-strategy'],
-  [/meetings|calendar|inbox-zero/, 'busy professionals', 'productivity'],
+  [/meetings|calendar|inbox-zero|practice-ai-skills/, 'busy professionals', 'productivity'],
   [/for-writers|authors|editorial|write-like-a-human|newsletter/, 'writers', 'writing-content'],
   [/designers|creative-directors|design-to-code|ux-research/, 'designers', 'writing-content'],
   [/data-analysts|excel|reports|csv/, 'data analysts', 'consulting-strategy'],

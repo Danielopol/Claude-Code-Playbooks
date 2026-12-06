@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CheckCircle2, Monitor, Terminal, Star, ArrowLeft, AlertTriangle, Info, Sparkles } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { HousePromo } from '@/components/HousePromo';
+import { GETTING_STARTED_PROMO, isHousePromoActive } from '@/lib/house-promo';
 
 export const metadata: Metadata = {
   title: 'Getting Started | Claude Code Playbooks',
@@ -385,6 +387,10 @@ export default function GettingStartedPage() {
               </div>
             </StepCard>
           </div>
+
+          {isHousePromoActive() && (
+            <HousePromo placement="getting-started" className="mt-10" {...GETTING_STARTED_PROMO} />
+          )}
         </section>
 
         {/* Back to playbooks */}

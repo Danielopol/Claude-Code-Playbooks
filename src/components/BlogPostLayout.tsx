@@ -4,6 +4,8 @@ import { ArrowLeft, Clock, Calendar, User } from 'lucide-react';
 import { BlogCategory, BlogDifficulty } from '@/types/blog';
 import { Newsletter } from '@/components/Newsletter';
 import { SponsorStack } from '@/components/SponsorStack';
+import { HousePromo } from '@/components/HousePromo';
+import { getBlogPromo } from '@/lib/house-promo';
 import { getBlogNewsletterCopy, getBlogTopics } from '@/lib/blog-audience';
 
 /*
@@ -11,16 +13,33 @@ import { getBlogNewsletterCopy, getBlogTopics } from '@/lib/blog-audience';
  * the intro and first section, where a reader has had enough value to say yes
  * but most have not bounced yet. With ~72% bounce, the footer form alone was
  * seen by almost nobody. Posts without two top-level h2s get it at the end.
+ *
+ * The house promo (our own products, see lib/house-promo.ts) goes before the
+ * fourth h2, two sections after the signup so the two never sit together.
+ * Shorter posts get it at the end.
  */
-function withInlineSignup(children: ReactNode, signup: ReactNode): ReactNode[] {
-  const nodes = Children.toArray(children);
-  let headingsSeen = 0;
-  const index = nodes.findIndex(
-    (node) => isValidElement(node) && node.type === 'h2' && ++headingsSeen === 2
-  );
+/** A plain <h2>, or a post's own heading component marked with `H2.blogHeading = true`. */
+function isTopLevelHeading(node: ReactNode): boolean {
+  if (!isValidElement(node)) return false;
+  if (node.type === 'h2') return true;
+  return typeof node.type === 'function' && (node.type as { blogHeading?: boolean }).blogHeading === true;
+}
 
-  if (index === -1) return [...nodes, signup];
-  return [...nodes.slice(0, index), signup, ...nodes.slice(index)];
+function withInlineCards(children: ReactNode, signup: ReactNode, promo: ReactNode): ReactNode[] {
+  const nodes = Children.toArray(children);
+  const h2Indexes = nodes.flatMap((node, i) => (isTopLevelHeading(node) ? [i] : []));
+  const signupAt = h2Indexes[1] ?? nodes.length;
+  const promoAt = h2Indexes[3] ?? nodes.length;
+
+  const out: ReactNode[] = [];
+  nodes.forEach((node, i) => {
+    if (i === signupAt) out.push(signup);
+    if (promo && i === promoAt) out.push(promo);
+    out.push(node);
+  });
+  if (signupAt === nodes.length) out.push(signup);
+  if (promo && promoAt === nodes.length) out.push(promo);
+  return out;
 }
 
 function getCategoryLabel(category: BlogCategory): string {
@@ -84,6 +103,7 @@ export function BlogPostLayout({
   slug,
   children,
 }: BlogPostLayoutProps) {
+  const promo = getBlogPromo(slug);
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -207,7 +227,7 @@ export function BlogPostLayout({
 
           {/* Article body — written as JSX in each page */}
           <div className="space-y-6 text-muted-foreground leading-relaxed">
-            {withInlineSignup(
+            {withInlineCards(
               children,
               <Newsletter
                 key="inline-signup"
@@ -215,7 +235,8 @@ export function BlogPostLayout({
                 source={`blog:${slug}`}
                 className="!my-10"
                 {...getBlogNewsletterCopy(slug)}
-              />
+              />,
+              promo && <HousePromo key="house-promo" placement={`blog:${slug}`} className="!my-10" {...promo} />
             )}
           </div>
 

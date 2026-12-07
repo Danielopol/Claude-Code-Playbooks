@@ -1,0 +1,106 @@
+---
+title: "/jury: Score Any Website Like an Awards Jury"
+description: "A blind critic that never sees your code scores a site on Design, Usability, Creativity and Content from real-browser screenshots and measurements, then hands back a ranked fix list"
+seoHook: "When you built the site, you can't judge it: you see what you meant, not what's on screen. /jury screenshots every page type on desktop, a throttled phone and reduced motion, measures speed and accessibility, and gives the evidence to a fresh critic that knows nothing about your intent."
+targetAudience: "designers and developers polishing a portfolio, agencies doing design QA before launch, founders comparing their landing page with a competitor's, anyone building a site with AI who wants an outside opinion, people aiming for Awwwards Site of the Day"
+exampleUseCase: "\"/jury https://my-studio.com\" → screenshots of every page type at 1440 and on a throttled 390 phone, LCP, CLS, FPS and axe results, a score card with Design, Usability, Creativity and Content scores (each citing a screenshot), a jury estimate and band, and fixes ranked by how much score they'd gain"
+category: "developer-tools"
+difficulty: "intermediate"
+timeToSetup: "10 minutes"
+author: "juliobsz"
+sourceUrl: "https://github.com/juliobsz/skills"
+tags: ["design-review", "web-design", "awwwards", "accessibility", "performance", "qa", "skill"]
+createdAt: "2026-12-07"
+---
+
+## What This Does
+
+`/jury` scores a website the way an Awwwards jury would, from evidence alone:
+
+1. **Evidence.** It screenshots one page of every type (home, each top-level page, one item per collection, the 404) on desktop at 1440, on a phone at 390 throttled to a mid-range device, under reduced motion and with keyboard focus. It captures hover pairs, idle motion and page transitions, and measures LCP, CLS, FPS and axe accessibility. A separate audit checks SEO, metadata, page weight, placeholder copy and AI-copy tells.
+2. **A blind critic.** A fresh subagent gets only the screenshots, the audit and the rubric. It never sees your code, design notes or pitch, so it scores what's on screen rather than what you meant.
+3. **A score card.** Design (40%), Usability (30%), Creativity (20%) and Content (10%), plus six developer areas. Every score cites a screenshot or a report field, and the card ends with fixes ranked by how much score each would gain.
+
+It works on any site: yours, a competitor's, or one Claude just built. It is not affiliated with Awwwards. The criteria and weights are Awwwards' public ones, and every score is an estimate.
+
+---
+
+## Quick Start
+
+### Step 1: Install the Skill
+
+```bash
+npx skills add juliobsz/skills -g --skill jury
+```
+
+Or, inside Claude Code:
+
+```
+/plugin install jury --marketplace juliobsz/skills
+```
+
+Use one method, not both, or the skill appears twice. Start a new session afterwards.
+
+### Step 2: Set Up the Browser Tools
+
+The scripts need Node.js 20+, Playwright and axe-core. To keep them out of the project you're reviewing, install them once into a cache folder:
+
+```bash
+mkdir -p ~/.cache/jury && cd ~/.cache/jury && npm init -y > /dev/null && npm i -D playwright axe-core
+npx playwright install chromium
+```
+
+### Step 3: Add the Template
+
+Click **Download** above and save it as `CLAUDE.md` in the folder you'll work from, or append it to an existing one.
+
+### Step 4: Score a Site
+
+```
+/jury https://your-site.com
+/jury score this project
+/jury https://mine.com vs https://theirs.com
+```
+
+The score card is saved to `.jury/<host>/scorecard.md`, next to every screenshot and report behind it.
+
+---
+
+## How the Score Card Reads
+
+| Line | What it means |
+|---|---|
+| **Critic overall** | 0.4 Design + 0.3 Usability + 0.2 Creativity + 0.1 Content, on the critic's strict scale |
+| **Jury estimate** | Critic overall + about 1.1. The author ran the critic blind on two October 2026 Sites of the Day: it scored 6.15 and 6.10 where the jury gave 7.28 and 7.24 |
+| **Band** | Below Honorable Mention (under 6.5), Honorable Mention range (6.5 to 7.1), Site of the Day range (7.2 and up) |
+| **Developer areas** | Semantics/SEO, Animations/Transitions, Accessibility, WPO, Responsive, Markup/Meta-data. No jury estimate here: the critic is much stricter than juries on accessibility, SEO and phone performance |
+
+---
+
+## Tips & Best Practices
+
+- **Score the production build, never the dev server.** Given a local project, `/jury` builds it and serves the output; dev overlays and unminified JS wreck the performance numbers.
+- **Use a fresh critic for every re-score.** After fixing, run it again with a new critic that never sees the old card, or it anchors on the old numbers.
+- **Don't explain the idea first.** Tell Claude what the site is meant to say only after the score is in. If the critic's one-sentence reading doesn't match, the site isn't saying it, and that becomes the first Creativity fix.
+- **If Claude built the site in the same chat,** let it use a subagent for the critic. A self-score from the builder isn't blind, and the card says so.
+- **Read the strict scores as a to-do list.** The critic is harder than a real jury on accessibility and speed on purpose. Those fixes are real even where a jury would let them slide.
+
+---
+
+## Limitations
+
+- It judges stills and measurements. How motion feels, and sound, stay out of the score.
+- It needs a page it can reach. Anything behind a login can't be scored; give it a local build instead.
+- The jury estimate rests on two sites, both winners. How it holds for weaker sites isn't measured yet.
+- Crawls stay light (40 pages for the audit, 8 page types for screenshots). Don't raise those limits on a site you don't own.
+- If Playwright is missing from the cache folder, the scripts can't take screenshots. Without axe-core installed locally, they fetch a hash-pinned copy from jsDelivr, or skip the accessibility pass if it doesn't match.
+
+---
+
+## What It Runs on Your Machine
+
+- **Playwright Chromium,** to load the target site and take screenshots. Screenshots and JSON reports are written to `.jury/` in the current folder.
+- **Network access** to the site being scored, plus a hash-pinned copy of axe-core from jsDelivr when axe-core isn't installed locally.
+- **Unpinned installs:** the setup installs the latest Playwright into `~/.cache/jury`, and `npx` commands run without a pinned version.
+
+A skill is instructions Claude follows, and this one runs scripts on your machine. Read its `SKILL.md` before you install it, as you would any code you run.

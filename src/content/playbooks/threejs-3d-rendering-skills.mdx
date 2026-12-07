@@ -1,0 +1,93 @@
+---
+title: "Three.js 3D Rendering Skills: 36 Techniques for Atmospheric Scenes"
+description: "Meng To's open-source collection of 36 Three.js skills for realistic water, skies and light shafts, wood, metal and cloth materials, buildings, creatures, camera lenses and interactive 3D objects, each with a verification checklist"
+seoHook: "Most AI-built 3D scenes look like a tech demo: flat water, plastic materials, a sky that doesn't match the light. These 36 skills give Claude the specific recipe for each effect, from Gerstner waves and sun glitter to growth-ring wood grain and occlusion-aware sun shafts, plus checks that catch the result before you ship it."
+targetAudience: "creative developers, Three.js and WebGL developers, designers building 3D landing pages, indie game developers, architectural visualisation teams, interactive storytellers"
+exampleUseCase: "\"Use 3d-sky-rays to add sunlight through the trees in this scene\" → Claude reads the renderer setup, builds an occlusion-aware ray pass shaped by the foliage, aligns it with the sky and directional light, and runs the skill's checks for banding, off-screen sun and performance"
+category: "creative-design"
+difficulty: "advanced"
+timeToSetup: "10 minutes"
+author: "Meng To"
+sourceUrl: "https://github.com/MengTo/Skills/blob/main/agent-skills/3d/README.md"
+tags: ["threejs", "webgl", "3d", "shaders", "creative-coding", "landing-pages", "materials", "animation"]
+createdAt: "2026-12-07"
+---
+
+## What This Does
+
+Meng To has open-sourced the 3D rendering skills behind his landing pages, games and films, mostly drawn from his Seijaku project. There are 36 of them. Each one teaches an agent a single effect in depth, with implementation steps, performance advice and a checklist to verify the result, and many include a runnable demo.
+
+The **Download** above is a working guide for your project's `CLAUDE.md`. It lists all 36 skills by theme and tells Claude to pick the narrowest one and fit it to your existing renderer. You install the skills you want from Meng To's repository.
+
+---
+
+## Quick Start
+
+### Step 1: Copy the Skills You Need
+
+```bash
+git clone --depth 1 https://github.com/MengTo/Skills.git /tmp/mengto-skills
+mkdir -p ~/.claude/skills
+cp -r /tmp/mengto-skills/agent-skills/3d/3d-sky-rays ~/.claude/skills/
+```
+
+Repeat the `cp` line for each skill. Copy whole folders, because many skills use the reference and asset files next to their `SKILL.md`. The repository has no installer yet.
+
+### Step 2: Add the Working Guide
+
+Click **Download** above and save it as `CLAUDE.md` in your project, or add it to the one you have.
+
+### Step 3: Ask for an Effect
+
+```bash
+cd ~/your-threejs-project
+claude
+```
+
+Name the skill for best results: "Use 3d-ultra-realistic-water to add an open ocean with sun glitter, lace foam and a ship's wake."
+
+---
+
+## The Collection
+
+| Theme | Skills |
+|---|---|
+| **Water and atmosphere** | Ultra-realistic ocean, harbour water, underwater god rays, sky background, sky rays, four seasons, falling leaves, particles and clouds |
+| **Materials and detail** | Wood, metal, cloth and paper materials, high-resolution textures, high-poly models, a wood lighting scorecard |
+| **Places and architecture** | Modular buildings, painterly Kasumidera environments, a lit desk workspace, woodland scroll chapters, virtual tours, construction sequences, survey scans |
+| **Creatures and characters** | Procedural birds, a perching butterfly, a fern and moss specimen, rigged modular characters |
+| **Interaction and objects** | Orbit-and-inspect objects, hover-turning feature objects, hover particle dissolve, 3D control icons, interactive topography, relit 2D paintings |
+| **Cameras and display** | Photographic lenses and focus, scroll fisheye dolly zoom, endless riding parallax, Retina-sharp rendering |
+
+The template gives a one-line description of every skill so Claude can choose.
+
+---
+
+## What It Runs on Your Machine
+
+Most skills are instructions only. A few include helper scripts, so read them before letting Claude run them:
+
+- **Wood lighting scorecard:** installs `playwright-core` and opens headless Chrome on a local demo page to score the render out of 10.
+- **Demo build scripts:** some demos have a `build.mjs` that rewrites the demo's own local copy of three.js.
+- **Python and Blender:** `relight-painted-surfaces` has a Python script that bakes lighting maps, and `rig-modular-characters` uses Blender.
+
+None of the bundled scripts we read sends data over the network.
+
+---
+
+## Tips & Best Practices
+
+- **Use the narrowest skill.** A precise skill beats a general one. Combine skills only when the scene calls for it, for example sky background, sky rays and falling leaves for a forest at dusk.
+- **Keep your renderer.** The skills adapt to WebGL or WebGPU and to your existing camera and colour pipeline, so ask Claude to fit the effect rather than rebuild the scene.
+- **Run the checklists.** Each skill ends with checks for banding, pixel density, performance and close-up quality. Ask Claude to go through them in a browser.
+- **Open the demos.** Many skills have a `demo/index.html` you can open locally to see the target result before you start.
+- **Building scroll-driven pages?** See also the [Three.js Scroll World Builder](/playbooks/threejs-scroll-worlds) and the [Cinematic GSAP + Lenis Motion System](/playbooks/cinematic-gsap-lenis-motion-system), both from the same author.
+
+---
+
+## Limitations
+
+- These are advanced techniques that assume an existing Three.js project and some shader knowledge to review the results.
+- High-end effects (volumetric light, per-pixel water) cost GPU time, so check performance on the devices you target.
+- There's no one-command install yet, so you copy skill folders by hand.
+- Some skills depend on extra tools (Playwright, Python, Blender) for their scripts and checks.

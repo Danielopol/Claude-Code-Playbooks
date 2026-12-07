@@ -1,0 +1,91 @@
+---
+title: "Move 37: Find the Solution You Wouldn't Have Thought Of"
+description: "Before Claude builds what you asked for, it bans the obvious answers, searches five structural directions, kills the gimmicks, and puts a surprising but defensible option next to the conventional fix"
+seoHook: "Ask an agent to add a cache and it adds a cache, even when the real fix was to stop running the query at all. This playbook makes Claude step back from your proposed solution, rule out the answers everyone would give, and look for the low-probability move that actually changes the board."
+targetAudience: "software engineers about to hand a task to an agent, tech leads and architects, founders weighing a build decision, product engineers stuck on a recurring problem, anyone who suspects they're solving the wrong problem"
+exampleUseCase: "\"Move 37: add a caching layer in front of our reporting queries because dashboards take 8 seconds to load\" → Claude restates the real problem (stale-tolerant dashboards are slow), bans the obvious answers (Redis cache, materialized views, query tuning, a bigger database), searches five axes, kills the weak candidates, then presents the direct fix, an upstream fix and a Move 37 (say, computing the dashboard numbers at write time into a small pre-shaped table), each with its failure mode and a one-day test, and waits for you to choose"
+category: "developer-tools"
+difficulty: "intermediate"
+timeToSetup: "2 minutes"
+author: "DannyMac180"
+sourceUrl: "https://github.com/DannyMac180/skills/blob/main/move-37/SKILL.md"
+tags: ["problem-solving", "architecture", "prompts", "reframing", "decision-making", "agents"]
+createdAt: "2026-12-07"
+---
+
+## What This Does
+
+Named after AlphaGo's 37th move against Lee Sedol, a move almost no human player would have chosen that went on to win the game. AlphaGo found it by knowing what humans would play, searching outside that, and keeping only the moves that actually won. This playbook, adapted from Dan McAteer's (DannyMac180) `move-37` skill, makes Claude do the same before it writes any code:
+
+1. **Checks for a trap first.** For a plain bug fix, a security flag or a fixed protocol (cookie flags, webhook signatures), the conventional fix is already the best one. Claude says so, names one check to stop the bug class coming back, and doesn't invent fake novelty.
+2. **Separates the problem from your proposed fix.** It states the underlying outcome and the pain, without your mechanism.
+3. **Bans the obvious answers.** It names the hidden assumptions and the three or four answers any senior engineer would give, and rules them out for Move 37.
+4. **Searches five directions:** when the work happens, what it's made of, who's in control, where the boundary sits, and a proven mechanism borrowed from another field. One candidate each, then a ruthless kill round.
+5. **Presents three moves:** the direct fix, an upstream fix that removes the problem, and Move 37. Each comes with its sharpest failure mode and a test you can run in a day.
+6. **Recommends and stops.** If the conventional fix genuinely wins, it says so. It writes no code until you choose.
+
+---
+
+## Quick Start
+
+### Step 1: Create a Project Folder
+
+Use your existing project, or start a new folder:
+
+```bash
+mkdir -p ~/Documents/Move37
+```
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in the project folder. If the project already has a `CLAUDE.md`, append it.
+
+### Step 3: Start Working
+
+```bash
+cd ~/Documents/Move37
+claude
+```
+
+Say "move 37" followed by the problem or the task you were about to hand Claude. Inside a real codebase, Claude reads the relevant files first, so every move names things that actually exist.
+
+---
+
+## The Five Search Directions
+
+| Direction | The question it asks | Example |
+|---|---|---|
+| **When the work happens** | Could this run at a different stage? | Compute at write time instead of at query time |
+| **What it's made of** | Would a different format make the hard part vanish? | A live service becomes a static file; a settings screen becomes a diffable file |
+| **Who's in control** | What if the other side starts it or holds the state? | Pull instead of push; act and record instead of asking permission |
+| **Where the boundary sits** | Could the expensive requirement simply stop existing? | Change the SLA or product rule instead of engineering around it |
+| **Another field's mechanism** | Has another discipline already solved this shape? | Double-entry ledgers, aviation checklists, shadow traffic replay |
+
+Candidates are then killed if they're clichés (including "add an AI agent"), if they don't beat the direct fix by a step change, or if they can't be tested within a day.
+
+---
+
+## Examples
+
+- "Move 37: add a caching layer in front of our reporting queries because dashboards take 8 seconds to load."
+- "Move 37: build a permissions UI so team admins can configure 40 feature flags per role."
+- "Move 37: we need a nightly job to reconcile orders between the shop and the warehouse."
+- "What am I missing? We're about to rewrite the notification service."
+
+---
+
+## Tips & Best Practices
+
+- **Bring the proposed fix, not just the problem.** "Add a cache because dashboards are slow" gives Claude something to step back from.
+- **Run the one-day test before committing.** Each move comes with a cheap falsifiable check. A Move 37 that fails it is still useful: it tells you the direct fix was right.
+- **Accept "the direct fix wins".** The playbook is built to say so when it's true. Forcing novelty onto a simple bug is the failure it's designed to avoid.
+- **Combine moves.** The recommendation can be a hybrid, such as the direct fix now and the upstream fix next quarter.
+
+---
+
+## Limitations
+
+- **Not for small or settled work.** Routine edits, formatting, or an architecture you've already committed to won't benefit.
+- **It proposes; it doesn't build.** The output is three options and a recommendation. Nothing is implemented until you pick.
+- **Ideas are only as grounded as the context.** Outside a codebase, Claude can't check that the files and systems it names exist, so give it real details.
+- **Related skills from the same author:** [Be Ambitious](/playbooks/be-ambitious) for depth on one task, [Be Delusional](/playbooks/be-delusional) to push one metric 10x, and [Be Superintelligent](/playbooks/be-superintelligent) to rethink a whole plan.

@@ -1,0 +1,113 @@
+---
+title: "Higgsfield YouTube Thumbnail Maker"
+description: "Turn a video topic into high-contrast YouTube thumbnails, Shorts covers and Instagram covers with Higgsfield's image models, keeping real faces recognisable and the promise honest"
+seoHook: "A thumbnail decides whether anyone watches your video, but most AI images come out muted, cluttered or off-model for the person in them. This skill brainstorms honest click-worthy concepts, renders them in 4K with your face kept recognisable, checks each one at phone size, and lets you tweak just the expression or background."
+targetAudience: "YouTubers, Shorts and Reels creators, video editors, social media managers, course creators, podcasters publishing video episodes"
+exampleUseCase: "\"Make a thumbnail for my video testing a $20 vs $2,000 espresso machine, here's my face photo\" → Four 4K options (for example size contrast, shocked close-up, before/after) built on an honest information gap, each checked for likeness and readability at 120px, returned as image links you can pick from and fine-tune"
+category: "media-production"
+difficulty: "intermediate"
+timeToSetup: "10 minutes"
+author: "Higgsfield AI"
+sourceUrl: "https://github.com/higgsfield-ai/skills/tree/main/higgsfield-youtube-thumbnail"
+tags: ["youtube", "thumbnails", "image-generation", "content-creation", "shorts", "higgsfield", "video-marketing"]
+createdAt: "2026-12-07"
+---
+
+## What This Does
+
+Tell Claude what your video is about and it designs and renders the thumbnail. The skill, from Higgsfield AI, works like this:
+
+1. It brainstorms at least five concepts using 16 proven thumbnail patterns and picks the one that raises the strongest question your video really answers.
+2. It renders the image in 4K through Higgsfield's image models, keeping up to three people recognisable from their face photos.
+3. It checks the result at phone size and lets you change one detail at a time.
+
+The **Download** above is a short working guide for your project's `CLAUDE.md`. The skill itself is installed from Higgsfield's repository, and it needs a Higgsfield account with credits.
+
+---
+
+## Quick Start
+
+### Step 1: Install the Skill
+
+```bash
+npx skills add higgsfield-ai/skills
+```
+
+Or, inside Claude Code:
+
+```text
+/plugin marketplace add higgsfield-ai/skills
+/plugin install higgsfield@higgsfield
+```
+
+This installs all nine Higgsfield skills. The thumbnail one is `higgsfield-youtube-thumbnail`.
+
+### Step 2: Sign In to Higgsfield
+
+The first time the skill runs, it installs the `higgsfield` command-line tool if it's missing (see below). Then run this yourself to sign in:
+
+```bash
+higgsfield auth login
+```
+
+### Step 3: Add the Working Guide (optional)
+
+Click **Download** above and save it as `CLAUDE.md` in your project folder, or add it to the one you have.
+
+### Step 4: Ask for a Thumbnail
+
+```bash
+claude
+```
+
+Try: "Make four YouTube thumbnail options for my video on building a tiny house in 30 days. My face photo is ./me.jpg."
+
+---
+
+## What to Give It
+
+| Input | Notes |
+|---|---|
+| Video topic or title | And the honest promise the thumbnail can make |
+| Face photos (optional) | Up to three people. Only use faces you have permission to use |
+| Logo (optional) | Kept flat, or turned into a 3D object first |
+| Headline (optional) | 2-4 words. Off by default; added as an overlay or baked into the image on request |
+| Style reference (optional) | A thumbnail you like. Used only for style, never sent to Higgsfield or copied |
+| Shape | 16:9 for YouTube (default), 9:16 for Shorts, 4:5 for Instagram |
+
+---
+
+## Thumbnail Patterns It Draws On
+
+Posed portrait (the default), before/after, three-step progression, posed action shot, a "Day N" badge, simple chart, landscape, map or aerial view, product as the answer, text callout, repetition of one object, size difference, news-style banner, a generic social post or review card, exaggerating one real element, and using a real frame from your video.
+
+Whatever the pattern, the rules stay the same: one focal subject, a clear question, high contrast, readable at about 120 pixels wide, emotion on any face, and true to the video.
+
+---
+
+## What It Runs on Your Machine
+
+- **Installs a command-line tool by piping a script to your shell.** If `higgsfield` is missing, the skill runs `curl -fsSL https://raw.githubusercontent.com/higgsfield-ai/cli/main/install.sh | sh`.
+  - The script downloads the latest release from Higgsfield's GitHub, checks it against the checksum published with that release, and installs into `/usr/local` by default.
+  - It supports macOS and Linux only, and it isn't pinned to a version.
+  - You can read the script first, or install the CLI yourself, before the skill gets to it.
+- **Spends credits.** Every image is a paid generation on your Higgsfield account. One run makes at most 16, and each variant is a separate generation.
+- **Uploads your images.** Face photos and logos you give it are uploaded to Higgsfield to generate the thumbnail. A style reference stays local and is only looked at by Claude.
+
+---
+
+## Tips & Best Practices
+
+- **Ask for a set first.** About four options with different concepts beats one guess. Pick one, then fine-tune it.
+- **Fine-tune one thing at a time.** You can change only the expression, the background, the background colour or the rim-light colour, and the rest of the image stays put.
+- **Keep text short and true.** A 2-4 word headline that the video backs up. Clickbait the video doesn't deliver costs you viewers' trust.
+- **Use a clear, well-lit face photo.** Likeness is only as good as the reference.
+
+---
+
+## Limitations
+
+- Needs a Higgsfield account and credits, and the CLI installer only covers macOS and Linux.
+- The text overlay styles need an environment that can render an HTML canvas. Otherwise you get the clean image, or text baked in by the model if you ask for it.
+- Higgsfield's edit model has no 4:5 option, so editing an Instagram cover may mean a 3:4 crop. The skill asks first.
+- It makes thumbnails only. Video, product photos and marketplace images are separate Higgsfield skills.

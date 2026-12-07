@@ -1,0 +1,82 @@
+---
+title: "Earn Your Tokens: Prune Agent Instructions That Don't Help"
+description: "Audit every CLAUDE.md, rule file and skill in a repo, turn enforceable rules into lints and tests, then run a blinded nine-run eval to delete the prose that doesn't make the agent better"
+seoHook: "Agent instruction files only grow. Every rule someone once needed stays forever, costs context on every run, and nobody knows which lines still help. This playbook makes the instructions prove their worth: rules a linter can check become code, and the rest face a blinded test."
+targetAudience: "engineering teams with large CLAUDE.md or AGENTS.md files, maintainers of agent skills, platform and developer-experience engineers, tech leads standardising agent setups, anyone paying for bloated context"
+exampleUseCase: "\"Earn your tokens on this repo\" → an inventory of every agent-facing file with byte counts and each claim bucketed (restates code, enforceable, irreducible), new lint rules and tests replacing the enforceable rules, a pre-registered nine-run blinded eval across full, domain-only and minimal instructions, and a scorecard deciding which files stay"
+category: "developer-tools"
+difficulty: "advanced"
+timeToSetup: "5 minutes"
+author: "DannyMac180"
+sourceUrl: "https://github.com/DannyMac180/skills/blob/main/earn-your-tokens/SKILL.md"
+tags: ["claude-md", "agents", "evals", "context", "linting", "testing", "skills"]
+createdAt: "2026-12-07"
+---
+
+## What This Does
+
+Treats your agent instructions like code that must justify itself. Adapted from Dan McAteer's (DannyMac180) `earn-your-tokens` skill, inspired by Lauren Tan (@poteto), it runs four stages:
+
+1. **Inventory.** Every agent-facing file (`CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `.claude/**`, skills, agent-facing specs) is listed with its size, and every claim in it goes in a bucket:
+   - **Restates code:** repeats what the types, folder layout or config already show. Deleted.
+   - **Enforceable:** a linter, type, CI gate or test could check it. Turned into that check, then deleted.
+   - **Irreducible:** a real judgement call no check can catch. Kept, cut to the essentials.
+2. **Enforce and prune.** Each new check must pass on the clean repo and catch a deliberate violation before its prose is deleted.
+3. **Blinded ablation eval.** Three conditions (full instructions, domain-only, minimal) on identical code, three fresh isolated runs each, a prune rule locked in advance, a leak audit, and blinded grading by a separate judge model.
+4. **Scorecard and final cut.** Medians per condition, which files the agent actually opened, where the text helped or hurt, and a keep or delete verdict for each file. Recurring failures become tests.
+
+---
+
+## Quick Start
+
+### Step 1: Work on a Branch
+
+```bash
+cd your-project
+git checkout -b earn-your-tokens
+```
+
+Every cut and every eval condition should be reproducible, so keep this off your main branch.
+
+### Step 2: Download the Template
+
+Click **Download** above and save it somewhere outside the instructions you're auditing (for example `~/Documents/EarnYourTokens/CLAUDE.md`), then paste it into your session. Saving it as the project's own `CLAUDE.md` would make it part of the audit.
+
+### Step 3: Start Working
+
+```bash
+claude
+```
+
+Say "earn your tokens on this repo". Claude starts with the inventory; review the buckets before it deletes anything.
+
+---
+
+## The Three Eval Conditions
+
+| Condition | Agent-facing text | What it tests |
+|---|---|---|
+| **A (full)** | All current instructions, rules and skills | The status quo |
+| **B (domain only)** | Domain-specific instructions; generic rules and skills removed | Whether generic advice adds anything |
+| **C (minimal)** | A minimal root file; no skills, no extra docs | Whether the agent needs the text at all |
+
+Each condition gets three fresh runs on the same task, in separate checkouts with no shared memory. Graders see only a shuffled ID, the diff and the test results.
+
+---
+
+## Tips & Best Practices
+
+- **Lock the prune rule first.** Write down something like "keep the larger text set only if its median beats the smaller one by 2 points" before run 1, and apply it mechanically. A tie means the smaller set wins.
+- **Pick real tasks.** A recent bug or feature slice with clear acceptance criteria tells you far more than a toy task.
+- **Keep probe tests out of the agent's view.** The automated checks run against the result but must not be in the working tree during the run.
+- **Read the file-open audit.** Files the agent never opened across nine runs are paying context cost for nothing.
+- **Encode what keeps failing.** If agents repeatedly make the same mistake, the answer is a test or lint rule, not another paragraph.
+
+---
+
+## Limitations
+
+- **It's a big job.** Nine isolated agent runs plus grading costs real time and tokens. Run it when the instruction files have grown, not every week.
+- **Small samples.** Three runs per condition shows large effects, not subtle ones. Treat close results as ties, which the prune rule already does.
+- **Needs a separate judge model** for blinded grading, and a repo with enough tests to write probes.
+- **Only user-invoked.** The original skill disables automatic triggering; the template likewise runs only when you ask.

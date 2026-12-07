@@ -1,0 +1,101 @@
+---
+title: "Company AI Stack Teardown: What AI Does a Company Really Use?"
+description: "Work out which AI models, tools and software a company runs from public evidence only (DNS records, certificate logs, job ads, vendor stories, filings), with every tool rated Confirmed, Likely or Inferred"
+seoHook: "Every company says it's 'AI-first', and vendor logo walls make everyone look like a customer of everyone. This playbook has Claude check eight public sources, from DNS verification records to job ads and filings, and only list a tool when it can show you the evidence."
+targetAudience: "sales and account researchers, competitive intelligence analysts, investors doing diligence, partnership and vendor scouts, consultants benchmarking AI adoption, journalists checking AI claims"
+exampleUseCase: "\"What AI tools does Acme Corp use?\" → a report listing each tool with its vendor, category, confidence level (Confirmed, Likely, Inferred), the evidence (a DNS verification record, a quoted job ad line, a vendor press release) and a link, plus a scorecard of which of the eight sources were useful and what public signals can't show"
+category: "market-research"
+difficulty: "intermediate"
+timeToSetup: "5 minutes"
+author: "community"
+sourceUrl: "https://www.tenex.co/skills/ai-stack-teardown"
+tags: ["competitive-intelligence", "osint", "tech-stack", "sales-research", "due-diligence", "dns", "ai-adoption"]
+createdAt: "2026-12-07"
+---
+
+## What This Does
+
+Give Claude a company name and it builds a sourced picture of the company's AI and software stack from public signals. The approach is inspired by Tenex's [AI stack teardown](https://www.tenex.co/skills/ai-stack-teardown) agent skill. The template here is our own write-up of the method.
+
+Three rules keep it honest:
+
+- **No evidence, no row.** Each tool comes with a quote, a DNS record, a URL and a date where there is one.
+- **Public sources only.** No logins, no paywalls, no contacting employees.
+- **A rating for every tool.** Confirmed (a first-hand source), Likely (a credible second-hand one) or Inferred (an indirect signal).
+
+---
+
+## Quick Start
+
+### Step 1: Create a Project Folder
+
+```bash
+mkdir -p ~/Documents/StackTeardowns
+```
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in that folder.
+
+### Step 3: Run a Teardown
+
+```bash
+cd ~/Documents/StackTeardowns
+claude
+```
+
+Ask "What AI tools does Acme Corp use?". Claude first confirms the company's domains, then works through the eight sources. A thorough run takes several minutes and many web requests. Claude Code's web tools are enough; a shell with `dig` and `curl` makes the DNS checks faster.
+
+---
+
+## The Eight Sources
+
+| # | Source | What it reveals |
+|---|---|---|
+| 1 | **DNS records and certificate logs** | Domain-verification records prove an account exists with a vendor (often the strongest signal); subdomain names hint at AI and ML systems |
+| 2 | **The public website** | Chat and support widgets, analytics, tag managers and personalisation tools, from scripts, headers and cookies |
+| 3 | **Job ads** | Internal tooling: model providers, coding assistants, data and ML platforms |
+| 4 | **Public employee posts** | Rollouts and tools staff talk about publicly (cited by post, never by name) |
+| 5 | **Vendor customer stories** | Case studies and logo walls (agency pilots are capped at Likely) |
+| 6 | **Trust centre and subprocessors** | Services that process customer data, especially for B2B software |
+| 7 | **Engineering blog, GitHub, filings** | Open-source use, talks, annual reports, earnings calls, AI acquisitions |
+| 8 | **Technographic databases** | Leads and cross-checks from tools like BuiltWith or ZoomInfo, never proof on their own |
+
+---
+
+## What You Get Back
+
+- A three-to-five-line summary with the number of tools at each confidence level
+- A tools table with tool, vendor, category, confidence, evidence and source link
+- A scorecard rating each of the eight sources from 1 to 5
+- A section on what public signals can't show, and which sources were blocked
+- The key source links, the most interesting findings, and which sources worked best
+
+---
+
+## Use Cases
+
+- **Sales and account research:** see which AI tools a prospect already runs before a pitch.
+- **Competitive intelligence:** compare the public stacks of competitors.
+- **Investor diligence:** check a company's AI claims against evidence you can open.
+- **Partnership scouting:** find companies whose stack fits a product you sell or integrate with.
+- **AI adoption benchmarking:** see how far named AI tools show up across a company.
+
+---
+
+## Tips & Best Practices
+
+- **Start with DNS.** Verification records are cheap to fetch and hard to fake, and they often reveal tools nothing else mentions. But a missing record proves nothing: many vendors don't use one.
+- **Read job ads closely.** "Our team builds with X" is Confirmed. "Experience with X, Y or Z" is only Inferred.
+- **Open before you upgrade.** A search snippet stays at Likely until Claude has opened the page itself.
+- **Name the parent and the subsidiaries.** Big companies spread tools across brands and regional domains. Give Claude the list if you know it.
+
+---
+
+## Limitations
+
+- **Accounts, not adoption.** Evidence shows a tool is present, not how many people use it or how much.
+- **Internal tools are mostly invisible.** Anything with no public footprint won't appear, and the report says so.
+- **Which model sits behind a feature** usually can't be determined from outside.
+- **Some sources block automated requests.** Free tech-stack lookups and some job boards often need JavaScript or a login, and the report lists what was blocked.
+- **Use it responsibly.** The template uses public information only and avoids profiling individuals. Check your own legal and ethical guidelines before using results commercially.

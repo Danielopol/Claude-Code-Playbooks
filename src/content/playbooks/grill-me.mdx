@@ -1,0 +1,76 @@
+---
+title: "Grill Me: Stress-Test a Plan Before You Build It"
+description: "Have Claude interview you about a plan, design or decision in rounds of numbered questions, each with a recommended answer, until nothing is left assumed"
+seoHook: "Most plans fall apart on the questions nobody asked. Say \"grill me\" and Claude maps every decision your plan depends on, asks them in order, suggests an answer for each, and doesn't let you start building until both of you agree on what's being built."
+targetAudience: "developers planning a feature, founders testing an idea, product managers writing specs, engineers making architecture decisions, anyone about to start a project with fuzzy requirements"
+exampleUseCase: "\"Grill me on my plan to add team accounts to our app\" → Round 1: five numbered questions (who owns billing, can a user belong to several teams, what happens to existing data...), each with a recommended answer you can accept with \"yes\"; later rounds follow from your answers until every decision is settled"
+category: "productivity"
+difficulty: "beginner"
+timeToSetup: "2 minutes"
+author: "Matt Pocock"
+sourceUrl: "https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me"
+tags: ["planning", "requirements", "decision-making", "interview", "specs", "workflow"]
+createdAt: "2026-12-07"
+---
+
+## What This Does
+
+Before Claude builds anything, it interviews you about the plan. It treats the plan as a tree of decisions, where each decision opens up the ones that depend on it. Then it asks the questions in rounds.
+
+Each round contains every question it can ask without guessing at answers you haven't given yet. Every question is numbered and comes with Claude's recommended answer, worded so that "yes" accepts it. Your answers unlock the next round, and it keeps going until no decision is left open.
+
+It's based on Matt Pocock's `grill-me` skill, which hands straight off to his `grilling` skill. The template combines the two into one `CLAUDE.md` section.
+
+---
+
+## Quick Start
+
+### Step 1: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in your project folder, or add it to the `CLAUDE.md` you already have.
+
+### Step 2: Start Claude Code
+
+```bash
+cd ~/your-project
+claude
+```
+
+### Step 3: Ask to Be Grilled
+
+Describe your plan and say "grill me". For example: "I want to add team accounts to the app. Grill me."
+
+Answer each round, with a plain "yes" wherever you accept the recommendation. Claude only starts on the work once you confirm that you both understand the plan the same way.
+
+---
+
+## What a Round Looks Like
+
+```
+❓ Q1 - Billing owner: Should billing belong to the team rather than to individual users?
+
+➡️ Yes. Bill the team, with one owner who manages payment.
+
+---
+
+❓ Q2 - Existing data: Should each current user's projects move into a personal team automatically?
+
+➡️ Yes. Create a one-person team per user on migration.
+```
+
+---
+
+## Tips & Best Practices
+
+- **Say "yes" to move fast.** Questions are worded so "yes" accepts the recommendation. Only write more when you disagree.
+- **Let Claude look things up.** It should never ask you for facts it can find in your files or code. If it does, tell it to check for itself.
+- **Use it before big changes.** It's most useful before a new feature, a migration, or anything you'd struggle to undo.
+- **Pair it with a planning workflow.** For efforts too big for one session, follow up with [Wayfinder](/playbooks/wayfinder-decision-mapping), also by Matt Pocock.
+
+---
+
+## Limitations
+
+- It only asks questions. It doesn't write the plan or the code until you confirm.
+- A large plan can take several rounds. That's the point, but it takes time.
+- The recommended answers are Claude's best guess, so check them rather than accepting them all.

@@ -1,0 +1,100 @@
+---
+title: "Taste Skill 2.5: Websites That Don't Look AI-Made"
+description: "Install tasteskill 2.5.1 (design-taste-frontend) and let Claude build or redesign a company website from a dealt look, then fail its own build in a real browser until the page stops looking AI-made"
+seoHook: "Ask any model for a landing page and you get the same one: purple gradient, centred hero, three identical icon cards. Taste Skill 2.5 takes the look out of the model's hands. Scripts deal the hero, palette and type for your kind of business, and a browser checker fails the build until the page holds up."
+targetAudience: "indie hackers and founders redesigning a landing page, freelancers building small-business sites (cafes, studios, shops), frontend developers using Claude Code for marketing pages, agencies tired of templated AI output, SaaS and developer-tool teams"
+exampleUseCase: "\"Use the design-taste-frontend skill. Redesign the existing page. Keep what it sells and its facts. Classify the business first...\" → Claude classifies the business (say, a bakery: a place), deals a trade-fitting palette, font pairing and photo-led hero, rewrites the copy in one voice, builds one section per screen, and runs the checker at desktop and phone widths until the finish gate reads GATE: PASS"
+category: "developer-tools"
+difficulty: "intermediate"
+timeToSetup: "15 minutes"
+author: "Leonxlnx (Taste Skill)"
+sourceUrl: "https://github.com/Leonxlnx/taste-skill"
+tags: ["frontend", "design", "landing-page", "anti-slop", "redesign", "skill", "website"]
+createdAt: "2026-12-07"
+---
+
+## What This Does
+
+Taste Skill 2.5 (installed as `design-taste-frontend`) is a full rebuild of the Taste Skill project. The earlier version, [Taste Skill](/playbooks/taste-skill), gave Claude a long brief and a ban list. Version 2.5 adds a working kit:
+
+- **The kind of business decides the look.** Claude first classifies the brief as software, gaming, tech hardware, product, service or place. Shader effects and WebGL scenes are kept for tech pages; a cafe, studio or shop gets photographs, flat colour and type.
+- **The look is dealt, not chosen.** Scripts deal the hero layout (11 tested layouts), a palette made for the trade (never violet), a font pairing and the page's scroll moment, and keep a history so the next page differs.
+- **Copy comes first,** with a fact sheet, a voice for the page and a linter (`copy-lint.mjs`) that counts the tells of model-written copy.
+- **A real-browser checker** runs 100+ checks at 1440, 1024, 820, 768 and 390 pixels: empty visuals, uneven edges, overlap on phones, contrast, tap targets, focus rings and image weight.
+- **A finish gate** ends every build on one line (`GATE: PASS`, `FAIL`, `OPEN` and so on) and, in Claude Code, runs on its own when Claude tries to finish.
+
+The template on this page is a working guide for driving the installed skill. It includes a redesign prompt and ban list [shared by Prajwal Tomar on X](https://x.com/PrajwalTomar_/status/2129609568020033755).
+
+---
+
+## Quick Start
+
+### Step 1: Check the Prerequisites
+
+You need Node.js 22 or newer and Chrome, Edge or Chromium. ffmpeg is optional. No API keys are needed.
+
+### Step 2: Install the Skill
+
+```bash
+npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
+```
+
+Or, inside Claude Code:
+
+```
+/plugin marketplace add Leonxlnx/taste-skill
+/plugin install taste-skill@taste-skill
+```
+
+Start a new Claude Code session so the skill loads.
+
+### Step 3: Add the Template
+
+Click **Download** above and save it as `CLAUDE.md` in your project folder. If the project already has a `CLAUDE.md`, append it instead of replacing it.
+
+### Step 4: Run It
+
+Open the project in Claude Code and paste this redesign prompt (from [Prajwal Tomar's post](https://x.com/PrajwalTomar_/status/2129609568020033755)):
+
+```
+Use the design-taste-frontend skill. Redesign the existing page. Keep what it sells and its facts.
+Classify the business first, then choose a visual direction that fits it. Avoid generic AI
+aesthetics: no purple gradients, no centered-everything hero, no row of three identical icon cards.
+Check the finished page in the browser at desktop and mobile widths, and fix anything that looks
+off before you call it done.
+```
+
+For a new site in an empty folder, give a one-line brief instead: what is sold, who buys it and the main action.
+
+---
+
+## What It Runs on Your Machine
+
+Read this before installing:
+
+- **A Stop hook.** Once the skill is invoked in a session, its frontmatter registers a Claude Code Stop hook that runs `node gate.mjs` whenever Claude finishes a turn (10-minute timeout). In a folder without a build it does nothing. In a folder with an armed build it can block Claude from stopping until the page passes or three fix rounds are used. Saying "ship it as it is" lets Claude close the gate with `gate.mjs --done`.
+- **Headless Chrome.** The checker scripts start headless Chrome on the page over `127.0.0.1`, one at a time, and close it by its own process ID.
+- **Network access, only for extras.** Bundled photographs work offline. Fetching more photographs (Wikimedia Commons), Google Fonts or brand icons goes online.
+- **A `.taste-skill/` folder** in your project holds the deal history, the gate state and any waivers.
+
+A skill is instructions Claude follows, and this one runs scripts on your machine. Read its `SKILL.md` before you install it, as you would any code you run.
+
+---
+
+## Tips & Best Practices
+
+- **Keep the facts on a redesign.** Say "keep what it sells and its facts" in the prompt. The skill invents nothing except a coined brand name and, for a place, plausible hours and prices it marks as assumed.
+- **Give it your real material.** Your logo, product screenshots, photographs, prices and address make a far better page than stand-ins. Without photographs it uses licensed stand-ins and lists each one in the report.
+- **Let it deal.** Asking for a specific colour or font overrides the point of the skill. If you have brand colours, say so; it has a separate path for the client's own palette.
+- **Read the report.** It starts with the `GATE:` line, then every waiver, every open FAIL, every assumed fact and every stand-in photograph you still need to replace.
+- **Pair it with a blind review.** Once the page passes, score it with [/jury](/playbooks/jury-website-scorecard), a critic that never sees the code.
+
+---
+
+## Limitations
+
+- Built for company and marketing websites: landing pages, shops, cafes, studios, SaaS and developer-tool sites, games. It is not for dashboards or app screens.
+- An empty folder gets a static HTML page. An existing project is built in its own stack with the kit served from its public folder; Next.js builds as a static export.
+- A full build is long. Expect several check-and-fix rounds and heavy token use.
+- Addresses show a street and district only, and contact details sit on `.example` until you supply real ones.
+- This playbook covers the 2.5 skill only. The older single-style skills (brutalist, soft, minimalist and others) now live in a separate repository, `Leonxlnx/taste-skill-classics`.

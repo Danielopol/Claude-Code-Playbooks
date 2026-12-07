@@ -1,5 +1,113 @@
 {
   "licenses": {
+    "https://raw.githubusercontent.com/Anil-matcha/AI-Youtube-Shorts-Generator/HEAD/LICENSE": {
+      "name": "MIT",
+      "copyright": "Copyright (c) 2026 Anil Chandra Naidu Matcha",
+      "url": "https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator/blob/HEAD/LICENSE",
+      "notice": "MIT License\n\nCopyright (c) 2026 Anil Chandra Naidu Matcha\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    },
+    "https://raw.githubusercontent.com/tmoroney/auto-subs/HEAD/LICENSE": {
+      "name": "MIT",
+      "copyright": "Copyright (c) 2023 Tom Moroney",
+      "url": "https://github.com/tmoroney/auto-subs/blob/HEAD/LICENSE",
+      "notice": "MIT License\n\nCopyright (c) 2023 Tom Moroney\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    },
+    "https://raw.githubusercontent.com/EL4CTEO/blender-skills/HEAD/LICENSE": {
+      "name": "MIT",
+      "copyright": "Copyright (c) 2026 EL4CTEO",
+      "url": "https://github.com/EL4CTEO/blender-skills/blob/HEAD/LICENSE",
+      "notice": "MIT License\n\nCopyright (c) 2026 EL4CTEO\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    },
+    "https://raw.githubusercontent.com/mifi/editly/HEAD/LICENSE": {
+      "name": "MIT",
+      "copyright": "Copyright (c) 2020 Mikael Finstad",
+      "url": "https://github.com/mifi/editly/blob/HEAD/LICENSE",
+      "notice": "MIT License\n\nCopyright (c) 2020 Mikael Finstad\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    },
+    "https://raw.githubusercontent.com/rmyndharis/antigravity-skills/HEAD/LICENSE": {
+      "name": "MIT",
+      "copyright": "Copyright (c) 2024 Seth Hobson",
+      "url": "https://github.com/rmyndharis/antigravity-skills/blob/HEAD/LICENSE",
+      "notice": "MIT License\n\nCopyright (c) 2024 Seth Hobson\nCopyright (c) 2026 Yudhi Armyndharis\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    },
+    "https://raw.githubusercontent.com/nateherkai/herk-edit-kit/HEAD/LICENSE": {
+      "name": "MIT",
+      "copyright": "Copyright (c) 2026 Nate Herk",
+      "url": "https://github.com/nateherkai/herk-edit-kit/blob/HEAD/LICENSE",
+      "notice": "MIT License\n\nCopyright (c) 2026 Nate Herk\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n---\n\nNote on brand assets:\n\nThe AI Automation Society (AIS) brand materials included in this repository\n(logo, brand guideline image, brand tokens CSS, and the content of several\nexample projects) are shown as a worked example of a real brand system. They\nremain the property of AI Automation Society and are not licensed for reuse\nin your own projects. To use this repo, replace the AIS assets with your own\nbrand materials as described in the README."
+    },
+    "https://raw.githubusercontent.com/higgsfield-ai/skills/HEAD/LICENSE": {
+      "name": "MIT",
+      "copyright": "Copyright (c) 2026 Higgsfield AI",
+      "url": "https://github.com/higgsfield-ai/skills/blob/HEAD/LICENSE",
+      "notice": "MIT License\n\nCopyright (c) 2026 Higgsfield AI\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    },
+    "https://raw.githubusercontent.com/heygen-com/hyperframes/HEAD/LICENSE": {
+      "name": "Apache-2.0",
+      "copyright": "Copyright 2026 HeyGen, Inc.",
+      "url": "https://github.com/heygen-com/hyperframes/blob/HEAD/LICENSE",
+      "notice": "Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at https://www.apache.org/licenses/LICENSE-2.0. Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License."
+    },
+    "https://raw.githubusercontent.com/Jakeschincariol/instagram-agent-skill/HEAD/LICENSE": {
+      "name": "MIT",
+      "copyright": "Copyright (c) 2026 Jake Schincariol",
+      "url": "https://github.com/Jakeschincariol/instagram-agent-skill/blob/HEAD/LICENSE",
+      "notice": "MIT License\n\nCopyright (c) 2026 Jake Schincariol\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    },
+    "https://raw.githubusercontent.com/instaloader/instaloader/HEAD/LICENSE": {
+      "name": "MIT",
+      "copyright": "Copyright (c) 2016-2026 Alexander Graf, André Koch-Kramer and the Instaloader",
+      "url": "https://github.com/instaloader/instaloader/blob/HEAD/LICENSE",
+      "notice": "The MIT License (MIT)\n\nCopyright (c) 2016-2026 Alexander Graf, André Koch-Kramer and the Instaloader\ncontributors.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    },
+    "https://raw.githubusercontent.com/juliobsz/skills/HEAD/LICENSE": {
+      "name": "MIT",
+      "copyright": "Copyright (c) 2026 Julio (juliobsz)",
+      "url": "https://github.com/juliobsz/skills/blob/HEAD/LICENSE",
+      "notice": "MIT License\n\nCopyright (c) 2026 Julio (juliobsz)\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    },
+    "https://raw.githubusercontent.com/hamelsmu/evals-skills/HEAD/LICENSE": {
+      "name": "MIT",
+      "copyright": "Copyright (c) 2026 Hamel Husain",
+      "url": "https://github.com/hamelsmu/evals-skills/blob/HEAD/LICENSE",
+      "notice": "MIT License\n\nCopyright (c) 2026 Hamel Husain\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    },
+    "https://raw.githubusercontent.com/motion-canvas/motion-canvas/HEAD/LICENSE": {
+      "name": "MIT",
+      "copyright": "Copyright (c) 2022 motion-canvas",
+      "url": "https://github.com/motion-canvas/motion-canvas/blob/HEAD/LICENSE",
+      "notice": "MIT License\n\nCopyright (c) 2022 motion-canvas\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    },
+    "https://raw.githubusercontent.com/Illyism/seo-skills/HEAD/LICENSE.md": {
+      "name": "MIT",
+      "copyright": "Copyright (c) 2026 Ilias Ism",
+      "url": "https://github.com/Illyism/seo-skills/blob/HEAD/LICENSE.md",
+      "notice": "MIT License\n\nCopyright (c) 2026 Ilias Ism\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    },
+    "https://raw.githubusercontent.com/skuio/sku-skills/HEAD/LICENSE": {
+      "name": "MIT",
+      "copyright": "Copyright (c) 2026 SKU.io and the sku-skills contributors",
+      "url": "https://github.com/skuio/sku-skills/blob/HEAD/LICENSE",
+      "notice": "MIT License\n\nCopyright (c) 2026 SKU.io and the sku-skills contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    },
+    "https://raw.githubusercontent.com/charlie947/social-media-skills/HEAD/LICENSE": {
+      "name": "MIT",
+      "copyright": "Copyright (c) 2026 Charlie Hills",
+      "url": "https://github.com/charlie947/social-media-skills/blob/HEAD/LICENSE",
+      "notice": "MIT License\n\nCopyright (c) 2026 Charlie Hills\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    },
+    "https://raw.githubusercontent.com/janestreet/agent_skills/HEAD/LICENSE.md": {
+      "name": "MIT",
+      "copyright": "Copyright (c) 2026 Jane Street Group, LLC <opensource-contacts@janestreet.com>",
+      "url": "https://github.com/janestreet/agent_skills/blob/HEAD/LICENSE.md",
+      "notice": "The MIT License\n\nCopyright (c) 2026 Jane Street Group, LLC <opensource-contacts@janestreet.com>\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    },
+    "https://raw.githubusercontent.com/petergyang/video-explainer/HEAD/LICENSE": {
+      "name": "MIT",
+      "copyright": "Copyright (c) 2026 Peter Yang",
+      "url": "https://github.com/petergyang/video-explainer/blob/HEAD/LICENSE",
+      "notice": "MIT License\n\nCopyright (c) 2026 Peter Yang\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    },
     "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE": {
       "name": "MIT",
       "copyright": "Copyright (c) 2026 Digital Marketing Pro",
@@ -688,6 +796,7 @@
     "ai-agent-builder": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "ai-seo": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/HEAD/LICENSE",
     "ai-slides": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
+    "ai-youtube-shorts-generator": "https://raw.githubusercontent.com/Anil-matcha/AI-Youtube-Shorts-Generator/HEAD/LICENSE",
     "airtable-automation": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "amazon-seller": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "analytics-insights": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
@@ -708,12 +817,16 @@
     "auto-repo-setup": "https://raw.githubusercontent.com/daymade/claude-code-skills/HEAD/LICENSE",
     "autonomous-skill-optimizer": "https://raw.githubusercontent.com/alchaincyf/darwin-skill/HEAD/LICENSE",
     "autopilot-status": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
+    "autosubs-local-subtitles": "https://raw.githubusercontent.com/tmoroney/auto-subs/HEAD/LICENSE",
     "avoid-ai-writing": "https://raw.githubusercontent.com/conorbronsdon/avoid-ai-writing/HEAD/LICENSE",
     "batch-convert": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "batch-processor": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "be-ambitious": "https://raw.githubusercontent.com/DannyMac180/skills/HEAD/LICENSE",
+    "be-delusional": "https://raw.githubusercontent.com/DannyMac180/skills/HEAD/LICENSE",
+    "be-superintelligent": "https://raw.githubusercontent.com/DannyMac180/skills/HEAD/LICENSE",
     "better-typography": "https://raw.githubusercontent.com/jakubkrehel/skills/HEAD/LICENSE",
     "bilibili-source": "https://raw.githubusercontent.com/daymade/claude-code-skills/HEAD/LICENSE",
+    "blender-agent-skills": "https://raw.githubusercontent.com/EL4CTEO/blender-skills/HEAD/LICENSE",
     "blog-post-writer": "https://raw.githubusercontent.com/andreolf/claude-playbooks/HEAD/LICENSE",
     "blog-to-social-publisher": "https://raw.githubusercontent.com/kanaerulabs/growth-kit/HEAD/LICENSE",
     "book-to-skill": "https://raw.githubusercontent.com/virgiliojr94/book-to-skill/HEAD/LICENSE.md",
@@ -830,6 +943,7 @@
     "design-critique-reviewer": "https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/HEAD/LICENSE",
     "design-handoff-generator": "https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/HEAD/LICENSE",
     "design-system-manager": "https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/HEAD/LICENSE",
+    "design-taste-frontend": "https://raw.githubusercontent.com/Leonxlnx/taste-skill/HEAD/LICENSE",
     "dev-slides": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "devops-automation": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "diagram-creator": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
@@ -846,13 +960,18 @@
     "dora-resilience-advisor": "https://raw.githubusercontent.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/HEAD/LICENSE",
     "douban-skill": "https://raw.githubusercontent.com/daymade/claude-code-skills/HEAD/LICENSE",
     "dpdpa-india-advisor": "https://raw.githubusercontent.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/HEAD/LICENSE",
+    "dynamic-agent-workflows": "https://raw.githubusercontent.com/DannyMac180/skills/HEAD/LICENSE",
     "ear-export-compliance-advisor": "https://raw.githubusercontent.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/HEAD/LICENSE",
+    "earn-your-tokens": "https://raw.githubusercontent.com/DannyMac180/skills/HEAD/LICENSE",
+    "editly-video-editor": "https://raw.githubusercontent.com/mifi/editly/HEAD/LICENSE",
     "elon-musk-first-principles-thinking": "https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/HEAD/LICENSE",
     "email-classifier": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "email-drafter": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "email-marketing": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "email-sequence-designer": "https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/main/marketing/LICENSE",
+    "embedding-strategies": "https://raw.githubusercontent.com/rmyndharis/antigravity-skills/HEAD/LICENSE",
     "emerging-channels": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
+    "emil-design-engineering-skills": "https://raw.githubusercontent.com/emilkowalski/skills/HEAD/LICENSE",
     "enterprise-search-aggregator": "https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/main/enterprise-search/LICENSE",
     "entity-audit": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
     "etl-pipeline": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
@@ -861,6 +980,7 @@
     "eval-config": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
     "eval-content": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
     "eval-suite": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
+    "event-store-design": "https://raw.githubusercontent.com/rmyndharis/antigravity-skills/HEAD/LICENSE",
     "evidence-based-geo-audit": "https://raw.githubusercontent.com/AgriciDaniel/claude-seo/HEAD/LICENSE",
     "excalidraw-diagram-generator": "https://raw.githubusercontent.com/breferrari/obsidian-mind/HEAD/LICENSE",
     "excel-automation": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
@@ -869,6 +989,7 @@
     "expense-tracker": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "explain-this": "https://raw.githubusercontent.com/DannyMac180/skills/HEAD/LICENSE",
     "expo-react-native-animation": "https://raw.githubusercontent.com/emilkowalski/skills/HEAD/LICENSE",
+    "fable-5-2-prompt-audit": "https://raw.githubusercontent.com/DannyMac180/skills/HEAD/LICENSE",
     "facebook-ads": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "fedramp-authorization-advisor": "https://raw.githubusercontent.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/HEAD/LICENSE",
     "feishu-doc-scraper": "https://raw.githubusercontent.com/daymade/claude-code-skills/HEAD/LICENSE",
@@ -922,8 +1043,11 @@
     "google-ads-manager": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "grant-proposal-reviser": "https://raw.githubusercontent.com/chrisblattman/claudeblattman/HEAD/LICENSE",
     "grant-proposal-writer": "https://raw.githubusercontent.com/chrisblattman/claudeblattman/HEAD/LICENSE",
+    "grill-me": "https://raw.githubusercontent.com/mattpocock/skills/HEAD/LICENSE",
     "growth-engineering": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
     "help": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
+    "herk-edit-kit": "https://raw.githubusercontent.com/nateherkai/herk-edit-kit/HEAD/LICENSE",
+    "higgsfield-youtube-thumbnail": "https://raw.githubusercontent.com/higgsfield-ai/skills/HEAD/LICENSE",
     "hipaa-compliance-advisor": "https://raw.githubusercontent.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/HEAD/LICENSE",
     "home-assistant": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "hr-automation": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
@@ -931,6 +1055,7 @@
     "html-to-ppt": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "human-feel-chinese-writing": "https://raw.githubusercontent.com/KKKKhazix/human-writing/main/human-writing/LICENSE",
     "humanizer": "https://raw.githubusercontent.com/blader/humanizer/HEAD/LICENSE",
+    "hyperframes-html-to-video": "https://raw.githubusercontent.com/heygen-com/hyperframes/HEAD/LICENSE",
     "i18n-expert": "https://raw.githubusercontent.com/daymade/claude-code-skills/HEAD/LICENSE",
     "idea-to-design-brainstorming-gate": "https://raw.githubusercontent.com/obra/superpowers/HEAD/LICENSE",
     "ilya-sutskever-thinking-partner": "https://raw.githubusercontent.com/alchaincyf/nuwa-skill/HEAD/LICENSE",
@@ -943,6 +1068,8 @@
     "influencer-brief": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
     "influencer-creator": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
     "infographic": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
+    "instagram-agent-skill": "https://raw.githubusercontent.com/Jakeschincariol/instagram-agent-skill/HEAD/LICENSE",
+    "instaloader-instagram-archiver": "https://raw.githubusercontent.com/instaloader/instaloader/HEAD/LICENSE",
     "instrument-data-converter": "https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/main/bio-research/skills/instrument-data-to-allotrope/LICENSE.txt",
     "integrations": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
     "intelligence-report": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
@@ -961,6 +1088,7 @@
     "job-description": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "journal-entry-preparer": "https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/main/finance/LICENSE",
     "journey-design": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
+    "jury-website-scorecard": "https://raw.githubusercontent.com/juliobsz/skills/HEAD/LICENSE",
     "keyword-research": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
     "knowledge-base-article-writer": "https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/main/customer-support/LICENSE",
     "landing-page-audit": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
@@ -985,6 +1113,8 @@
     "linear-automation": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "linkedin-automation": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "live-dashboard": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
+    "llm-error-analysis": "https://raw.githubusercontent.com/hamelsmu/evals-skills/HEAD/LICENSE",
+    "llm-eval-audit": "https://raw.githubusercontent.com/hamelsmu/evals-skills/HEAD/LICENSE",
     "llm-icon-finder": "https://raw.githubusercontent.com/daymade/claude-code-skills/HEAD/LICENSE",
     "llm-wiki-setup": "https://raw.githubusercontent.com/daymade/claude-code-skills/HEAD/LICENSE",
     "local-seo-audit": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
@@ -1016,6 +1146,8 @@
     "ml-paper-writing": "https://raw.githubusercontent.com/Galaxy-Dawn/claude-scholar/HEAD/LICENSE",
     "ml-research-paper-pipeline": "https://raw.githubusercontent.com/NousResearch/hermes-agent/HEAD/LICENSE",
     "monday-automation": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
+    "motion-canvas-animations": "https://raw.githubusercontent.com/motion-canvas/motion-canvas/HEAD/LICENSE",
+    "move-37": "https://raw.githubusercontent.com/DannyMac180/skills/HEAD/LICENSE",
     "multi-stage-prompt-pipeline": "https://raw.githubusercontent.com/glittercowboy/taches-cc-resources/HEAD/LICENSE",
     "multilingual-score": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
     "n8n-workflow": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
@@ -1123,6 +1255,7 @@
     "revops": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/HEAD/LICENSE",
     "roi-calculator": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
     "saas-metrics": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
+    "saga-orchestration": "https://raw.githubusercontent.com/rmyndharis/antigravity-skills/HEAD/LICENSE",
     "sales-asset-creator": "https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/main/sales/LICENSE",
     "sales-call-summarizer": "https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/main/sales/LICENSE",
     "sales-daily-briefing": "https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/main/sales/LICENSE",
@@ -1150,6 +1283,7 @@
     "seo-implement": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
     "seo-optimizer": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "seo-plan": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
+    "seo-skills-suite": "https://raw.githubusercontent.com/Illyism/seo-skills/HEAD/LICENSE.md",
     "serp-overlap-content-clustering": "https://raw.githubusercontent.com/AgriciDaniel/claude-seo/HEAD/LICENSE",
     "serp-tracker": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
     "session-capture-handoff": "https://raw.githubusercontent.com/chrisblattman/claudeblattman/HEAD/LICENSE",
@@ -1165,9 +1299,11 @@
     "sitemap-manager": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
     "skill-creator": "https://raw.githubusercontent.com/ComposioHQ/awesome-claude-skills/master/skill-creator/LICENSE.txt",
     "skill-security-inspector": "https://raw.githubusercontent.com/NVIDIA/SkillSpector/HEAD/LICENSE",
+    "sku-io-inventory-actions": "https://raw.githubusercontent.com/skuio/sku-skills/HEAD/LICENSE",
     "slack-gif-creator": "https://raw.githubusercontent.com/ComposioHQ/awesome-claude-skills/master/slack-gif-creator/LICENSE.txt",
     "slack-workflows": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "slides-creator": "https://raw.githubusercontent.com/daymade/claude-code-skills/HEAD/LICENSE",
+    "slop-editor": "https://raw.githubusercontent.com/DannyMac180/skills/HEAD/LICENSE",
     "smart-contract-audit": "https://raw.githubusercontent.com/andreolf/claude-playbooks/HEAD/LICENSE",
     "smart-contract-auditor": "https://raw.githubusercontent.com/andreolf/claude-playbooks/HEAD/LICENSE",
     "smart-email-triage": "https://raw.githubusercontent.com/chrisblattman/claudeblattman/HEAD/LICENSE",
@@ -1176,8 +1312,10 @@
     "soc2-compliance-advisor": "https://raw.githubusercontent.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/HEAD/LICENSE",
     "social-content": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/HEAD/LICENSE",
     "social-media-generator": "https://raw.githubusercontent.com/ailabs-393/ai-labs-claude-skills/HEAD/LICENSE",
+    "social-media-skills": "https://raw.githubusercontent.com/charlie947/social-media-skills/HEAD/LICENSE",
     "social-publisher": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
     "social-strategy": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
+    "socratic-tutor": "https://raw.githubusercontent.com/janestreet/agent_skills/HEAD/LICENSE.md",
     "soft-ui-design-skill": "https://raw.githubusercontent.com/Leonxlnx/taste-skill/HEAD/LICENSE",
     "sop-library": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
     "sox-testing-workpaper": "https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/main/finance/LICENSE",
@@ -1219,6 +1357,7 @@
     "test-specialist": "https://raw.githubusercontent.com/ailabs-393/ai-labs-claude-skills/HEAD/LICENSE",
     "theme-factory": "https://raw.githubusercontent.com/ComposioHQ/awesome-claude-skills/master/theme-factory/LICENSE.txt",
     "threads-carousel": "https://raw.githubusercontent.com/itchernetski/threads-carousel-claude-skill/HEAD/LICENSE",
+    "threejs-3d-rendering-skills": "https://raw.githubusercontent.com/MengTo/Skills/HEAD/LICENSE",
     "threejs-scroll-worlds": "https://raw.githubusercontent.com/MengTo/Skills/HEAD/LICENSE",
     "ticket-triage-system": "https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/main/customer-support/LICENSE",
     "tiktok-marketing": "https://raw.githubusercontent.com/claude-office-skills/skills-hub/HEAD/LICENSE",
@@ -1246,6 +1385,7 @@
     "vercel-analytics-setup": "https://raw.githubusercontent.com/kanaerulabs/growth-kit/HEAD/LICENSE",
     "verify-claims": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
     "video-comparer": "https://raw.githubusercontent.com/daymade/claude-code-skills/HEAD/LICENSE",
+    "video-explainer": "https://raw.githubusercontent.com/petergyang/video-explainer/HEAD/LICENSE",
     "video-script": "https://raw.githubusercontent.com/indranilbanerjee/digital-marketing-pro/HEAD/LICENSE",
     "vietnam-pdpl-advisor": "https://raw.githubusercontent.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/HEAD/LICENSE",
     "visual-explainer-html": "https://raw.githubusercontent.com/nicobailon/visual-explainer/HEAD/LICENSE",

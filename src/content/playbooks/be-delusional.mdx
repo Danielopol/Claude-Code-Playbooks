@@ -1,0 +1,92 @@
+---
+title: "Be Delusional: Turn Tame Prompts Into 10x Asks"
+description: "Rewrites an incremental request into an order-of-magnitude target (100x faster, half the code deleted, every past bug a test) locked to an invariant that can't be broken and a proof bar"
+seoHook: "Ask an agent to make something a bit faster and you get a small tweak. Ask for 100x and it has to profile, redesign and delete whole layers. This playbook makes Claude raise the target by an order of magnitude, then bolts it to a guardrail so the push can't cheat."
+targetAudience: "software engineers, performance and platform engineers, tech leads cleaning up legacy code, developers writing prompts for coding agents, anyone whose requests to AI feel too timid"
+exampleUseCase: "\"Be delusional: speed up our CI test suite, it takes about 12 minutes\" → Claude names the tame ceiling (shaving a minute with caching), picks the lever (a 10x leap to under 72 seconds), sets the invariant (every test still runs and passes, no test deleted or skipped), sets the proof bar (timed runs on main before and after, plus evidence of the true floor if 10x proves impossible), and hands back one copy-ready prompt"
+category: "developer-tools"
+difficulty: "beginner"
+timeToSetup: "2 minutes"
+author: "DannyMac180"
+sourceUrl: "https://github.com/DannyMac180/skills/blob/main/be-delusional/SKILL.md"
+tags: ["prompts", "prompt-engineering", "performance", "refactoring", "testing", "agents"]
+createdAt: "2026-12-07"
+---
+
+## What This Does
+
+Turns a timid request into a bold one that can still be checked. Adapted from Dan McAteer's (DannyMac180) `be-delusional` skill, which was inspired by [a post from Lauren Tan (@poteto)](https://x.com/poteto/status/2126754224843473374) arguing that your prompts should feel a little delusional: make this 100x faster, delete half the codebase without breaking anything, turn every bug we've ever fixed into a property test.
+
+The reasoning: incremental prompts get incremental work. A 100x target forces profiling, new algorithms and deleted layers, and landing a third of the way there still beats a 20% goal by an order of magnitude. The catch is that the target must be locked to an invariant and a real test.
+
+Before rewriting, Claude answers four questions:
+
+1. **The tame ceiling.** What modest improvement is your request quietly settling for?
+2. **The lever.** A 10x-100x leap on a number, radical subtraction (delete half), total systematisation (every past bug becomes a test), or proof (find every invariant and prove it or break it).
+3. **The hard invariant.** What must stay true so the push can't cheat?
+4. **The proof bar.** What measurement proves success, and what evidence shows the true ceiling if the full target is physically impossible?
+
+Then it writes one copy-ready prompt and stops.
+
+---
+
+## Quick Start
+
+### Step 1: Create a Project Folder
+
+Use your existing project, or start a new folder:
+
+```bash
+mkdir -p ~/Documents/BeDelusional
+```
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in the project folder. If the project already has a `CLAUDE.md`, append it.
+
+### Step 3: Start Working
+
+```bash
+cd ~/Documents/BeDelusional
+claude
+```
+
+Say "be delusional" followed by your task. Inside a codebase, Claude checks the benchmarks, git history and tests first, so the target is based on real numbers.
+
+---
+
+## The Four Levers
+
+| Lever | Pushes | Example target |
+|---|---|---|
+| **10x-100x leap** | A measurable number | Build time from 12 minutes to under 72 seconds |
+| **Radical subtraction** | Size and complexity | Delete 50% of the billing module with zero behaviour change |
+| **Total systematisation** | Coverage | Every bug fixed in the git log becomes a permanent regression or property test |
+| **Proof or counterexample** | Rigour | Every implicit invariant of the queue is formally checked or fuzzed until it breaks |
+
+---
+
+## Examples
+
+- "Be delusional: speed up our CI test suite, it takes about 12 minutes."
+- "Be delusional: clean up the legacy billing module so it's easier to maintain."
+- "Be delusional: add regression tests for the race condition we just fixed in the queue worker."
+- "100x this: our API's p95 latency is 400ms."
+
+---
+
+## Tips & Best Practices
+
+- **Give it the current number.** A baseline (12 minutes, 400ms, 18,000 lines) makes the target concrete and the proof bar measurable.
+- **Push one axis, not more scope.** The playbook escalates the same dimension by an order of magnitude. It won't add features, and you shouldn't ask it to.
+- **Check the invariant before running.** If the guardrail is weak ("tests mostly pass"), tighten it. The invariant is what separates delusional from reckless.
+- **Value the honest floor.** If the run proves 100x is impossible and lands at 8x with evidence of the real ceiling, that's a win, not a failure.
+
+---
+
+## Limitations
+
+- **It rewrites the prompt; it doesn't run it.** Claude stops after the rewrite and waits for you.
+- **Not for routine edits or cautious patches.** A typo or a one-line fix doesn't need an order-of-magnitude target.
+- **The target is only as good as the checks.** Without a test suite or a benchmark, the first task in the rewritten prompt will often be building one.
+- **Related skills from the same author:** [Be Ambitious](/playbooks/be-ambitious) for depth rather than scale, [Move 37](/playbooks/move-37) to reframe a problem, and [Be Superintelligent](/playbooks/be-superintelligent) to rethink a whole plan.

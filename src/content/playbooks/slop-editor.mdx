@@ -1,0 +1,92 @@
+---
+title: "Slop Editor: Use Claude as Your Editor, Not Your Ghostwriter"
+description: "A staged writing workflow where Claude sharpens your thinking, proposes outlines, cold-reads your draft, cuts 10% and riffs on clunky lines, but never writes the draft for you"
+seoHook: "AI-written prose reads like elevator music, and everyone can hear it. But the same models are superb editors. This playbook keeps Claude in that lane: it questions your argument, compares outlines, reads your draft cold and cuts the flab, while every sentence of the draft stays yours."
+targetAudience: "essayists and bloggers, newsletter and Substack writers, founders writing launch posts, people writing tweets and LinkedIn posts, technical writers, anyone who wants AI help without AI-sounding writing"
+exampleUseCase: "\"Cold read my draft.md\" → a fresh-context critique from a reader who never saw your brainstorm: what it thinks you're claiming, the exact paragraphs where it got lost, the ones it would skip, and flow problems, each tied to a paragraph number, with no rewritten prose"
+category: "creative-writing"
+difficulty: "beginner"
+timeToSetup: "2 minutes"
+author: "DannyMac180"
+sourceUrl: "https://github.com/DannyMac180/skills/tree/main/slop-editor"
+tags: ["writing", "editing", "essays", "newsletter", "twitter", "substack", "outlining"]
+createdAt: "2026-12-07"
+---
+
+## What This Does
+
+A complete writing workflow in which Claude acts as thought partner and editor, never ghostwriter. It's adapted from Dan McAteer's (DannyMac180) `slop-editor` pack of eight skills, which is based on Felix Rieseberg's essay [*The slop machine is a great editor*](https://felixrieseberg.com/the-slop-machine-is-a-great-editor/). The essay's point: models still write bland "textual elevator music", but they are excellent at clarifying, questioning and critiquing.
+
+| Stage | Say | What Claude does | What it won't do |
+|---|---|---|---|
+| Router | "slop editor" | Checks your files and tells you which stage is next | Skip ahead or draft |
+| 1. Think | "slop think" | Plays your rough ideas back, red-teams them, pins down audience, stakes and outcome; saves `brief.md` | Write prose |
+| 2. Outline | "slop outline" | Proposes three or four structurally different outlines; saves the one you pick to `outline.md` | Write prose |
+| 3. Draft | *(you)* | Nothing. You close the chat and write a fast throwaway draft into `draft.md` | Write the draft |
+| 4a. Cold read | "cold read" | A fresh-context critique: your claim as a stranger reads it, where it got lost, what it'd skip | Rewrite anything |
+| 4b. Cut | "slop cut" | Counts words, sets a 10% cut target, lists every hedge, filler word and announcer sentence | Edit silently |
+| 4c. Variations | "variations" | Five structurally different versions of one clunky line | Touch anything else |
+| 5. Play | "slop play" | Riffs on key moments through craft lenses (plain-words sharpness, making it strange, coined words, cadence) | Auto-rewrite |
+| Short-form | "slop short" | One-idea check, line-1 audit, a 30-50% compression to tweet length, three or four shapes to steal from | Write from a bare topic |
+
+---
+
+## Quick Start
+
+### Step 1: Create a Writing Folder
+
+```bash
+mkdir -p ~/Documents/Writing/my-essay
+```
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in the writing folder.
+
+### Step 3: Start Writing
+
+```bash
+cd ~/Documents/Writing/my-essay
+claude
+```
+
+Say "slop editor" to see where you are, or start with "slop think" and dump your rough ideas. For a tweet or a Substack Note, paste your rough take and say "slop short".
+
+**Prefer the original skills?** The author also publishes the pack as eight separate Claude Code skills via a plugin marketplace:
+
+```
+/plugin marketplace add DannyMac180/skills
+/plugin install slop-editor@modsmith
+```
+
+---
+
+## The File Trail
+
+```text
+brief.md      from Stage 1: core claim, audience, stakes, desired outcome, counterarguments
+outline.md    from Stage 2: the chosen structure, one line per section
+draft.md      written by you in Stage 3, revised in Stage 4
+edits/        optional saved critiques (cold-read.md, cut-list.md)
+```
+
+Every stage also accepts a file path or pasted text, so you don't need the files for a quick edit.
+
+---
+
+## Tips & Best Practices
+
+- **Actually close the chat for Stage 3.** The throwaway draft is where your thinking finishes. Write it fast and badly; the later stages are for fixing it.
+- **Do the cold read in a fresh session.** A reader who saw your brainstorm can't read cold. If the session already knows the piece, the template hands the critique to a fresh subagent that sees only the draft.
+- **Compare the cold read with your brief.** If "what I think you're claiming" doesn't match `brief.md`, the draft isn't saying it yet. Fix that before cutting words.
+- **Take the 10% seriously.** Stephen King's rule (second draft = first draft minus 10%) almost always makes the piece better. The cut list shows exactly where the words go.
+- **Steal from riffs; don't paste them.** Variations and play give you raw material. Lift a phrase or a shape and keep the rest in your own voice.
+
+---
+
+## Limitations
+
+- **It won't write your draft.** That's the point. If you want an AI-written first draft, this isn't the playbook.
+- **One stage at a time.** Each stage runs when you ask for it. The workflow takes several short sessions, not one prompt.
+- **Short-form needs your own take.** Given just a topic, it asks for a rough one-to-four-sentence draft first.
+- **Lens quality varies.** The literary lenses in Stage 5 are prompts for play, not guaranteed improvements. Use what works.

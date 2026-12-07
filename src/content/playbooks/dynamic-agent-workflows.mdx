@@ -1,0 +1,84 @@
+---
+title: "Dynamic Agent Workflows: Orchestrate Big Tasks With Subagents"
+description: "Turns a large task into a supervised multi-agent workflow: a written plan, self-contained work packets with clear ownership, approval gates, explicit integration and verification against the original goal"
+seoHook: "Throw a big task at several agents at once and you get duplicated work, overwritten files and a pile of raw output nobody integrated. This playbook gives Claude a contract for orchestration: plan first, packets with disjoint ownership, approval before anything consequential, and no 'done' until the evidence says so."
+targetAudience: "developers running large refactors or migrations with Claude Code, tech leads splitting work across subagents, teams doing security or reliability reviews, anyone orchestrating parallel agent work"
+exampleUseCase: "\"Run this as a workflow: audit our API for security and reliability issues and fix the safe ones\" → a .workflow/api-audit/ folder with plan, state and packets (discovery, security review, reliability review, fixes, verification), subagents on disjoint files, an integration note listing what was accepted, rejected and still risky, test results, and a pause for approval before anything touches production"
+category: "developer-tools"
+difficulty: "advanced"
+timeToSetup: "5 minutes"
+author: "DannyMac180"
+sourceUrl: "https://github.com/DannyMac180/skills/blob/main/codex-dynamic-workflows/SKILL.md"
+tags: ["subagents", "orchestration", "multi-agent", "workflow", "verification", "planning"]
+createdAt: "2026-12-07"
+---
+
+## What This Does
+
+An operating contract for orchestrated, multi-agent work. Adapted from Dan McAteer's (DannyMac180) `codex-dynamic-workflows` skill, written for Codex and any agent that supports skills, it works the same way in Claude Code with subagents:
+
+1. **Plan first.** Claude restates the goal and success criteria and writes a short plan into a `.workflow/<slug>/` folder before delegating anything.
+2. **Self-contained packets.** Work is split into packets, each with an objective, context, files, ownership, do and don't lists, expected output and its own verification.
+3. **Disjoint ownership.** Code-editing packets get non-overlapping files, and every worker is told it isn't alone in the codebase and must not revert others' edits.
+4. **Approval gates.** Publishing, production changes, destructive deletion, credential changes and costly workloads wait for your explicit go-ahead. Local edits and checks don't.
+5. **Explicit integration.** Results are synthesised into accepted, rejected, conflicts, decisions and remaining risks, never pasted raw.
+6. **Evidence before done.** Checks run from narrow to broad, skipped checks are reported, and the workflow isn't finished until the success criteria are proven.
+
+It only starts when you ask for orchestration. A task being big doesn't trigger it.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+```bash
+cd your-project
+```
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in the project root, or append it to an existing one.
+
+### Step 3: Start a Workflow
+
+```bash
+claude
+```
+
+Ask explicitly, for example: "Run this as a workflow with subagents: migrate the payments module to the new SDK." Claude writes the plan and packets first; review them before the work fans out.
+
+---
+
+## The Workflow Folder
+
+```text
+.workflow/<slug>/
+|-- plan.md            the human-readable plan
+|-- state.json         status, packets, approvals, verification
+|-- orchestration.md   sequence, branching rules, packet prompts
+|-- packets/           one file per packet
+|-- results/           one file per result
+`-- final-report.md
+```
+
+Add `.workflow/` to `.gitignore` if you don't want run artefacts in the repo. Reusable patterns can be saved as recipes in `.workflow/recipes/`.
+
+---
+
+## Tips & Best Practices
+
+- **Say you want subagents.** The template uses subagents only when you've asked for delegated or parallel work. Otherwise it does each packet as a separate local pass and labels it that way.
+- **Keep the critical path local.** Delegate side work that can run in parallel; work that blocks the next step stays with the main agent.
+- **Approvals are scoped.** Approving a local migration doesn't approve the production one, and asking for an implementation doesn't authorise unrelated external actions.
+- **Read the integration note.** "Rejected" and "Remaining risks" are where problems surface before they ship.
+- **Don't over-plan small work.** For a task one agent can do in a sitting, skip the workflow.
+
+---
+
+## Limitations
+
+- **Overhead.** The plan, packets and integration add structure that only pays off on large or parallel tasks.
+- **Subagent support varies.** Without a subagent runner the workflow still works, but sequentially.
+- **The original skill's helper scripts aren't included.** It ships three small Python scripts that scaffold the folder, collect results and check completeness. The template has Claude create the folder by hand instead. Use the scripts from the source repo if you want them.
+- **Written with Codex in mind.** References to Codex goal mode are dropped here; the workflow itself is agent-agnostic.

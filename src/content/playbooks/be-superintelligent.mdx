@@ -1,0 +1,93 @@
+---
+title: "Be Superintelligent: Rethink Any Plan for Agent Speed"
+description: "Turns a task, roadmap or backlog into a plan written for agent speed: divide the estimate by 30, sort the real blockers from inherited ones, build the checks first, and log real failures in IMPOSSIBLE.md"
+seoHook: "Most teams hand an agent a 90-day plan written for human speed and celebrate finishing it in 30. The plan itself was the bottleneck. This playbook makes Claude redesign the plan for what agents can actually do, and insists on the checks that stop 10x speed from becoming 10x slop."
+targetAudience: "engineering leads, product managers planning a quarter, founders and indie hackers, CTOs at small teams, developers with a long backlog, anyone whose roadmap was written before coding agents"
+exampleUseCase: "\"/be-superintelligent We scoped enterprise SSO for next quarter, about 10 weeks\" → Claude places the plan on the 2x-100x ladder, names your anchor and its own urge to hedge, asks what it would take to ship in about 2 days, sorts every blocker into real, inherited and verification piles, picks a play (end-to-end prototype in a sandbox), spells out four layers of checks, and hands back one copy-ready prompt with a definition of done, then waits for your go-ahead"
+category: "product-management"
+difficulty: "intermediate"
+timeToSetup: "2 minutes"
+author: "DannyMac180"
+sourceUrl: "https://github.com/DannyMac180/skills/blob/main/be-superintelligent/SKILL.md"
+tags: ["planning", "roadmap", "backlog", "agents", "verification", "prompts", "experiments"]
+createdAt: "2026-12-07"
+---
+
+## What This Does
+
+Takes a task, project, roadmap, backlog or time estimate and redesigns it for agent-speed execution. The method comes from Addy Osmani's essay [*Your Ambition is your Agent's Bottleneck*](https://x.com/addyosmani/status/2128026328871952420), turned into a skill by Dan McAteer (DannyMac180).
+
+The skill's target is **dual conservatism**. People anchor on how long work used to take, and models trained on human writing hand those cautious timelines straight back. Claude works through five steps:
+
+1. **The ladder.** Is this a 2x plan (the same thing faster), 5x (parallel streams), 10x (different things) or 100x (different questions)? Claude also names your conservative anchor and its own urge to hedge.
+2. **Divide by 30.** Ten weeks becomes about two days. Claude doesn't promise that date. It asks what would have to be true to hit it, and sorts every blocker into **real** constraints (start today), **inherited** ones (cut them) and **verification** gaps (build those first).
+3. **The play.** End-to-end prototype, batching by risk and verifiability, a funnel of quick prototypes instead of a meeting, a flagged bet with a kill date, or the "two-person competitor" test for strategy.
+4. **Checks first.** A written spec of what "good" means, automated rejection, safe exposure (flags, previews, rollback), and a real signal with a kill rule.
+5. **One prompt.** A copy-ready prompt with the goal, guardrails and a definition of done, but no scripted steps. Then Claude stops and waits for you.
+
+When an ambitious run fails, a second mode logs it in `IMPOSSIBLE.md` with an honest diagnosis. A third mode re-runs open entries when your checks or the model improve.
+
+---
+
+## Quick Start
+
+### Step 1: Create a Project Folder
+
+Use your existing project, or start a new folder:
+
+```bash
+mkdir -p ~/Documents/BeSuperintelligent
+```
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in the project folder. If the project already has a `CLAUDE.md`, append it.
+
+### Step 3: Start Working
+
+```bash
+cd ~/Documents/BeSuperintelligent
+claude
+```
+
+Say "be superintelligent" followed by your task, plan or estimate. Inside a real codebase, Claude reads your tests, CI config and roadmap docs first, so the checks it names are ones you can actually run.
+
+---
+
+## Examples
+
+- "Be superintelligent: we scoped enterprise SSO for next quarter, about 10 weeks."
+- "Be superintelligent: here's our prioritised Q2 backlog. What can we ship this month without drowning in review?"
+- "Be superintelligent: we've debated three onboarding ideas for two weeks."
+- "Log to IMPOSSIBLE.md: the agent couldn't migrate our billing webhooks without breaking the idempotency tests."
+- "Re-test the impossible list."
+
+---
+
+## The Three Piles
+
+| Pile | Examples | What to do |
+|---|---|---|
+| **Real constraints** | Legal or security review, migration runtime, customer notice periods, third-party dependencies | Start them in parallel today. They are the real plan. |
+| **Inherited constraints** | Multi-round design docs, "QA needs a week", sprint ceremonies, sequential handoffs | Cut or bypass. They were sized for human-speed work. |
+| **Verification constraints** | "We wouldn't know if it worked", nobody can review that much, no sandbox or evals | Build these first. They set the real speed limit. |
+
+---
+
+## Tips & Best Practices
+
+- **Give it a number.** The divide-by-30 step needs an estimate. If your plan has no timeline, say how long you think it would take.
+- **Treat the divided date as a question.** "Two days" isn't a commitment. It shows which blockers are real and which are habit.
+- **Build the missing checks before the feature.** If Claude says there's no automated way to reject bad output, that check is the first task.
+- **Agree the kill date up front.** Cheap experiments become permanent maintenance unless the threshold and kill date are written down before launch.
+- **Keep the log honest.** Mark an entry `model-ceiling` only when the goal and the check were both clear. Most walls turn out to be `underspecified` or `missing-check`, and those you can fix today.
+
+---
+
+## Limitations
+
+- **It plans; it doesn't run until you say so.** Upgrade mode ends with a prompt and waits for your go-ahead.
+- **It writes to your repo.** Log mode creates or updates `IMPOSSIBLE.md` in the repo root. Commit it, or add it to `.gitignore` if you'd rather keep it local.
+- **Not for small edits.** On a one-line fix or a typo, the ladder and the piles are overkill.
+- **Speed is capped by your checks.** The playbook won't recommend a 10x build without verification, so a project with no tests or previews starts with building them.
+- **Related skills from the same author:** for depth on a single task, use [Be Ambitious](/playbooks/be-ambitious).

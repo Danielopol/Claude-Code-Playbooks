@@ -1,0 +1,82 @@
+---
+title: "Fable 5.2 Prompt Audit: Find Instructions Written for Older Claude Models"
+description: "Audits a project's CLAUDE.md, skills, memory files, prompts and harness code against the seven kinds of instruction Anthropic says to reconsider on Claude Fable 5.2, and reports each with a proposed fix"
+seoHook: "Prompts tuned for earlier Claude models carry lines that now cost money, cause side effects or do nothing: standing orders to delegate, token budgets in the prompt, 'don't think' instructions, harness code that rewrites old turns. This playbook finds every one of them across your project and proposes the fix, without touching a file until you say so."
+targetAudience: "developers upgrading an app or agent to Claude Fable 5.2, maintainers of CLAUDE.md files and skills, teams running Claude in production harnesses, prompt engineers, platform engineers building on the Claude API"
+exampleUseCase: "\"Audit this repo's prompts for Fable 5.2\" → an inventory of every instruction surface (CLAUDE.md, .claude/ skills, memory notes, system prompts in code, tool descriptions, the request loop), then a report: findings ordered by likely cost (for example R2: harness/prompt.py:41 writes 'You have 20,000 tokens left' into the prompt, action: test without it), clean surfaces, skipped files, and a question about which fixes to apply"
+category: "developer-tools"
+difficulty: "intermediate"
+timeToSetup: "2 minutes"
+author: "DannyMac180"
+sourceUrl: "https://github.com/DannyMac180/skills/blob/main/fable-5-2-prompt-audit/SKILL.md"
+tags: ["claude-fable", "prompts", "migration", "claude-md", "audit", "claude-api", "agents"]
+createdAt: "2026-12-07"
+---
+
+## What This Does
+
+Anthropic's guide [*Prompting Claude Fable 5.2*](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2) has a section on instructions written for earlier models that now raise cost, cause side effects or have no effect. This playbook, adapted from Dan McAteer's (DannyMac180) `fable-5-2-prompt-audit` skill, turns that section into seven checks and runs them over your whole project:
+
+| Check | Looks for | Action |
+|---|---|---|
+| **R1** | Standing orders to delegate to subagents | Test, then remove what's not needed |
+| **R2** | A token budget written into the prompt text | Test without it |
+| **R3** | Harness code that edits earlier turns, the system prompt or the tool list mid-conversation | Keep history append-only |
+| **R4** | "Treat that earlier answer as done" lines | Leave out or test |
+| **R5** | Instructions not to think | Remove; lower the effort level instead |
+| **R6** | Hard style caps such as words per sentence | Remove |
+| **R7** | Built-up rules and notes: stale cautions, absolute rules with no scope or reason | Delete or rewrite with scope and reason |
+
+Each check has an explicit "don't flag" list, so it won't touch confirmation steps for risky actions, `max_tokens` settings or ordinary tone preferences. It reads every surface in full, reports findings with `file:line`, and **edits nothing until you choose** which fixes to apply.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+```bash
+cd your-project
+```
+
+### Step 2: Download the Template
+
+Click **Download** above. Save it outside the files being audited (for example `~/Documents/PromptAudit/CLAUDE.md`) and paste it into your session, so the audit doesn't read its own instructions as project instructions.
+
+### Step 3: Run the Audit
+
+```bash
+claude
+```
+
+Say "audit this project's prompts for Fable 5.2". Claude lists every instruction surface first, then reports.
+
+---
+
+## Where It Looks
+
+- **Instruction files:** `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursorrules`, at any depth
+- **Agent configuration:** `.claude/` skills, agents, commands and hook prompts; `SKILL.md` files; plugin manifests
+- **Memory and notes:** `MEMORY.md`, `NOTES.md`, scratchpads and handoff files
+- **Prompt files:** `prompts/`, `*.prompt`, templates in markdown, YAML or JSON
+- **Source code:** system prompt strings and message builders
+- **Tool definitions:** especially tools that start subagents
+- **Harness code:** the request loop, where R2 and R3 usually hide
+
+---
+
+## Tips & Best Practices
+
+- **Check the guide hasn't moved.** The checklist reflects the guide as of 2026-11-10. With network access, Claude compares it with the live section first and tells you if any check changed. The original skill includes a script that does this check automatically.
+- **Respect "test", not "remove".** R1, R2 and R4 say to test before deleting. Run a few real tasks with and without the line before deciding.
+- **Apply harness changes in new conversations.** Changing a system prompt or tool description that a running harness sends can get a resumed conversation rejected by the API. The report flags this when it applies.
+- **Answer the R7 questions.** When the reason for an old caution isn't in the project, the audit asks you instead of proposing a deletion.
+
+---
+
+## Limitations
+
+- **Only the seven checks.** A badly written instruction that matches none of them is not reported. For general prompt quality, use a prompt-review playbook.
+- **Specific to Claude Fable 5.2.** The checks come from that model's guide. Later guides may change them.
+- **Behaviour-dependent checks need real runs.** Some findings land in "needs a test" because the files alone can't show what the model does.
+- **Report first.** Nothing is changed until you pick findings, and then only those lines.

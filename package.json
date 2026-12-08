@@ -7,6 +7,7 @@
     "prebuild": "node scripts/build-index.mjs",
     "build": "next build",
     "index": "node scripts/build-index.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "start": "next start",
     "cf:build": "opennextjs-cloudflare build && node scripts/cloudflare-assets.mjs",
     "preview": "npm run cf:build && opennextjs-cloudflare preview",

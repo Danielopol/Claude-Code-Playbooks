@@ -17,6 +17,17 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
+# OAI-SearchBot powers ChatGPT search citations (no training use)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /go/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /go/
+
 User-agent: Google-Extended
 Allow: /
 

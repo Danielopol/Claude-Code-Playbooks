@@ -1,0 +1,91 @@
+---
+title: "Teach Enhance: Build an ADHD-Friendly HTML Course With Claude"
+description: "A Claude skill that teaches you a topic over several sessions and delivers each lesson as a polished HTML page. Each lesson has a TL;DR, a worked example, two quizzes and a recap, plus reading aids: a progress bar, focus mode, glossary tooltips, read time and an in-browser neural read-aloud."
+seoHook: "Learning from a chat transcript is hard to come back to. You lose your place, the answers scroll away, and nothing builds on the last session. Teach Enhance turns the same tutoring into a real course, with one short lesson at a time pitched at your level."
+targetAudience: "self-taught learners, people with ADHD who need structure and short lessons, developers learning a new stack, career changers, teachers prototyping course material"
+exampleUseCase: "\"/teach-enhance I want to learn SQL for my analytics job\" → Claude asks why you're learning (MISSION.md), collects trusted sources, and builds lesson 0001 as an HTML page with a TL;DR, a diagram, a worked example, a mid-lesson quiz, a retrieval quiz and a recap; the next session starts from what the learning records say you've mastered"
+category: "education"
+difficulty: "intermediate"
+timeToSetup: "10 minutes"
+author: "thattimc"
+sourceUrl: "https://github.com/thattimc/skills/tree/main/skills/teach-enhance"
+tags: ["learning", "online-course", "adhd", "html", "tutoring", "spaced-retrieval", "text-to-speech", "education"]
+createdAt: "2026-12-08"
+---
+
+## What This Does
+
+Teach Enhance combines a teaching method with a finished presentation. The method builds on Matt Pocock's `/teach` skill. It uses a **workspace** that remembers you between sessions:
+
+- `MISSION.md`: why you're learning.
+- `RESOURCES.md`: trusted sources that every claim is drawn from.
+- `GLOSSARY.md`, printable reference cards, and `learning-records/`, which track what you've shown you understand.
+
+Each lesson is pitched at your **zone of proximal development**: hard enough to stretch you, with one clear win.
+
+Each lesson is a single HTML file with a fixed structure: **TL;DR → 2-4 short sections with a diagram and a worked example → Quick check quiz → Retrieval check quiz → Recap**. The shared assets add ADHD-friendly reading aids to every lesson: a progress bar, a focus mode that dims everything but the current line, read time, glossary tooltips, an "On this page" list, light and dark themes, and a neural **read-aloud** voice that runs in the browser and highlights each word.
+
+---
+
+## Quick Start
+
+### Step 1: Install the Plugin
+
+```
+/plugin marketplace add thattimc/skills
+/plugin install tim-skills@thattimc
+```
+
+You need `python3`. The skill uses it to wire the shared assets into your lessons and to serve them locally.
+
+### Step 2: Or Use the Template
+
+Click **Download** above for the teaching method and lesson structure as a `CLAUDE.md` you can use in any folder. The template doesn't include the original's ready-made CSS and JavaScript components, so Claude builds simpler equivalents.
+
+### Step 3: Start a Course
+
+Make an empty folder for the course, open Claude Code in it, and run:
+
+```
+/teach-enhance I want to learn statistics for A/B testing
+```
+
+The skill is user-invoked only, so it won't start by itself.
+
+### Step 4: Open the Lessons
+
+The lessons must be served over http, not opened as files, for the read-aloud to work:
+
+```bash
+python3 -m http.server 8137 --directory .
+```
+
+Then open `http://localhost:8137/lessons/`.
+
+---
+
+## Tips & Best Practices
+
+- **Write a real mission.** "Pass the SQL screen for analyst jobs by March" gives much better lessons than "learn SQL".
+- **Add sources you trust** to `RESOURCES.md` before the first lesson. Everything is grounded there.
+- **Answer the quizzes honestly.** The learning records decide how hard the next lesson is.
+- **Use focus mode** on long lessons. It dims everything except the current line.
+
+---
+
+## Limitations
+
+- The read-aloud downloads an ~80 MB voice model in the browser the first time it's used. It works best in Chrome with WebGPU, is slower in Safari, and falls back to your system voice when you're offline or open the file directly.
+- Diagrams only switch to dark mode correctly if they follow the skill's diagram kit.
+- It's built for a single learner over many sessions, not for publishing a public course.
+
+---
+
+## Safety Notes
+
+An automated security scan of the skill folder rated it SAFE. Its one medium note was that the skill declares no tool scope while its scripts read and write files and use the network. A static scan isn't proof of safety. Network use you should know about:
+
+- **Setup** downloads the highlight.js library from the cdnjs CDN into your course folder.
+- **Read-aloud** loads the Kokoro library from the esm.sh CDN, plus its voice model, in your browser.
+
+Everything else runs locally.

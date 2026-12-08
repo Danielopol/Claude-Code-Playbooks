@@ -1,0 +1,90 @@
+---
+title: "ADHD-Friendly Technical Writer: STE-Inspired Docs and Runbooks"
+description: "A Claude skill for writing setup guides, runbooks and tutorials that a distracted reader can follow and resume. It combines ASD-STE100-inspired sentence limits (8-15 word target, 20/25 word ceilings) with a Goal / You need / Expected result / Problem-Cause-Solution template and a 15-point release checklist."
+seoHook: "Docs rarely fail because a reader can't understand them. They fail because the reader got pinged at step 4, came back, and couldn't tell which value 'the previous value' meant."
+targetAudience: "technical writers, developer advocates, SREs writing runbooks, engineers documenting internal tools, people writing instructions for AI agents, writers whose readers have ADHD or are working in a second language"
+exampleUseCase: "\"Rewrite our API key setup guide\" → A doc that opens with 'Goal:' and a 'You need:' list, puts one action per numbered step, adds an 'Expected result:' after each command, names the exact setting instead of 'the value from before', and ends with a Problem / Cause / Solution section"
+category: "developer-tools"
+difficulty: "beginner"
+timeToSetup: "2 minutes"
+author: "mshojaei77"
+sourceUrl: "https://github.com/mshojaei77/adhd-friendly-ste-technical-writer"
+tags: ["technical-writing", "documentation", "asd-ste100", "simplified-technical-english", "adhd", "runbooks", "cognitive-accessibility"]
+createdAt: "2026-12-08"
+---
+
+## What This Does
+
+The skill turns dense technical prose into documents that take less working memory to follow. It uses two sets of rules:
+
+- **Sentence discipline inspired by ASD-STE100** (Simplified Technical English): a target of 8-15 words per sentence, a hard ceiling of 20 words for instructions and 25 for descriptions, conditions before commands, and consistent terms.
+- **ADHD-friendly navigation:** the goal comes first, there's one action per step, and literal headings work like search queries. Long procedures show `Step N of M`, and optional background is kept out of the required path.
+
+The idea that ties them together is **resumability**. Every step should make sense to someone returning from an interruption. So steps repeat the exact noun ("the OpenRouter API key") instead of "it" or "the value you copied earlier", and every important command is followed by an observable `Expected result:`.
+
+---
+
+## Quick Start
+
+### Step 1: Download the Template
+
+Click **Download** above and add it to the `CLAUDE.md` of your docs repo. It includes the procedure, output template, examples and checklist.
+
+### Step 2: Or Install the Original Skill
+
+```bash
+npx skills add mshojaei77/adhd-friendly-ste-technical-writer
+```
+
+The original was written for the Hermes agent. Its tool names, such as `read_file`, are Hermes tools, but the writing rules work in any agent.
+
+### Step 3: Ask for a Doc
+
+```
+Rewrite docs/setup.md with the ADHD-friendly technical writer rules
+Review docs/runbook-db-failover.md against the checklist
+```
+
+---
+
+## The Output Template
+
+Every document follows the same skeleton:
+
+1. **Goal:** one sentence.
+2. **You need:** versions, files, permissions, starting state.
+3. **Numbered sections:** one action each, followed by `Expected result:`.
+4. **If something goes wrong:** Problem, Cause, Solution.
+5. **Done:** the final state, plus `Next:`.
+
+---
+
+## Examples
+
+| Avoid | Use |
+|---|---|
+| "Open Settings, select Models, choose Qwen, enter the API key, and select Save." | Five numbered steps, one action each |
+| "Paste the value that you copied previously." | "Paste the **OpenRouter API key** into `OPENROUTER_API_KEY`." |
+| "Repeat the previous procedure for the other files." | "Repeat steps 2-4 for `config.yaml` and `providers.yaml`." |
+
+---
+
+## Tips & Best Practices
+
+- **Treat 8-15 words as a target, not a law.** The hard limits are 20 words for instructions and 25 for descriptions. Split sentences; don't drop steps.
+- **Keep `Step N of M` up to date.** A stale progress label is worse than none.
+- **Verify before you write.** Commands, paths and expected outputs should come from the real project, never be made up for the example.
+- **Also useful for agent prompts.** Instructions for an AI agent benefit from the same rules: one action per step and conditions first.
+
+---
+
+## Limitations
+
+- It's a house style, not certified ASD-STE100. The official standard includes a controlled dictionary of about 900 words, which this skill doesn't use.
+- It isn't a substitute for safety, legal or accessibility review with real users.
+
+---
+
+## Safety Notes
+
+An automated security scan of the whole repository rated it SAFE. The only findings were two medium notes about the unpinned `npx skills` install command. The skill is instructions only. A static scan isn't proof of safety.

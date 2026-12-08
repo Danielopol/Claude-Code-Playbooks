@@ -1,0 +1,107 @@
+---
+title: "Reverse To-Do List: ADHD Done-List With Effort Scores"
+description: "A Claude skill that logs what you actually did instead of what you didn't. It sorts each entry into one of six categories, gives it a 0-100 effort score where 100 is a full day of human output, and writes daily recaps and weekly reviews that don't let your brain discount the work."
+seoHook: "An ADHD brain wipes the day's wins almost as they happen, then tells you at 11pm that you did nothing. A reverse to-do list keeps the receipts, including the invisible stuff that never makes it onto a normal list."
+targetAudience: "adults with ADHD, people with depression or burnout who measure themselves harshly, caregivers whose work is mostly invisible, therapists and coaches suggesting done-lists to clients"
+exampleUseCase: "\"brushed teeth, finally answered Avi, 2 hour focus block on the proposal\" → Three entries logged to today's file (Self-Care 5, Small Tasks 10 with the 'finally' bonus, Big Brain Hours 45) and a one-line reply; at night 'wrap up my day' reads the list back with a total and a recap pitched to how hard the day was"
+category: "personal-development"
+difficulty: "beginner"
+timeToSetup: "5 minutes"
+author: "lazyfoxjumps"
+sourceUrl: "https://github.com/lazyfoxjumps/Reverse-To-Do-List"
+tags: ["adhd", "done-list", "journaling", "self-compassion", "habit-tracking", "neurodivergent", "obsidian", "notion"]
+createdAt: "2026-12-08"
+---
+
+## What This Does
+
+A normal to-do list shows what's left. A reverse to-do list shows what you did. You tell Claude what you just did, in any form ("brushed teeth, answered Avi, paid 2 bills"). Claude splits it into entries, sorts each into one of six categories, scores it, and appends it to a markdown file for the day.
+
+There are three modes:
+
+- **Log** (default): any time you mention something you did. Claude replies in one line.
+- **Recap**: "wrap up my day" totals the day and writes a recap. The tone shifts with how hard the day was: very gentle under 30 points, blunt and validating past 100.
+- **Review**: "review my week" or "review my month" looks for real patterns, such as days that always dip, one category eating the week, or no rest at all. It skips generic stats.
+
+The scoring is the core idea. **100 points is a full, ordinary human day**, so brushing your teeth and taking your meds is about 5, and a funeral or a job interview can be 70 or more. Scores go up on bad days, for "finally" tasks, and for things you almost didn't log because they "don't count."
+
+---
+
+## Quick Start
+
+### Step 1: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in a folder you use for personal notes. The template inlines the categories and scoring, so it works on its own.
+
+### Step 2: Or Install the Original Skill
+
+The original skill adds Obsidian and Notion syncing. Clone it into your skills folder. The README's clone URL uses the repo's old name. GitHub redirects it, but this is the current one:
+
+```bash
+git clone https://github.com/lazyfoxjumps/Reverse-To-Do-List.git ~/.claude/skills/reverse-todo
+cp ~/.claude/skills/reverse-todo/config.example.json ~/.claude/skills/reverse-todo/config.json
+```
+
+Edit `config.json` to set the log folder and turn sync on or off.
+
+### Step 3: Start Logging
+
+Tell Claude what you did, whenever you remember. At the end of the day, say "wrap up my day".
+
+---
+
+## The Six Categories
+
+| Category | Examples |
+|---|---|
+| Small Tasks | A reply, a bill, dishes, a grocery run, a form |
+| Self-Care | A real meal, meds, a shower, therapy, a walk |
+| Emotional Stuffs | A hard conversation, saying no, setting a boundary, a grief day, masking through an event |
+| Big Brain Hours | Planning, deciding, focused problem-solving |
+| Creative Time | Writing, art, music, building for fun |
+| Rest | A nap, a show, deliberate time off |
+
+---
+
+## How Scoring Works
+
+| Score | Typical entry |
+|---|---|
+| 1-5 | Got out of bed, drank water, brushed teeth |
+| 6-15 | One email, one bill, a real meal, a short walk |
+| 16-35 | A focused work block, a hard conversation, a workout |
+| 36-65 | A multi-hour work session, a call you'd been avoiding, a family event you masked through |
+| 66-100 | Surgery, a funeral, a job interview, finishing a major project |
+
+Adjustments:
+
+- **Bad day:** x1.5 to x2
+- **Invisible labour:** x1.3 to x1.5
+- **Starting something avoided:** +1 to +5
+- **"Finally" tasks:** x1.5
+
+---
+
+## Tips & Best Practices
+
+- **Log the small stuff.** The skill is built for entries you'd normally think are too small to count.
+- **Mention context.** Saying you're sick or had no sleep lets the bad-day adjustment apply.
+- **Use it when you spiral.** "I didn't do anything today" makes Claude read today's file back to you.
+- **Run a weekly review.** It shows patterns you can't see day to day, such as a week with no rest entries.
+
+---
+
+## Limitations
+
+- It's a self-compassion tool, not a productivity system, and it won't tell you what to do next. Pair it with a task manager if you need one.
+- The scores are a rough calibration, not a measurement. They exist so a hard day reads as a hard day.
+- The original's voice is casual and includes swearing. Edit the template if that doesn't suit you.
+
+---
+
+## Safety Notes
+
+An automated security scan rated the original repository CAUTION. We read its three high findings in context, and all are false positives. They matched wording like "Never lecture" and the sync docs' "no warning" behaviour when a sync target is turned off. A static scan isn't proof of safety. If you install the original:
+
+- **Your log is personal data.** Entries often include health, moods and hard conversations. With sync on, the skill copies each day's file into your Obsidian vault and creates a Notion database for it. Leave sync off if you don't want that data in Notion.
+- **Notion setup changes your workspace.** On first use with Notion sync on, it asks for a parent page and creates a database there.

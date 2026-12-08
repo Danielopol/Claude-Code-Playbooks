@@ -1,0 +1,102 @@
+---
+title: "AI Chief of Staff: An ADHD Session Loop on an Obsidian Vault"
+description: "A Claude Code system built by a non-coder with ADHD: an Obsidian vault plus four commands (/setup, /start, /sync, /wrap). Every session opens with a Must/Should/Could briefing, and every session closes by writing down what shipped. Four operating laws keep Claude from inventing facts or acting before you say go."
+seoHook: "Every new Claude session forgets who you are and where you left off, and an ADHD brain loses the thread between Tuesday and Friday too. This system keeps the thread in plain markdown files, so each morning starts with one Must, one quick win, and no guilt about the days you skipped."
+targetAudience: "people with ADHD juggling consulting, content and personal projects, non-coders using Claude Code as a daily assistant, Obsidian users, freelancers who lose track of waiting-for items, anyone tired of re-explaining themselves every session"
+exampleUseCase: "\"/start\" after four days away → A shortened briefing that leads with what's still in place, one easy way back in, 🔴 Must: send the client invoice, 🟢 Could: reply to Sam (10 min), a flag that two Waiting For items are overdue, and 'What do you want to work on?'"
+category: "personal-development"
+difficulty: "beginner"
+timeToSetup: "20 minutes"
+author: "jdpolasky"
+sourceUrl: "https://github.com/jdpolasky/ai-chief-of-staff"
+tags: ["chief-of-staff", "adhd", "obsidian", "memory", "daily-briefing", "executive-function", "claude-code", "personal-assistant"]
+createdAt: "2026-12-08"
+---
+
+## What This Does
+
+A personal **chief of staff** that runs on Claude Code and an Obsidian vault. Its key idea is that *the loop is the thing*. The commands are cheap; the value is in the state they read and write. Claude doesn't need to be smarter, it needs to be oriented.
+
+| Command | When | What it does |
+|---|---|---|
+| `/setup` | Once | A conversational wizard that writes your `CLAUDE.md`, seeds memory, and copies the vault templates |
+| `/start` | Opening every session | Reads your Command Center and To-Do, gives a 🔴 Must / 🟡 Should / 🟢 Could briefing, and flags overdue Waiting For items |
+| `/sync` | Mid-session (optional) | Saves decisions to memory and proposes edits if priorities shifted |
+| `/wrap` | Closing every session | Logs what shipped, moves done tasks, writes the hand-off for next time, and names your wins |
+
+The **re-entry check** is designed for ADHD gaps. If your last session was three or more days ago, `/start` gives a shorter briefing that leads with what's still in place and one easy way back in, with no guilt.
+
+---
+
+## Quick Start
+
+### Step 1: Prerequisites
+
+Claude Code, a paid Claude subscription, Git, and Obsidian with a vault.
+
+### Step 2: Download and Set Up
+
+```bash
+git clone https://github.com/jdpolasky/ai-chief-of-staff
+cd ai-chief-of-staff
+claude
+```
+
+Then run `/setup`. Four questions get you a working system.
+
+### Step 3: Run the Loop
+
+Start every session with `/start` and end it with `/wrap`.
+
+### Or Use the Template
+
+Click **Download** above for a single `CLAUDE.md` with the loop and the four laws. Point it at your vault path. Without the repo, the slash commands don't exist, so type "start", "sync" and "wrap" as normal messages.
+
+---
+
+## The Four Operating Laws
+
+The author added these after real failures:
+
+1. **Operating constraint:** when you flag a problem, Claude diagnoses, proposes and waits for "go" before changing anything.
+2. **Verification protocol:** no fact about your life goes in a reply unless it's on file. Otherwise Claude says "I don't have that" and asks.
+3. **Scope discipline:** a bug fix stays a bug fix. Adjacent work gets mentioned, not done.
+4. **Execute, don't meta-talk:** once a task is approved, the first output is the work, not "on it".
+
+These work in any `CLAUDE.md`, even without the rest of the system.
+
+---
+
+## The Vault
+
+- **Command Center:** your 2-4 life lanes, this week's top priority, and a state check (energy, blocker, next action).
+- **To-Do:** four quadrants, a Waiting For table with follow-up dates, and Done.
+- **`_system/`:** the session log, the last-session hand-off, and a short "hot" snapshot of work in progress.
+
+Everything is plain markdown on your disk, so it survives model changes and vendor changes.
+
+---
+
+## Tips & Best Practices
+
+- **Never skip `/wrap`.** It writes the hand-off that makes the next `/start` work.
+- **Use Waiting For.** Follow-up dates on things you're waiting on are the briefing's most useful flags.
+- **Audit every 7 sessions.** `/wrap` prompts you. Prune stale memory before it misleads Claude.
+- **Try version 2.** The author calls this "chapter one". The current system is [chief-of-staff-2](https://github.com/jdpolasky/chief-of-staff-2).
+
+---
+
+## Limitations
+
+- It's an operating shell for a task manager, not a task manager or a life coach.
+- Email and calendar briefings need Gmail, Google Calendar or Google Drive connectors, which are optional.
+- It's built around one person's workflow. Expect to adjust lanes and wording.
+
+---
+
+## Safety Notes
+
+An automated security scan rated the original repository high risk (DO_NOT_INSTALL). We read each high finding in context. They're false positives: an HTML comment in a memory template, and a README command that downloads and runs Anthropic's official Claude Code installer from claude.ai. A static scan isn't proof of safety. Things to know:
+
+- **Your memory is plain text.** Profile, projects and session notes live in markdown files in the project folder and the vault. Don't push them to a public repo.
+- **Connectors widen access.** Gmail, Calendar and Drive let `/start` read your mail and schedule. Connect them only if you want that in every briefing.

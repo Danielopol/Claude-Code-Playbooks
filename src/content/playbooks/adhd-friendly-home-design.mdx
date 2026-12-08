@@ -1,0 +1,83 @@
+---
+title: "ADHD-Friendly Home Design: Room-by-Room Sensory and Layout Advisor"
+description: "A Claude skill that analyses a room for someone with ADHD and returns a structured design plan: a 0-10 sensory-load score, sensory, organisation and zoning recommendations, morning, work and bedtime scenarios, prioritised P0-P3 changes, and sources for its main claims. It works in English and Vietnamese."
+seoHook: "An ADHD-friendly room isn't about Pinterest storage bins. It's about what pulls your attention, what overloads your senses, and where your keys end up. This skill scores a space for sensory load and tells you which cheap change to make first."
+targetAudience: "adults with ADHD setting up a home office or bedroom, parents designing a homework space for a child with ADHD, occupational therapists, interior designers working with neurodivergent clients, renters who can't renovate"
+exampleUseCase: "\"Make my home office ADHD-friendly; it's a small rental with one window and I get distracted by everything\" → A few intake questions, then a report: sensory-load score 7/10 driven by visual clutter and a desk facing the doorway, P0: turn the desk and add a launch-pad shelf, P1: warm-light evening lamp, plus a morning, work and evening walkthrough and labelled sources"
+category: "personal-development"
+difficulty: "beginner"
+timeToSetup: "5 minutes"
+author: "dungnotnull"
+sourceUrl: "https://github.com/dungnotnull/adhd-friendly-home-design-agent-skill"
+tags: ["adhd", "home-design", "sensory-processing", "interior-design", "home-office", "executive-function", "environmental-psychology", "neurodivergent"]
+createdAt: "2026-12-08"
+---
+
+## What This Does
+
+The skill runs a structured analysis of a space for someone with ADHD, in stages:
+
+1. **Gather requirements:** the room, who uses it, how ADHD shows up for them, their sensory sensitivities, budget, and whether they rent.
+2. **Collect evidence:** sources labelled by strength, from peer-reviewed research down to anecdote.
+3. **Analyse:** sensory design (light, noise, colour, visual complexity), organisation for executive function, zones and transitions, and sleep.
+4. **Advise:** one verdict (Optimised, Conditional, High Sensory Load Risk, or Inconclusive), with a **0-10 sensory-load score**.
+
+It ends with a fixed report: recommendations, morning, work and bedtime scenarios, at least three risks, **P0-P3 priority changes**, an evidence chain, and a disclosure that it isn't medical advice. Conflicts are resolved in the order **Safety > Sensory > Organisation > Aesthetics**.
+
+Before delivering, it checks its own output against quality gates: at least three sources, a risk disclosure, sensory and organisation both covered, and every claim either sourced or tagged as judgement.
+
+---
+
+## Quick Start
+
+### Step 1: Download the Template
+
+Click **Download** above and add it to your `CLAUDE.md`, or paste it into a Claude Project's instructions. The template keeps the method and report format, without the original's research crawler.
+
+### Step 2: Or Install the Original
+
+```bash
+git clone https://github.com/dungnotnull/adhd-friendly-home-design-agent-skill.git
+cd adhd-friendly-home-design-agent-skill
+pip install -r requirements.txt
+```
+
+Then copy the skill files into `~/.claude/skills/`, as the README describes.
+
+### Step 3: Describe the Space
+
+```
+Make my bedroom ADHD-friendly. I can't wind down at night.
+Design a homework corner for my 9-year-old with ADHD.
+Tối ưu phòng làm việc cho người mắc ADHD
+```
+
+Photos help a lot.
+
+---
+
+## Tips & Best Practices
+
+- **Mention renting and budget.** The P0 changes then favour cheap, reversible fixes like turning the desk or adding a lamp.
+- **Describe the sensory triggers.** "Noise from the street" and "I lose things on the counter" lead to very different plans.
+- **Check the numbers.** If the report cites a specific lux or decibel target, look up the cited standard yourself before buying anything.
+- **Involve an OT for children** with significant sensory processing difficulties.
+
+---
+
+## Limitations
+
+- It's design guidance, not diagnosis or treatment.
+- The original's reference table pairs specific lighting, noise and temperature ranges with named standards. We haven't checked those figures against the standards, so this page doesn't repeat them, and the template asks Claude to cite the current standard or describe the direction instead.
+- Its research crawler and Python tooling are optional extras. Most of the value is in the method.
+
+---
+
+## Safety Notes
+
+An automated security scan rated the original repository high risk (DO_NOT_INSTALL), with partial coverage. We read each high finding in context:
+
+- **False positive:** a `.env` mention in `setup.py` is only a line in a generated `.gitignore`.
+- **Real point, the knowledge crawler.** `tools/knowledge_updater.py` fetches papers and RSS items (Semantic Scholar, arXiv, ADHD news feeds) and appends them to `SECOND-KNOWLEDGE-BRAIN.md`, which the skill then reads as its knowledge base. The feed URLs can be changed through environment variables. Anything a feed contains ends up in text Claude trusts, which makes it a possible route for prompt injection. Run the crawler only against sources you trust, skim what it adds, or skip it and use the template on this page.
+
+A partial, static scan isn't proof of safety.

@@ -415,6 +415,16 @@ export default function ClaudeSkillsAdhdPage() {
         build a system. It&apos;s evidence that the systems were designed for a different brain.
         These ones aren&apos;t.
       </p>
+      <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-4 my-6">
+        <p className="text-sm font-semibold text-foreground mb-2">More ADHD skills</p>
+        <p className="text-sm text-muted-foreground mb-0">
+          Looking for the I Have ADHD skill, or one of the 19 newer ADHD playbooks?{' '}
+          <Link href="/blog/i-have-adhd-skill-claude-ai-adhd-guide" className="text-[#22d3ee] hover:underline font-medium">
+            The I Have ADHD skill and 19 more
+          </Link>{' '}
+          maps each one to the problem it solves, alongside what the research says about AI and ADHD.
+        </p>
+      </div>
     </BlogPostLayout>
   );
 }

@@ -10,6 +10,21 @@ import { BlogPost } from '@/types/blog';
  */
 export const internalBlogPosts: BlogPost[] = [
   {
+    id: 'i-have-adhd-skill-claude-ai-adhd-guide',
+    slug: 'i-have-adhd-skill-claude-ai-adhd-guide',
+    title: 'The I Have ADHD Skill and 19 More: What AI Can (and Can’t) Do for ADHD in 2026',
+    description: "We read six of the most useful guides and research reviews on AI and ADHD and pulled out where they agree: AI works as external executive function, the evidence is promising but early, output shape matters, and privacy is the real risk. Then we map every ADHD skill on the site, starting with the I Have ADHD skill, to the problem it solves.",
+    category: 'guide',
+    difficulty: 'basic',
+    readingTime: '14 min read',
+    featured: true,
+    thumbnailType: 'skill',
+    thumbnailTitle: 'I Have ADHD Skill',
+    tags: ['i have adhd skill', 'i have adhd claude skill', 'ai for adhd', 'claude adhd', 'adhd ai tools', 'adhd executive function ai', 'adhd claude skills'],
+    createdAt: '2026-12-08',
+    author: 'Claude Code Playbooks',
+  },
+  {
     id: 'practice-ai-skills-at-work',
     slug: 'practice-ai-skills-at-work',
     title: 'How to Get Better at AI at Work: 7 Ten-Minute Drills for Office Workers',

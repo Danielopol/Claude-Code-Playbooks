@@ -1,0 +1,76 @@
+---
+title: "Neurodivergent Visual Org: ADHD-Friendly Mermaid Diagrams"
+description: "A Claude skill that turns overwhelm into a Mermaid diagram: decision trees for 'where do I start', quadrant charts for 'I can't decide', time-blocked Gantt charts with 1.5-2x buffers, and spoon-budget charts. It has neurodivergent and neurotypical modes plus colourblind-safe and monochrome options."
+seoHook: "When everything feels like too much, another paragraph of advice is the last thing you can process. A diagram moves the task out of your head and onto the page, in 3-10 minute steps, with the first one highlighted."
+targetAudience: "adults with ADHD or autism, people with executive dysfunction or time blindness, coaches and therapists building visual aids, colourblind users, people who print their plans"
+exampleUseCase: "\"I need to clean my apartment and I'm totally overwhelmed\" → A gentle one-line acknowledgement, a Mermaid flowchart with 4 rooms broken into 5-minute steps, a 'break' node, calm green styling, a 1.5x buffered time estimate, and the first 3-minute step called out"
+category: "productivity"
+difficulty: "beginner"
+timeToSetup: "3 minutes"
+author: "JackReis"
+sourceUrl: "https://github.com/JackReis/neurodivergent-visual-org"
+tags: ["adhd", "mermaid", "diagrams", "executive-function", "visual-planning", "neurodivergent", "accessibility", "colorblind"]
+createdAt: "2026-12-08"
+---
+
+## What This Does
+
+When you say you're stuck, overwhelmed or can't decide, Claude answers with a **Mermaid diagram** chosen to match what you need, instead of a wall of text:
+
+| You say | You get |
+|---|---|
+| "I don't know where to start" | A decision-tree flowchart |
+| "This is overwhelming" | A timeline or Gantt chart in phases |
+| "I can't decide" | An urgent/important quadrant chart |
+| "Plan my day" | A time-blocked Gantt chart with buffers |
+| "No energy" | A pie or Sankey chart of your spoon budget |
+| "Build a habit" | A habit-stacking flowchart |
+
+**Neurodivergent mode** is the default. It uses 3-5 chunks per section, 3-10 minute micro-steps, time estimates padded 1.5-2x, a calm blue and green palette, and gentle wording. **Neurotypical mode** uses bigger chunks and plain, direct language. Either mode can be combined with **colourblind-safe** mode (patterns, shapes and text labels, never colour alone) or **monochrome** mode (black and white for printing or e-ink).
+
+---
+
+## Quick Start
+
+### Step 1: Download the Template
+
+Click **Download** above and add it to your `CLAUDE.md`. It includes the modes, principles and diagram-selection table.
+
+### Step 2: Or Install the Original Plugin
+
+```
+/plugin marketplace add JackReis/neurodivergent-visual-org
+```
+
+Then install it from the `/plugin` menu. The plugin adds reference files with detailed Mermaid syntax and templates. It also supports a preferences file at `.claude/neurodivergent-visual-org-preference.yml` for your default mode, chunk size and time multiplier.
+
+### Step 3: Say What's Hard
+
+```
+I have a big report due Friday and I can't start
+Help me choose between these three job offers
+Make me a print-friendly morning routine
+```
+
+---
+
+## Tips & Best Practices
+
+- **Ask for colourblind-safe or print-friendly** in the same message. The accessibility modes are opt-in.
+- **Split big plans.** The skill caps flowcharts at about 15-20 nodes. Ask for one diagram per phase.
+- **Viewing the diagram:** Obsidian, GitHub and many markdown editors render `mermaid` code blocks. Otherwise, paste the code into mermaid.live.
+- **Save it somewhere visible.** A diagram you keep open on a second screen does more than one you scroll past.
+
+---
+
+## Limitations
+
+- The original instructs Claude to build mermaid.live links by URL-encoding the diagram after `#pako:`. mermaid.live's pako links expect compressed data, so these links may not open. Pasting the code is the dependable fallback, and that's what the template on this page uses.
+- The skill's colour-psychology and research notes are design choices, not clinical guidance.
+- It's a planning aid, not treatment for ADHD or executive dysfunction.
+
+---
+
+## Safety Notes
+
+An automated security scan rated the original repository high risk (DO_NOT_INSTALL). We read each high finding in context. They're false positives: the phrases "without judgment" and "you can't say no" in its habit-building guide, which are advice for the reader, not instructions to the AI. The same phrases also appear in a zip copy of the skill bundled in the repo. A static scan isn't proof of safety. While the skill is active, its settings pre-approve Bash and file-writing tools. Drawing diagrams needs neither.

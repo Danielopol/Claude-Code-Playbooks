@@ -1,0 +1,102 @@
+---
+title: "ADHD Mode: Parallel Divergent Brainstorming for Claude Code"
+description: "A Claude skill that gets past the first three textbook answers. Five isolated subagents generate ideas under different thinking frames (speedrunner, biology, regulator, $0 budget, 3am on-call), then a separate critic scores them for novelty, viability and fit, flags traps, clusters them, and deepens the top three."
+seoHook: "Ask a model for an architecture and you get the answer a senior engineer would give in thirty seconds: correct and forgettable. ADHD mode deliberately goes past answer number three, then converges with a real recommendation."
+targetAudience: "software architects, developers stuck on a design choice or a fuzzy bug, product engineers naming things or shaping APIs, founders brainstorming strategy, anyone whose AI brainstorms all sound the same"
+exampleUseCase: "\"/adhd how should we rate-limit our public API without a central Redis?\" → 30 ideas from 5 isolated frames, grouped into clusters like 'client-held token plays' and 'batching plays' with [N7 V8 F9] scores, two traps flagged, a shortlist with a ★ non-obvious pick, and three deepened ideas each with a risk and a first step"
+category: "developer-tools"
+difficulty: "intermediate"
+timeToSetup: "2 minutes"
+author: "UditAkhourii"
+sourceUrl: "https://github.com/UditAkhourii/adhd"
+tags: ["brainstorming", "divergent-thinking", "subagents", "architecture", "ideation", "multi-agent", "creative-problem-solving"]
+createdAt: "2026-12-08"
+---
+
+## What This Does
+
+The skill splits brainstorming into two strict phases, because mixing them lets the critic strangle the generator.
+
+**Phase 1, diverge.** Claude picks five thinking frames and starts **five parallel, isolated subagents**, one per frame. Each must produce six ideas, with evaluation forbidden and the three obvious answers banned. The branches never see each other's output; if they did, they'd anchor each other.
+
+**Phase 2, focus.** Claude scores every idea 0-10 on **novelty, viability and fit**. It flags traps (ideas that look great but hide a cost or won't scale), clusters ideas by underlying angle, and deepens the top three into a sketch, a risk, a first step and follow-on ideas.
+
+The output always ends with a **shortlist and a real opinion**. The best non-obvious-but-viable pick is marked ★.
+
+---
+
+## Quick Start
+
+### Step 1: Install the Skill
+
+```bash
+npx skills add UditAkhourii/adhd
+```
+
+Or click **Download** above for a self-contained version to add to your `CLAUDE.md`.
+
+### Step 2: Run It on a Real Decision
+
+```
+/adhd how should we store user preferences across web and mobile?
+/adhd name this CLI tool
+/adhd why does the export job fail only on Mondays?
+```
+
+With the template only, there's no `/adhd` command, so start your message with "ADHD mode:" instead. Without an explicit request, it only runs when the question is open-ended, high-stakes and phrased openly. For "quick" or "standard" questions, you get a direct answer.
+
+---
+
+## Example Frames
+
+| Frame | Pushes Claude to... |
+|---|---|
+| Speedrunner | find the legal shortcut or skip |
+| Biology | borrow from immune systems, evolution or cell signalling |
+| Regulator | ask what must be provable or traceable |
+| $0 budget, 1 hour | build the crudest thing that still works |
+| Remove the key assumption | imagine the database or framework is gone |
+| 3am on-call | design so nobody gets paged |
+
+There are 15 frames, tagged `code`, `design`, `general` or `wild`. Code problems get four code or design frames plus one wild one.
+
+---
+
+## Variant: Ideas From Several Model Families
+
+[szarkans/multi](https://github.com/szarkans/multi) has a cross-model version of this skill that credits this one. It hands each frame to a **different model**: the host model, OpenAI Codex, and a cheaper model through OpenCode. The ideas then differ by frame *and* by each model's habits. Install it as a plugin:
+
+```
+claude plugin marketplace add szarkans/multi
+claude plugin install multi@szkills
+```
+
+Then run `/multi:adhd`. It needs the Codex and OpenCode CLIs set up, and the plugin's setup skill walks you through that.
+
+---
+
+## Tips & Best Practices
+
+- **Save it for decisions where the obvious answer could be expensive.** A run costs 5-10x a normal answer.
+- **Read the traps.** They're often the most useful part: the attractive idea that would have bitten you.
+- **Re-run for a different pool.** Frame picks vary between runs.
+- **Trust the ★ pick, then verify it.** It's chosen for being non-obvious *and* viable, but it's still a sketch.
+
+---
+
+## Limitations
+
+- About 10 subagent calls, and 30-90 seconds, per run.
+- The frames suit engineering problems best. For pure strategy, expect more wild cards.
+- The original also ships an npm CLI and library (`adhd-agent`) for running outside Claude Code. That package wasn't part of our scan.
+
+---
+
+## Safety Notes
+
+An automated security scan of the original skill folder rated it SAFE. It's instructions only, and it uses Claude's own subagents. A static scan isn't proof of safety.
+
+The cross-model **multi** plugin is a separate repository. A scan of the whole repo rated it high risk (DO_NOT_INSTALL), with partial coverage. With 317 findings, we read a sample in context covering its main scripts. Almost all are its own safeguards and their tests: injection test strings, path-guard tests, and a filter that keeps `.env` files, SSH keys and other secrets *out* of what it sends to other models. Real points:
+
+- **It sends your prompt and context to other AI providers.** That means OpenAI (Codex), OpenCode's models and any others you configure, under their terms. Saying "no-train" leaves out any model that isn't marked as not training on your data. For code you can't share at all, skip multi.
+- **Its setup guide installs OpenCode by piping OpenCode's official installer script into your shell.** An `npm install -g opencode-ai` alternative is also given.

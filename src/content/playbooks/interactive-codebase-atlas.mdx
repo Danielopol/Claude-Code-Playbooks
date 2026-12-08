@@ -1,0 +1,103 @@
+---
+title: "Interactive Codebase Atlas: A Browsable Map of Any Repository"
+description: "A Claude skill that turns an unfamiliar repository into an interactive, ADHD-friendly browser atlas: modules as islands on a world map, a file-by-file Reading Order, guided tours and claims labelled verified, inferred or unknown. It's built in a sibling folder so it never touches the repo's Git history."
+seoHook: "A file tree tells you what exists, not what to read first. The atlas gives you a Reading Order, starting with the one file that explains the next, plus a map you can come back to after an interruption without losing your place."
+targetAudience: "developers onboarding to a new codebase, engineers with ADHD who lose the thread in large repos, tech leads writing onboarding material, open-source contributors, consultants auditing a client codebase"
+exampleUseCase: "\"Use interactive-codebase-atlas to create an atlas for this repository\" → A static site in ../myapp-codebase-atlas/ showing the app as islands (api, web, worker, billing) with real routes between them, a Reading Order of 14 load-bearing files, a guided tour of the checkout flow, each claim marked verified or inferred with source links, and a note of the exact commit indexed"
+category: "developer-tools"
+difficulty: "intermediate"
+timeToSetup: "5 minutes"
+author: "Martin-Kocev"
+sourceUrl: "https://github.com/Martin-Kocev/MaKo-Skills/tree/master/skills/interactive-codebase-atlas"
+tags: ["codebase-onboarding", "documentation", "code-visualization", "adhd", "accessibility", "architecture", "static-site"]
+createdAt: "2026-12-08"
+---
+
+## What This Does
+
+The skill builds a **Codebase Atlas**: a static website that explains how a repository works, at three depth levels (simple, balanced, deep). The repo becomes a world map:
+
+```text
+repository world → island (module/domain) → district (area) → building (key file)
+```
+
+Islands are meaningful domains or services, not raw folders. Routes between them show real relationships, such as imports, HTTP calls and queues, each with a direction, confidence level and source. The atlas also includes:
+
+- **Reading Order:** which files to open, in what order, so each one is explained by the ones before it
+- **Guided tours** of real workflows, traced through the code end to end
+- **Recent changes** since the last indexed commit
+- search, bookmarks, a glossary, and optional low-pressure quests
+
+It's designed for limited attention. Every screen has one suggested next action. Explanations start at 2-4 sentences, with more on request. It remembers where you were and has calm, focus and reduced-motion modes. Every architectural claim is labelled **verified**, **inferred** or **unknown**.
+
+---
+
+## Quick Start
+
+### Step 1: Install the Skill
+
+```bash
+npx skills@latest add Martin-Kocev/MaKo-Skills --skill interactive-codebase-atlas
+```
+
+You need Node.js. The skill ships dependency-free Node scripts for Git metadata, validation, a Git-isolation check, a local server and screenshots.
+
+### Step 2: Or Use the Template
+
+Click **Download** above for a condensed version of the rules. Claude builds a simpler atlas from scratch with it. The original's templates and validators are what make the full experience reliable.
+
+### Step 3: Invoke It Explicitly
+
+```
+Use interactive-codebase-atlas to create an atlas for this repository.
+Use interactive-codebase-atlas to update the atlas to current HEAD.
+Use interactive-codebase-atlas to audit accuracy, accessibility and Git isolation.
+Use interactive-codebase-atlas to explain the authentication flow at balanced depth.
+```
+
+It never starts by itself.
+
+### Step 4: Open It
+
+Open the atlas's `index.html` directly, or serve it locally from inside the atlas folder (the skill copies its scripts there):
+
+```bash
+cd ../myapp-codebase-atlas
+node scripts/serve-atlas.mjs .
+```
+
+---
+
+## The Four Modes
+
+| Mode | What it does |
+|---|---|
+| **Create** | Builds a new atlas from the code |
+| **Update** | Refreshes it after `HEAD` moves, keeping your progress, bookmarks and map coordinates |
+| **Audit** | Checks accuracy, staleness, interactions, accessibility and Git isolation |
+| **Explain** | Answers one focused question without rebuilding |
+
+---
+
+## Tips & Best Practices
+
+- **Start with the Reading Order.** It's the section that answers "what do I read first?".
+- **Run an update after big merges.** The atlas shows a staleness warning when the repo has moved past the indexed commit.
+- **Check "inferred" claims** before relying on them. Only "verified" claims were traced through code.
+- **Give it a focus**, like "focus on the payments flow", for a deeper atlas of one area.
+
+---
+
+## Limitations
+
+- It's a large skill, and a full atlas of a big repo takes a long session.
+- It produces a static site, and moves to Vite and TypeScript only if you ask or the atlas grows very large.
+- The repository URL now redirects to `Martin-Kocev/MaKo-Skills`. The install command above uses the new name.
+
+---
+
+## Safety Notes
+
+An automated security scan rated the skill high risk (DO_NOT_INSTALL), with partial coverage. We read each high finding in context. They're false positives: a path-traversal test case that mentions a system file path, and scripts that call `git` safely through `execFileSync`. The local server listens only on `127.0.0.1`. A partial, static scan isn't proof of safety.
+
+The skill's own safety rules are strict. The atlas lives outside the repo (or in `.git/info/exclude` if it must be inside). It never runs `git add`, never commits, pushes or rewrites history, and never changes your source code.

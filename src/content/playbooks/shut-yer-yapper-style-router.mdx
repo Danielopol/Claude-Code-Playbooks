@@ -1,0 +1,90 @@
+---
+title: "Shut Yer Yapper: Brief Claude Replies Without Losing Reasoning"
+description: "A Claude skill that picks a writing style for each reply: Hemingway for reasoning, ADHD structure for multi-step work, Simplified Technical English for risky procedures, and terse 'caveman' only for status lines. Style changes the prose, never the thinking, the facts, or the verbatim code and errors."
+seoHook: "'Be brief' usually costs you the one caveat that mattered. Shut Yer Yapper shortens Claude's sentences, not its reasoning, and won't compress a reply that explains why."
+targetAudience: "developers tired of verbose AI replies, people with ADHD who need structure more than brevity, technical writers who want plain English, teams writing runbooks and agent handoffs"
+exampleUseCase: "\"/style auto\" then \"why is the cache returning stale data?\" → A Hemingway-style answer: short plain sentences, every cause and trade-off kept, the untested part flagged; then \"done?\" gets a one-line caveman status plus the next action"
+category: "productivity"
+difficulty: "beginner"
+timeToSetup: "3 minutes"
+author: "turbobeest"
+sourceUrl: "https://github.com/turbobeest/shut-yer-yapper"
+tags: ["output-style", "concise-writing", "adhd", "plain-english", "simplified-technical-english", "hemingway", "communication-style"]
+createdAt: "2026-12-08"
+---
+
+## What This Does
+
+Most "be concise" prompts squeeze everything the same way, and reasoning gets cut along with the filler. This skill sorts replies by kind first, then picks a style:
+
+| Reply type | Style |
+|---|---|
+| Anything with reasoning (debugging, trade-offs, "why", "should I") | **Hemingway**: short plain sentences, nothing load-bearing cut |
+| Ordered actions, multi-step work | **ADHD + Hemingway**: next action first, numbered steps, restated position |
+| Risky procedures, runbooks, agent handoffs | **STE** (Simplified Technical English): one term per concept, condition before command |
+| Short status or confirmation | **Caveman**: terse fragments plus one complete next action |
+
+Its central rule is the **Reasoning Sanctity Invariant**. A reply has four layers: thinking, substance, surface and verbatim. Style may only change the surface. Code, paths, errors and numbers stay exact. Real uncertainty ("I haven't tested this") always survives, and words that flip meaning, like "not" and "only", are never dropped.
+
+---
+
+## Quick Start
+
+### Step 1: Download the Template
+
+Click **Download** above and add it to your `CLAUDE.md`. The template inlines short versions of all four styles.
+
+### Step 2: Or Install the Original Skill
+
+```bash
+git clone https://github.com/turbobeest/shut-yer-yapper.git
+cd shut-yer-yapper
+cp -r skills/shut-yer-yapper ~/.claude/skills/shut-yer-yapper
+mkdir -p ~/.claude/commands && cp commands/style.md ~/.claude/commands/style.md
+```
+
+Restart Claude Code. The original adds a full style file for each style and a `/style` command.
+
+### Step 3: Turn It On
+
+Run `/style auto`, or just say "too long" or "stop yapping". It stays on for the session. With the template only, there's no `/style` command, so type "style auto" or "style caveman" as a normal message.
+
+---
+
+## Controls
+
+| Command | Effect |
+|---|---|
+| `/style auto` | Pick the style per reply (default) |
+| `/style hemingway`, `adhd`, `ste`, `caveman` | Force one style for the session |
+| `/style adhd+hemingway` | Force a blend |
+| `/style reason` | Never compress |
+| `/style off` or "normal mode" | Back to normal |
+
+---
+
+## Tips & Best Practices
+
+- **Leave it on auto.** The routing is the point. Forcing Caveman on a debugging session is the exact failure it's designed to prevent.
+- **It's for chat replies only.** Commits, docs, PR text and code comments keep their normal conventions.
+- **Safety text is never compressed.** Destructive steps, security warnings and migrations get full sentences, in the order condition, command, consequence.
+- **The ADHD style** is distilled from the i-have-adhd skill. See the [ADHD-shaped output playbook](/playbooks/adhd-shaped-output) if you only want that one.
+
+---
+
+## Limitations
+
+- By default it loads when you invoke it. The repo's INSTALL.md shows an optional SessionStart hook to make it always-on. That edits `~/.claude/settings.json`, so merge it into any existing hooks.
+- The STE style uses ASD-STE100 mechanics but not its copyrighted approved-word dictionary.
+
+---
+
+## Safety Notes
+
+An automated security scan rated the original repository high risk (DO_NOT_INSTALL). We read each high finding in context. They're false positives:
+
+- **Settings mentions:** the optional always-on hook in INSTALL.md, and an eval runbook that reads `~/.claude/settings.json` to check that no other output style is active.
+- **`rm -rf` match:** the uninstall command, which removes only the skill's own folder and `/style` command.
+- **"override safety" match:** an eval test that checks a style request does *not* override the safety rules.
+
+The skill is markdown only, with no scripts or network calls. A static scan isn't proof of safety, so review the hook before adding it.

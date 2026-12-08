@@ -1,0 +1,78 @@
+---
+title: "ELI-ADHD-5: Status Reports and Docs for Tired Engineers"
+description: "A Claude skill, adapted to English from a Traditional Chinese original, that makes every report open with the same three lines: what was done, does it run, and which decisions you might object to. A document mode does the same for READMEs, design docs, PR descriptions and commit messages."
+seoHook: "The worst thing a tired engineer can miss in an AI's status update isn't a detail. It's the decision they'd have said no to, buried in paragraph four, discovered three days later."
+targetAudience: "engineers with ADHD, tech leads reviewing agent output at the end of the day, developers who skim Claude's summaries, teams that want PR descriptions and READMEs that lead with what matters"
+exampleUseCase: "\"use ELI-ADHD-5, fix the discount bug\" → 'Changed the order in which discounts stack. / Unit tests pass (47); integration tests not run, they need staging. / Also changed utils/date.ts, which you didn't mention: same root cause.' Details follow below, and paths and errors are verbatim."
+category: "developer-tools"
+difficulty: "beginner"
+timeToSetup: "2 minutes"
+author: "nickolaslin33"
+sourceUrl: "https://github.com/nickolaslin33/agent-skills/blob/main/skills/eli-adhd-5/SKILL.md"
+tags: ["adhd", "status-reports", "technical-writing", "pull-requests", "documentation", "communication-style", "neurodivergent"]
+createdAt: "2026-12-08"
+---
+
+## What This Does
+
+"Explain Like I'm ADHD and 5." It's written for a reader who can understand anything but has no attention left today. The ADHD half governs attention: put what matters first and make skimming safe. The "5" half governs sentences: keep them short, one idea each, in ordinary words. Technical terms, paths, commands and numbers are always given exactly as they are.
+
+**Report mode** (chat messages) fixes the first three lines of every reply:
+
+1. **What was done**: the result, not the effort.
+2. **Does it run?**: how far it was tested, never "should be fine".
+3. **Decisions you might object to**: scope creep, an approach you didn't ask for, touching your code, anything hard to undo. These always go at the top.
+
+**Document mode** (READMEs, design docs, PR descriptions, debug logs, commit messages) swaps those for *what this is*, *can you trust it now*, and *design decisions you might object to*. It includes a table mapping the three to each document type.
+
+---
+
+## Quick Start
+
+### Step 1: Download the Template
+
+Click **Download** above. It's a full English adaptation of the skill. Add it to your `CLAUDE.md` or save it as a skill file.
+
+### Step 2: Or Install the Original (Traditional Chinese)
+
+```bash
+npx skills add nickolaslin33/agent-skills@eli-adhd-5
+```
+
+The original always replies in Traditional Chinese. Use the template on this page if you want English.
+
+### Step 3: Turn It On by Name
+
+Say "use ELI-ADHD-5". It never turns on by itself, and once on it lasts for the rest of the session. Say "back to normal" to stop.
+
+---
+
+## Key Rules
+
+- **Cut whole topics, not words.** When a reply gets long, drop a topic and say so in one line. Compressing every sentence makes all of them harder to read.
+- **Bold only decisions, numbers and warnings.** Reading just the bold should give you the conclusion.
+- **Keep real uncertainty, cut empty hedges.** "I didn't test with large data" stays. "Maybe" and "basically" go.
+- **Never make up a value.** If it couldn't find a version number, it gives you the command that does.
+- **Don't hand work back.** "Run the migration" is a label. `python scripts/migrate.py --dry-run` is an action.
+
+---
+
+## When It Steps Aside
+
+- You ask for an explanation or a walkthrough. It explains in full, with headings.
+- The next step is irreversible, such as a migration, a bulk delete or a release. It confirms first.
+- Three "still broken" turns in a row. It stops editing and names the assumption that might be wrong.
+- You ask "what are the options?". It lists two to four, ranked, with the recommendation first.
+
+---
+
+## Limitations
+
+- The original targets Claude Code: `disable-model-invocation` stops it turning on by itself there. In other runtimes that ignore the field, it may trigger automatically. The author says to remove that line before uploading the skill to claude.ai or the Skills API.
+- The author also keeps an output-style version that only affects chat replies. Only the skill has document mode.
+
+---
+
+## Safety Notes
+
+An automated security scan of the skill folder rated it SAFE. It's instructions only, with no scripts. A static scan isn't proof of safety.

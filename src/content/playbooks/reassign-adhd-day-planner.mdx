@@ -1,0 +1,98 @@
+---
+title: "Reassign: ADHD-Friendly Day Planning With a Circular Calendar"
+description: "The official Claude plugin for Reassign, a circular 24-hour day planner. Claude reads your real schedule, then applies ADHD-friendly methods (Now/Next/Later, implementation intentions, transition buffers, timeboxing, focus intervals) as concrete edits to your day. You need a Reassign trial or subscription."
+seoHook: "Most AI planners give you advice about time blocking. Reassign's skill reads your actual calendar and makes the change: it moves the block, adds the buffer, and splits 'do taxes' into a 5-minute first step, then tells you how to undo it."
+targetAudience: "adults with ADHD who plan their day visually, Reassign users, people juggling Google or Outlook calendars with task apps like Todoist or Linear, coaches helping clients with time blindness"
+exampleUseCase: "\"I'm overwhelmed, plan my afternoon\" → Claude reads today's schedule, shows Now / Next / Later, moves the report into your 2pm energy window with a 10-minute buffer after the call, adds 'open the doc and write three bullets' as the first step, and tells you how to undo the changes"
+category: "productivity"
+difficulty: "beginner"
+timeToSetup: "5 minutes"
+author: "Reassign"
+sourceUrl: "https://github.com/reassignai/plugins"
+tags: ["adhd", "time-management", "calendar", "scheduling", "mcp", "time-blocking", "pomodoro", "day-planner"]
+createdAt: "2026-12-08"
+---
+
+## What This Does
+
+This is the skill behind Reassign's MCP connector. Reassign shows your day as a **circular 24-hour dial**. With the plugin, Claude acts as a scheduling co-pilot that edits the dial directly:
+
+- **Plans your day** around fixed commitments, sleep, meals and travel, treating free time as capacity rather than a target to fill.
+- **Triages your Inbox**, keeping captured ideas separate from committed time.
+- **Breaks vague blocks into checklists** whose first step starts in under five minutes.
+- **Adds focus intervals** (your rhythm, not an assumed 25/5) to a block.
+- **Syncs** with Google Calendar, Outlook, Apple Calendar, CalDAV, and task apps like Todoist, TickTick, Linear and Microsoft To Do.
+- **Reviews past days**, and reads or logs your trackers.
+
+Its tone is deliberately neutral. A task is "still open" or "needs a new slot", never "failed". After each change it says what changed and how to undo it.
+
+---
+
+## Quick Start
+
+### Step 1: Get a Reassign Account
+
+The MCP needs an **active trial or paid subscription**. Every tool call checks your plan, and with no active plan, nothing runs.
+
+### Step 2: Install the Plugin
+
+```
+/plugin marketplace add reassignai/plugins
+/plugin install reassign@reassign
+```
+
+Other options: `npx skills add reassignai/plugins` for the skill alone, or a custom connector in Claude.ai pointing at `https://reassign.app/api/mcp`. Connecting asks you to sign in to Reassign and grant access.
+
+### Step 3: Plan
+
+```
+Plan my day
+I keep getting interrupted, help me get back on track
+Break my 'write grant' block into steps
+Show me my week
+```
+
+### No Reassign Account?
+
+Click **Download** above. The template keeps the planning methods, which work with any calendar or a plain to-do list, and uses Reassign's tools when they're connected.
+
+---
+
+## The Methods It Applies
+
+| Method | What it looks like |
+|---|---|
+| Now / Next / Later | One next action, with at most two alternatives |
+| Implementation intentions | "After standup, open the proposal and draft three bullets" in the block's notes |
+| Chunking | "Do taxes" becomes "find last year's return" |
+| Transition buffers | 5-15 minutes between unlike activities, and real travel time |
+| Timeboxing | "20 minutes comparing two options", with no automatic extension |
+| Energy placement | Hard work in your good window, admin batched |
+| Shutdown | Save tomorrow's first step, then stop planning |
+
+---
+
+## Tips & Best Practices
+
+- **Say your capacity.** "Low energy today" makes it protect one essential outcome and cut scope.
+- **Capture freely.** Asking it to capture an item doesn't schedule it.
+- **Read-only events stay put.** Events from calendars you don't own, and health data, are never edited.
+- **Ask to see it.** "Show me today" draws the interactive dial inline.
+
+---
+
+## Limitations
+
+- It needs a paid Reassign plan after the trial. If the plan lapses, the tools stop working, and Claude gives you the reactivation link.
+- The MCP can set a focus rhythm on a block but can't run a timer. Timers run in the Reassign app.
+- It's a planning tool, not for diagnosis or treatment.
+
+---
+
+## Safety Notes
+
+An automated security scan rated the plugin repository high risk (DO_NOT_INSTALL), with partial coverage. We read each high finding in context. They're false positives: wording about not warning the user during routine calendar-provider sync. A partial, static scan isn't proof of safety. What to know before connecting:
+
+- **It's a commercial service.** Reassign is made by Pogled Naprej d.o.o. Your schedule, calendars and connected task apps are read and written through their server.
+- **It acts on clear instructions without asking again.** When a change returns an undo token, the token works for 30 minutes. Not every change returns one, and a token goes stale if the same event changes again. Read the summary after each edit.
+- **The tools run on the vendor's server.** The plugin installs a local copy of the skill, but the MCP tools behind it are hosted by Reassign and can change without you reinstalling anything.

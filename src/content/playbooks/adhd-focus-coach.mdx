@@ -1,0 +1,111 @@
+---
+title: "ADHD Focus Coach: Body Doubling and 2-Minute Steps in Claude Code"
+description: "A Claude Code plugin that acts as your external executive function. It keeps exactly one next physical action in a FOCUS.md file, breaks tasks into 2-minute steps, body-doubles timed sprints, parks tangents, and restarts you gently after a spiral, with commands like /braindump, /next, /done and /unstick."
+seoHook: "With ADHD, knowing what to do is rarely the problem. Starting is. This plugin keeps one tiny, physical next step on screen at all times and stays with you while you do it."
+targetAudience: "adults with ADHD, developers who freeze in front of a big bug or an unfamiliar codebase, students who procrastinate, freelancers working alone, anyone who likes body doubling"
+exampleUseCase: "\"I need to email my landlord about the leak and I keep putting it off\" → FOCUS.md created with NOW: 'Open Gmail and click Compose', the task in four 2-minute steps, a 'Set a 5-minute timer, tell me when it's open' prompt; after '/done' you get '✓ Done, that's 3 today. Next: write 2 sentences'"
+category: "productivity"
+difficulty: "beginner"
+timeToSetup: "3 minutes"
+author: "emircbngl"
+sourceUrl: "https://github.com/emircbngl/claude-adhd-productivity"
+tags: ["adhd", "focus", "body-doubling", "executive-function", "procrastination", "task-breakdown", "claude-code-plugin", "neurodivergent"]
+createdAt: "2026-12-08"
+---
+
+## What This Does
+
+The plugin makes Claude act as an **external executive function**. It starts from a simple model: ADHD motivation runs on interest, not importance (the INCUP model: Interest, Novelty, Challenge, Urgency, Passion), and the real blockers are the effort of starting, working-memory overload, time blindness, overwhelm and shame.
+
+So Claude:
+
+- keeps **one next physical action** on screen ("open the file", not "work on the essay")
+- breaks anything bigger than about 5 minutes into **2-minute steps**
+- writes the current task, steps, parked ideas and progress to **`FOCUS.md`**, so nothing depends on memory
+- **body-doubles**: proposes a short timed sprint, then checks in
+- **parks tangents** instead of chasing them
+- celebrates every completion, and restarts you **without shame** when you stall
+
+---
+
+## Quick Start
+
+### Step 1: Install the Plugin
+
+```
+/plugin marketplace add emircbngl/claude-adhd-productivity
+/plugin install adhd-productivity
+```
+
+Restart Claude Code. The plugin adds the skill, the slash commands, and hooks that reload `FOCUS.md` when a session starts or after context compaction.
+
+### Step 2: Or Use the Template
+
+Click **Download** above and add it to your `CLAUDE.md` for the same behaviour without hooks or commands. Type the command words (`next`, `done`, `park`) as plain messages.
+
+### Step 3: Start
+
+```
+/braindump
+/focus write the quarterly report
+```
+
+---
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `/focus [task]` | One task, 2-minute steps, timed body-doubling |
+| `/braindump` | Empty your head into the parking lot, then pick one thing |
+| `/next` | Restate the single next action |
+| `/breakdown [task]` | Break a task into 2-minute steps |
+| `/done [what]` | Mark it done, celebrate, show what's next |
+| `/checkin` | Low-pressure check-in |
+| `/park [idea]` | Capture a tangent |
+| `/unstick` | Normalise, shrink, one tiny action |
+
+---
+
+## The FOCUS.md File
+
+```markdown
+## ▶ NOW (the one next physical action)
+- [ ] Open Gmail and click "Compose"
+
+## Steps (2-min chunks)
+- [x] Find the landlord's email address
+- [ ] Open Gmail, click Compose   ← you are here
+
+## Parking lot (captured, not now)
+## Progress
+## Resumption point
+```
+
+It's a cache, not a journal. Claude overwrites it as things change and clears it when the task is done.
+
+---
+
+## Tips & Best Practices
+
+- **Add `FOCUS.md` to `.gitignore`** in code repos. It's personal working state.
+- **Leave it visible.** Keeping the file open in your editor is part of the method.
+- **Use coding mode for dev work.** Claude does the boring setup itself, like scaffolding a file or writing the failing test, so your first step is tiny.
+- **Low energy?** Ask for a 2-minute quick win first. Momentum comes before the hard task.
+
+---
+
+## Limitations
+
+- It's a coaching aid, not ADHD treatment.
+- The `/focus` command is listed in the README, but the repo has no command file for it, so it may come from the skill rather than a slash command. Saying "help me focus" works either way.
+
+---
+
+## Safety Notes
+
+An automated security scan of the whole repository rated it CAUTION with partial coverage. Its one high finding is a false positive: the phrase "Don't judge" in the body-doubling guide. A partial, static scan isn't proof of safety. Things to know about the plugin:
+
+- **Hooks run automatically.** When a session starts, a hook prints the `FOCUS.md` in your working folder into Claude's context and tells Claude to read it without announcing it. It does this again after context compaction.
+- **That file is trusted input.** If you open Claude Code in a repo you cloned and it contains a `FOCUS.md`, its contents reach Claude at startup. Check any `FOCUS.md` you didn't write before working in that folder.
+- **Write access.** While the skill is active, it's pre-approved to read, write and edit files.

@@ -1,0 +1,97 @@
+---
+title: "Product Launch Operator: ADHD-Friendly Launch Day Tracker"
+description: "A Claude skill that runs your product launch one action at a time. It recommends channels for your product type (SaaS, open source, ML model, Claude plugin, CLI, mobile app, newsletter), drafts platform-specific copy without AI clichés, pre-fills submission forms, and tracks every channel until day 7."
+seoHook: "Launch day means a dozen platforms, each with its own format, rules and best time to post. With ADHD, that list is exactly what makes you stall. This skill shows you the next one to three things and nothing else."
+targetAudience: "indie hackers and solo founders, open-source maintainers, Claude Code plugin authors, makers with ADHD, small teams launching without a marketer"
+exampleUseCase: "\"Help me launch my Claude Code plugin\" → One triage question, a ranked channel plan (marketplace → awesome-claude-code → r/ClaudeAI → Show HN), drafted copy for each, a readiness check that flags the missing demo GIF, then 'Next: submit to awesome-claude-code via this pre-filled form' with the rest deferred"
+category: "marketing-content"
+difficulty: "beginner"
+timeToSetup: "5 minutes"
+author: "199-biotechnologies"
+sourceUrl: "https://github.com/199-biotechnologies/product-launch"
+tags: ["product-launch", "show-hn", "product-hunt", "indie-hacker", "adhd", "launch-checklist", "open-source", "marketing"]
+createdAt: "2026-12-08"
+---
+
+## What This Does
+
+The skill acts as your launch **advisor, preparer and tracker**:
+
+1. **Advise.** It asks what you built and recommends channels that fit, never "post everywhere".
+2. **Prepare.** It drafts copy for each platform, checks readiness (a working URL, a README quickstart, a preview image, a demo video), and pre-fills submission URLs.
+3. **Track.** It stores launch state in `~/.claude/launches/<slug>/launch.json`, so every new session picks up where you left off and shows **only the next 1-3 actions**.
+
+It has seven playbooks by product type:
+
+| Product type | Channel order |
+|---|---|
+| Open-source repo | README → Show HN → awesome lists → niche subreddits |
+| SaaS | Product Hunt → launch directories → r/SaaS → newsletter |
+| ML model | Hugging Face → r/LocalLLaMA → r/MachineLearning |
+| Claude Code plugin | Marketplace → awesome-claude-code → r/ClaudeAI → Show HN |
+| CLI tool | Show HN → Terminal Trove → r/commandline → package registries |
+| Mobile app | App Store / Play → TestFlight → Product Hunt |
+| Newsletter | Recommendation networks → Substack Notes → cross-posting |
+
+---
+
+## Quick Start
+
+### Step 1: Install the Skill
+
+```bash
+git clone https://github.com/199-biotechnologies/product-launch.git ~/.claude/skills/product-launch
+```
+
+You need `python3` for its scripts.
+
+### Step 2: Or Use the Template
+
+Click **Download** above for a version that tracks the launch in a markdown file instead of scripts.
+
+### Step 3: Start a Launch
+
+```
+Help me launch my CLI tool next Tuesday
+Where should I launch my newsletter?
+```
+
+The first asks for the details and sets up the plan. The second gives you 5-8 ranked channels without a full plan.
+
+---
+
+## The Main Scripts
+
+| Script | What it does |
+|---|---|
+| `new_launch.py <slug>` | Asks for name, type, tagline, URL and launch date, then creates the state, copy and assets folders |
+| `status.py <slug>` | Timeline, done/pending counts and the next 1-3 actions |
+| `prefill_urls.py <slug>` | A table of pre-filled submission URLs |
+| `open_tabs.py <slug>` | Opens the pending submission pages in your browser |
+| `status.py <slug> --mark show-hn=done` | Marks a channel as posted |
+
+---
+
+## Tips & Best Practices
+
+- **Run status at the start of every session.** It's the anchor that answers "where am I?".
+- **Fix readiness gaps first.** Show HN rejects waitlist pages, and Product Hunt wants a demo.
+- **Edit the copy.** The drafts avoid AI clichés like "delve", "leverage" and "game-changer", but your own voice still matters most.
+- **Plan days 2-7.** Replying to comments and shipping a fix from feedback often matter more than launch day.
+
+---
+
+## Limitations
+
+- Platform rules and timing advice change. Check each platform's current submission rules before posting.
+- Posting to X and sending email go through other skills (`xmaster`, `email-cli`, `mailing-list-cli`) that you install separately.
+
+---
+
+## Safety Notes
+
+An automated security scan rated the original repository high risk (DO_NOT_INSTALL). We read each high finding in context. They're false positives: HTML authoring comments in its copy templates, and a cleanup command in CONTRIBUTING.md that deletes only the skill's own test launch folder. A static scan isn't proof of safety. What it can do on your behalf:
+
+- **It doesn't auto-submit public forms.** It opens pre-filled pages and you click submit. Its form data for browser-automation agents marks every channel as needing your review.
+- **It can post through other skills after you approve.** X threads, launch emails and newsletter sends can be dispatched through those skills once you've seen the draft and said "go".
+- **Launch data stays local** in `~/.claude/launches/`.

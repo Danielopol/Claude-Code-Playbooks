@@ -1,0 +1,85 @@
+---
+title: "ADHD Filter: Lossless ADHD-Friendly Note Formatting"
+description: "A Claude skill that reformats notes, docs or pasted chats for ADHD readers without changing a single fact. It adds a bottom-line summary, a reading-time estimate, key-fact callouts, chunked paragraphs and a few open questions to think about. Nothing is paraphrased, removed or invented."
+seoHook: "Summaries lose the details that matter, and walls of text lose an ADHD reader in the first paragraph. ADHD Filter changes only the layout, so your study notes are easier to read and still contain every equation and definition."
+targetAudience: "students with ADHD, Obsidian and markdown note-takers, researchers re-reading dense notes, teachers preparing accessible handouts, anyone who skims and then misses the key fact"
+exampleUseCase: "\"adhd-filter notes/calculus-limits.md\" → The same file rewritten with a 'Bottom Line' callout at the top, '~6 min · 4 key concepts · 7 equations' under the title, a KEY callout per section, long paragraphs split, and five 'Thoughts to Ponder' prompts at the end, with every equation still in place"
+category: "education"
+difficulty: "beginner"
+timeToSetup: "3 minutes"
+author: "dclnt"
+sourceUrl: "https://github.com/dclnt/adhd-filter"
+tags: ["adhd", "note-taking", "obsidian", "markdown", "study-notes", "accessibility", "neurodivergent", "reformatting"]
+createdAt: "2026-12-08"
+---
+
+## What This Does
+
+ADHD Filter takes a markdown note, a folder of notes or a block of pasted text and rebuilds its **layout** for ADHD reading. The content stays identical. It adds:
+
+- **A BLUF** (bottom line up front): one to three sentences at the top, taken from the text.
+- **A load estimate:** `~N min · N key concepts · N equations` under the title, so you know what you're getting into.
+- **A table of contents** when a note has four or more sections.
+- **Callouts** (`[!KEY]`, `[!CAUTION]`, `[!TIP]`, `[!INSIGHT]`) after the passages they point to. Each one only quotes text that's already there.
+- **Chunking:** bold lead sentences, long paragraphs split, and simple lists turned into tables.
+- **Thoughts to Ponder:** three to five open questions, each answerable from the note itself.
+
+The rule that sets it apart is that it's **lossless**. It ends with a checklist: every equation, definition and table row has to survive word for word, and no section may end up with less content than it started with. Filtered files get `adhd_filtered: true` in their frontmatter, so running it again on a folder skips them.
+
+---
+
+## Quick Start
+
+### Step 1: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in your notes folder, or paste it into an existing one. It contains the full format spec.
+
+### Step 2: Or Install the Plugin
+
+```bash
+git clone https://github.com/dclnt/adhd-filter ./adhd-filter
+claude plugin marketplace add ./adhd-filter
+claude plugin install adhd-filter@adhd-filter
+```
+
+### Step 3: Filter Something
+
+```
+adhd-filter notes/calculus-limits.md
+adhd-filter notes/
+```
+
+Or paste text after `adhd-filter` to get the formatted version back in chat.
+
+---
+
+## Examples
+
+| You type | You get |
+|---|---|
+| `adhd-filter notes/binary-search.md` | That file rewritten in place, plus a one-line report of what was added |
+| `adhd-filter notes/*.md` | Every unfiltered note that matches, processed in turn |
+| `adhd-filter --force notes/old.md` | A note that was already filtered, filtered again |
+| `adhd-filter` with pasted text | The formatted text returned in chat; no file is written |
+
+---
+
+## Tips & Best Practices
+
+- **Commit or back up first.** Files are overwritten in place. With your notes in git, you can review the diff and revert.
+- **Works best with Obsidian-style markdown.** The callout syntax (`> [!KEY]`) renders as boxes in Obsidian and on GitHub.
+- **Use it on notes you'll re-read**, such as lecture notes, research summaries and long chat exports.
+
+---
+
+## Limitations
+
+- It won't shorten anything. If you want a summary, use a summary prompt.
+- Callouts and ponder prompts rely on the model following the "quote, don't paraphrase" rule. Spot-check the first few files.
+- In other markdown viewers, callouts may show as plain blockquotes.
+
+---
+
+## Safety Notes
+
+An automated security scan of the whole repository rated it SAFE with no findings. A static scan isn't proof of safety, and the skill rewrites your files, so keep a backup or use git.

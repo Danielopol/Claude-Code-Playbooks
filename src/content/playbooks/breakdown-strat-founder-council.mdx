@@ -1,0 +1,95 @@
+---
+title: "Breakdown Strat: An AI Advisory Council for ADHD Founders"
+description: "A Claude skill for founder decisions that are expensive to get wrong. Five isolated, simulated advisors (Naval-, Hormozi-, Graham- and Lavingia-style perspectives plus an ADHD clinician who makes no business picks) give blind verdicts and debate real disagreements. Every run ends in one action you can take within 24 hours."
+seoHook: "For a founder with ADHD, the hard part of a big decision is often not the analysis. It's the fourth week of re-asking the same question. Breakdown Strat notices when you're asking again and won't end without one thing you'll do tomorrow."
+targetAudience: "founders and indie hackers with ADHD, solo entrepreneurs choosing between projects, people stuck flip-flopping on a pivot, coaches who run decision sessions"
+exampleUseCase: "\"/breakdown-strat should I pivot my scheduling app to B2B or keep going consumer?\" → Claude reads your context file, asks for your runway, runs five blind advisor verdicts in parallel, stages where the Hormozi- and Graham-style views genuinely clash, writes a numbered consensus, and ends with one 24-hour action such as 'Email 10 clinic managers your B2B price today'"
+category: "executive-strategy"
+difficulty: "intermediate"
+timeToSetup: "10 minutes"
+author: "Nazim23i"
+sourceUrl: "https://github.com/Nazim23i/breakdown-strat"
+tags: ["decision-making", "founders", "adhd", "advisory-board", "multi-agent", "startups", "strategy", "entrepreneurship"]
+createdAt: "2026-12-08"
+---
+
+## What This Does
+
+`/breakdown-strat` makes Claude the **chair** of a five-advisor council for one high-stakes decision:
+
+| Advisor | Lens |
+|---|---|
+| Naval-style | Leverage, specific knowledge, long-term compounding |
+| Hormozi-style | The offer, pricing, outreach volume, unit economics |
+| Graham-style | Make something people want, talk to users, growth |
+| Lavingia-style | Minimalist entrepreneurship, early profit, community |
+| ADHD clinician | Only *how* you decide and execute. No business picks |
+
+The advisors run **in parallel and blind to each other**, so you get real disagreement instead of one blended opinion. Before any of them runs, Claude frames your real facts and asks about anything missing. After they report, it stages the genuine clashes, checks current facts with a web search, writes a numbered consensus, and gives you **exactly one action to take within 24 hours**.
+
+It also guards against rumination. Every run is logged, and if you ask a question you've already asked, the chair says plainly that re-asking may be avoidance, and insists this run ends in action.
+
+---
+
+## Quick Start
+
+### Step 1: Install the Skill
+
+```bash
+git clone https://github.com/Nazim23i/breakdown-strat.git ~/.claude/skills/breakdown-strat
+cp ~/.claude/skills/breakdown-strat/context.example.md ~/.claude/skills/breakdown-strat/context.md
+```
+
+### Step 2: Fill In Your Context
+
+Edit `context.md` with your real situation: projects, runway, constraints, your known patterns and voice preferences. The richer it is, the fewer questions the council asks. The file is gitignored.
+
+### Step 3: Run a Decision
+
+```
+/breakdown-strat should I take the agency contract or keep building the product?
+```
+
+Add `--deep` for an extra round of anonymous peer review.
+
+### Or Use the Template
+
+Click **Download** above for a version of the council you can use without installing. It uses a `decisions/` folder for the log and context. Ask with "council this:" followed by your question, since `/breakdown-strat` only exists with the installed skill.
+
+---
+
+## What You Get Back
+
+1. Five individual verdicts, shown separately
+2. The real points of friction, and how they were resolved
+3. A numbered consensus
+4. One action to take within 24 hours
+5. An optional HTML report, only if you say yes
+
+---
+
+## Tips & Best Practices
+
+- **Use it for decisions, not ideas.** It works best on "X or Y" questions with real stakes.
+- **Take the 24-hour action.** Each run logs it as "open", and a repeat question surfaces the log.
+- **Read the clinician's verdict.** It's the one that names *why* you've been stuck, such as oscillation, rumination or the novelty drop-off.
+- **Keep the context file current.** Stale facts are the biggest source of bad verdicts.
+
+---
+
+## Limitations
+
+- The named advisors are **simulated perspectives** built from summaries of each person's published work. The real people aren't affiliated with the skill and haven't endorsed it. Treat the verdicts as lenses, not their actual advice.
+- The clinician advisor is not medical advice or a diagnosis.
+- A full run uses five parallel subagents (ten with `--deep`), so it takes a while and uses a lot of tokens.
+
+---
+
+## Safety Notes
+
+An automated security scan rated the original repository CAUTION. We read its high finding in context, and it's a false positive: the phrase "without judgment" in the advisor material. A static scan isn't proof of safety. Things to know:
+
+- **It reads your private context.** Each run prints your `context.md`, your global `~/.claude/CLAUDE.md`, and every `CLAUDE.md` from the current folder upwards into the conversation. Run it from a folder whose `CLAUDE.md` files you're happy to share with the council.
+- **Your question goes into a shell command.** The skill passes your question to a setup script inside double quotes. Avoid quotes, backticks and `$` signs in the question.
+- **It uses the web.** It's allowed to search and fetch pages to verify facts.
+- **The decision log stays in the skill folder** (`output/decision-log.md`), as a record of every question you've asked.

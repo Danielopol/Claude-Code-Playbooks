@@ -1,0 +1,105 @@
+---
+title: "Direct: Autonomous Work That Proves It's Done"
+description: "A Claude Code skill for jobs you hand over and don't watch. Claude acts on reversible steps without asking, proves every claim with a real check, stops only for four specific kinds of decision, and reports in a short format for a reader with limited attention. A lessons file makes each run smarter than the last."
+seoHook: "The usual failure of an autonomous agent isn't doing too little. It's reporting 'installed and working' when nothing was ever checked, and you find out three days later. Direct makes proof part of finishing."
+targetAudience: "developers handing long tasks to Claude Code, engineers with ADHD who read reports on their phone, solo founders running agents unattended, people tired of 'shall I proceed?' interruptions"
+exampleUseCase: "\"/direct get the staging worker healthy again\" → Claude checks the live process, ports and logs, traces the real cause, fixes it on a spare port first, proves it with a health check that could have failed, commits, then reports: 'Done. Worker answers on :8081 (curl 200). Nothing needed from you. Next: merge PR 41.'"
+category: "developer-tools"
+difficulty: "intermediate"
+timeToSetup: "3 minutes"
+author: "rhettcarillo"
+sourceUrl: "https://github.com/rhettcarillo/claude-code-direct-skill"
+tags: ["autonomous-agents", "verification", "reporting", "adhd", "model-selection", "lessons-learned", "claude-code"]
+createdAt: "2026-12-08"
+---
+
+## What This Does
+
+Direct is a working contract for jobs you aren't watching: **Act, Prove, Finish, Report, Learn**.
+
+- **Act:** If the next step follows from the request and can be undone, Claude takes it. It doesn't stop to ask, and it doesn't list options it could simply have tried.
+- **Prove:** Every claim needs an output behind it. "Installed" is not "running".
+- **Finish:** The loop has to close. The build passes, the service answers, and the evidence is committed.
+- **Report:** The outcome goes first, including what failed.
+- **Learn:** Traps get recorded in a lessons file, and that file is read at the start of the next run.
+
+It also covers which model tier to use (the cheapest one that can't get it wrong), and exactly four things that need you. Everything else, it proceeds on.
+
+---
+
+## Quick Start
+
+### Step 1: Download the Template
+
+Click **Download** above and add it to your project's `CLAUDE.md`. It uses `LESSONS.md` in the project root as its memory.
+
+### Step 2: Or Install the Original Skill
+
+```bash
+git clone https://github.com/rhettcarillo/claude-code-direct-skill.git
+cp -r claude-code-direct-skill/skills/direct ~/.claude/skills/
+```
+
+The original also has a `references/verification-playbook.md` template. Fill it in with your project's health checks and the signals that lie.
+
+### Step 3: Hand Over a Job
+
+```
+/direct get the nightly export job passing again
+```
+
+With the template only, there's no `/direct` command, so start your message with "Direct mode:" instead.
+
+---
+
+## The Loop
+
+1. **Recall:** read the lessons file.
+2. **Orient on measurements:** look at processes, ports, git status and logs, not docs.
+3. **Find the real cause** before fixing.
+4. **Do the work in the reversible form:** a spare port, a copy, a scratch instance.
+5. **Verify** with a check that could have failed.
+6. **Record:** evidence, a status note, an honest commit.
+7. **Report:** the outcome, the remaining risk, and the next step.
+8. **Harvest** lessons, but only when something surprising happened.
+
+---
+
+## When It Stops for You
+
+1. **Outward-facing or irreversible acts:** publishing, sending, deploying, merging to a shared branch, spending money.
+2. **Grading its own homework:** weakening a test or gate so its own work passes.
+3. **Physical-world acts:** your phone, card, hardware or signature.
+4. **Destroying work it didn't create:** another session's edits, or history rewrites.
+
+It treats permission prompts and hook denials as boundaries you set. It never edits them to get past them, and it reports every denial.
+
+---
+
+## The Report Format
+
+- **First line:** done, done with a caveat, or blocked.
+- **Then:** what needs your attention, or "nothing needed from you".
+- **Then, only if useful:** the evidence, given as a command and its verdict.
+- Numbers instead of adjectives ("12 workspaces, 1 failed"), one idea per bullet, and one next action.
+
+---
+
+## Tips & Best Practices
+
+- **Seed the lessons file.** Write down the traps you already know about, such as a test that passes on a stale cache.
+- **Give blanket approval when it fits.** "You may push to the feature branch this session" stops it asking about each push.
+- **Watch the model-tier rule.** It escalates for anything security-, money- or data-integrity-related, even when that costs more.
+
+---
+
+## Limitations
+
+- "Act without asking on reversible steps" is a choice the skill makes for you. If you'd rather approve each step, this skill isn't for you.
+- The lessons file only helps if runs actually hit the harvest conditions. Quiet runs add nothing, by design.
+
+---
+
+## Safety Notes
+
+An automated security scan of the whole repository rated it SAFE. Its one medium finding matched the phrase "no verification" in the model-tier section. A static scan isn't proof of safety. The skill acts on reversible steps without asking, so keep your normal permission settings and hooks in place. It's written to respect them.

@@ -1,0 +1,81 @@
+---
+title: "ADHD Output Style Skills Compared: 9 Claude Skills Side by Side"
+description: "A side-by-side guide to nine community Claude skills that shape replies for ADHD readers. Most build on the i-have-adhd skill, then add a tweet test, plain-language standards, Simplified Technical English, clean/flow/zen modes, caveman compression, emoji signposts, or a 'does this code need to exist' ladder. It includes install commands and security notes for each."
+seoHook: "Search for an ADHD skill for Claude and you'll find a dozen that look almost the same. They differ in the one thing that matters to you: brevity, structure, plain language, or fewer tokens. This page shows which does what, so you install one instead of five."
+targetAudience: "people with ADHD choosing an output style for Claude Code, developers who want shorter and more actionable replies, accessibility-minded teams, skill authors looking at prior art"
+exampleUseCase: "\"Which ADHD skill should I install? I want short replies but I code all day\" → The comparison table points to flow-lean (it also asks whether code needs to exist at all) or my-adhd-caveman (fewest tokens); the template gives you the shared core rules plus the add-ons you pick"
+category: "productivity"
+difficulty: "beginner"
+timeToSetup: "5 minutes"
+author: "community"
+sourceUrl: "https://github.com/ayghri/i-have-adhd"
+tags: ["adhd", "output-style", "comparison", "accessibility", "concise-writing", "neurodivergent", "claude-skills"]
+createdAt: "2026-12-08"
+---
+
+## What This Does
+
+Most ADHD output-style skills for Claude share one core: ayghri's **i-have-adhd** rules. Lead with the next action, number the steps, restate where you are, give real time estimates, and cut preamble. We cover the original in its own playbook: [ADHD-shaped output](/playbooks/adhd-shaped-output).
+
+This page compares nine skills that extend or repackage it, so you can pick the one that matches what you need. The **template** gives you the shared core rules plus each variant's distinctive idea as an optional add-on, so you can assemble your own.
+
+---
+
+## Which One Should You Use?
+
+| If you want... | Pick |
+|---|---|
+| The original rules, unchanged | [i-have-adhd](/playbooks/adhd-shaped-output) |
+| The shortest possible replies | **my-adhd-caveman** or **jjdmev2/adhd** |
+| Less code, as well as shorter replies | **flow-lean** |
+| Plain, unambiguous sentences | **attention-control** |
+| A choice of structure levels | **hyperfocus** |
+| Rules tied to plain-language standards | **nateslabach/adhd** |
+| Friendly, skimmable replies with emoji | **adhd-friendly** |
+| The same rules in gptme | **output-clarity** |
+
+---
+
+## The Nine Skills
+
+| Skill | What's distinctive | Install |
+|---|---|---|
+| [attention-control](https://github.com/aaddrick/attention-control) (aaddrick) | i-have-adhd "shape" rules plus ASD-STE100 sentence rules, adapted from an STE output style. Code, quotes and commit messages stay verbatim or in the repo's style | `claude plugin marketplace add aaddrick/attention-control` then `claude plugin install attention-control@attention-control` |
+| [hyperfocus](https://github.com/nextor2k/hyperfocus) (nextor2k) | Three modes: **clean** (terse, professional), **flow** (What → Why → How, default), **zen** (TL;DR first, everything in lists). Optional persistent mode | `claude plugin marketplace add nextor2k/hyperfocus` then `claude plugin install hyperfocus@hyperfocus` |
+| [flow-lean](https://github.com/FlorianBruniaux/flow-lean) (FlorianBruniaux) | Three layers: a "does this need to exist?" solution ladder, action-first form, and caveman density. Levels: detailed, concise (default), ultra. Can draw sequence diagrams for explanations | `claude plugin marketplace add FlorianBruniaux/flow-lean` then `claude plugin install flow-lean@flow-lean` |
+| [adhd](https://github.com/jjdmev2/adhd) (jjdmev2) | The **tweet test**: could this be one tweet? If so, write it as one. One topic per "tweet", and thread the rest | `npx skills add jjdmev2/adhd` |
+| [adhd](https://github.com/nateslabach/skills) (nateslabach) | The same ten rules, tied to ISO 24495-1 plain language, W3C cognitive accessibility guidance, the US Plain Writing Act, and JAN workplace guidance | `npx skills add nateslabach/skills --skill adhd` |
+| [my-adhd-caveman](https://github.com/SteinsFu/my-adhd-caveman) (SteinsFu) | ADHD shape plus caveman diction (no articles or filler, fragments allowed). Intensities: lite, full, ultra, and wenyan (Classical Chinese). Only runs when you invoke it | `npx skills add SteinsFu/my-adhd-caveman -g` |
+| [adhd-friendly](https://github.com/BelgacemElbar/adhd-friendly) (BelgacemElbar) | Headers and bullets on every reply, the answer before the explanation, emoji signposts, plain language, one decision at a time | `/plugin marketplace add BelgacemElbar/adhd-friendly` then `/plugin install adhd-friendly@adhd-friendly` |
+| [output-clarity](https://github.com/gptme/gptme-contrib/tree/master/skills/output-clarity) (gptme) | The ten rules adapted for the **gptme** agent and command-heavy work, with ✅/❌ examples per rule. Also aimed at dyslexic and autistic readers | Part of the gptme-contrib skills collection |
+| [i-have-adhd](https://github.com/ssuyi-tw/skills) (ssuyi-tw) | A credited copy of ayghri's original in a personal skills collection, installed with GNU stow. Not a variant; use the original | Use [the original](/playbooks/adhd-shaped-output) |
+
+---
+
+## How They Differ
+
+- **Compression versus structure.** jjdmev2, my-adhd-caveman and flow-lean's `ultra` level cut words. hyperfocus, adhd-friendly and attention-control add structure. Compression saves tokens, but it can drop caveats if a skill isn't careful. The better ones explicitly protect negations, numbers and code.
+- **Always-on versus invoked.** Some run on every reply (jjdmev2 tells the agent to always use it). Others, like my-adhd-caveman, only run when you invoke them.
+- **Plugins versus plain skills.** The plugin installs (attention-control, hyperfocus, flow-lean, adhd-friendly) can add commands, hooks and persistence. Plain skills are a single file.
+
+---
+
+## Tips & Best Practices
+
+- **Install one.** Several output-style skills at once will fight over the same reply.
+- **Try it on a debugging session.** It's the fastest way to see whether a style keeps the reasoning you need.
+- **Use the template to mix.** Keep the core rules, then keep only the add-ons you like.
+
+---
+
+## Safety Notes
+
+We scanned every repository on this page with an automated, static security scanner. A clean scan is never proof of safety, and partial coverage isn't a clean pass.
+
+- **Rated SAFE:** BelgacemElbar/adhd-friendly (whole repo), plus the skill folders of nateslabach, gptme's output-clarity and ssuyi-tw. We scanned only the skill folder for those three.
+- **Rated CAUTION (partial coverage):** jjdmev2/adhd, with no high findings. The skill tells the agent to use it on every message.
+- **Rated high risk (DO_NOT_INSTALL), but false positives on reading:**
+  - **attention-control:** mentions of `~/.claude/settings.json` in its README and install guide, `.env` in recorded eval transcripts, and uninstall commands. Partial coverage.
+  - **hyperfocus:** a migration note telling you to remove an old hook from your settings, tests that check its state file, and "corrupt state" wording. The plugin's SessionStart hook runs at every session start. We read it: it checks a small state file and, only when persistent mode is on, adds the plugin's own rule files to Claude's context. It makes no network calls. Partial coverage.
+  - **flow-lean:** mostly Git internals and eval data the scanner couldn't inspect. The one script inside the skill uses only the Python standard library and makes no network calls. Its eval tooling fetches the three skills it builds on from GitHub. Partial coverage.
+  - **my-adhd-caveman:** the uninstall commands in its install guide.

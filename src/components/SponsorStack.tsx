@@ -60,12 +60,20 @@ function CardBody({ name, logo, tagline }: { name: string; logo?: string; taglin
   );
 }
 
+/*
+ * Site-wide sponsors sold as one of 10 rotating cards (see /advertise). Each
+ * page shows this many of them, so ten sponsors don't push the content down.
+ * Keep it in step with the "up to 4" wording on /advertise.
+ */
+const SITE_WIDE_VISIBLE = 4;
+
 /**
- * Stacked sponsor cards. Every sponsor that qualifies for the page is shown,
- * with no exclusivity. Site-wide sponsors come first and rotate among
- * themselves on each page view; category sponsors and tool listings follow in
- * a fixed order. Affiliate cards follow the paid ones to fill the slot.
- * Renders nothing when there is neither.
+ * Stacked sponsor cards. Every category sponsor and tool listing that
+ * qualifies for the page is shown, with no exclusivity. Site-wide sponsors
+ * come first; up to SITE_WIDE_VISIBLE of them show, chosen by a rotation that
+ * starts at a random sponsor on each page view. Category sponsors and tool
+ * listings follow in a fixed order. Affiliate cards follow the paid ones to
+ * fill the slot. Renders nothing when there is neither.
  */
 export function SponsorStack({ topics, withListings, className }: SponsorStackProps) {
   const stack = getSponsorStack({ topics, withListings });
@@ -99,7 +107,10 @@ export function SponsorStack({ topics, withListings, className }: SponsorStackPr
             </Link>
           </div>
           <ul className="divide-y divide-[#30363d]">
-            <SponsorRotation items={siteWide.map((s) => ({ key: s.slug, node: row(s) }))} />
+            <SponsorRotation
+              items={siteWide.map((s) => ({ key: s.slug, node: row(s) }))}
+              visible={SITE_WIDE_VISIBLE}
+            />
             {rest.map((sponsor) => (
               <li key={sponsor.slug}>{row(sponsor)}</li>
             ))}

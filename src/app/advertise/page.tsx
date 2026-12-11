@@ -4,13 +4,13 @@ import { Megaphone, Check, ShieldCheck, AlertTriangle } from 'lucide-react';
 import { AdvertiseForm } from '@/components/AdvertiseForm';
 import { getAllPlaybooks } from '@/lib/playbooks';
 import { internalBlogPosts } from '@/lib/blog-internal';
-import { getLiveAudience } from '@/lib/vercel-analytics';
+import { getLiveAudience } from '@/lib/posthog-analytics';
 
-/* The numbers themselves are queried hourly (src/lib/vercel-analytics.ts).
- * Re-rendering every 30 minutes costs nothing extra — within the hour the
- * cached response is reused and the output is identical — but it halves how
- * long a render that fell back to the hardcoded numbers stays cached. */
-export const revalidate = 1800;
+/* The numbers are queried from PostHog each time the page regenerates
+ * (src/lib/posthog-analytics.ts). Hourly keeps it to a few queries an hour,
+ * and the windows end at midnight UTC, so a render's output only changes when
+ * the day does. */
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: 'Advertise | Claude Code Playbooks',
@@ -34,34 +34,40 @@ export const metadata: Metadata = {
 };
 
 /*
- * Shown when the Vercel Analytics API is unreachable or VERCEL_ANALYTICS_TOKEN
- * is not set (see src/lib/vercel-analytics.ts). Last hand-checked against the
- * dashboard on 2026-10-29; refresh if it is ever load-bearing for long.
+ * Shown when the PostHog API is unreachable or POSTHOG_PERSONAL_API_KEY is not
+ * set (see src/lib/posthog-analytics.ts). Pulled from PostHog on 2026-12-11 for
+ * the 26 full days Nov 15 – Dec 10, 2026; refresh if it is ever load-bearing
+ * for long. There is no growth figure: PostHog has no data before Nov 14.
  *
- * The tier-1 figure stays next to the total on purpose — roughly a fifth of raw
- * visitors (Singapore, China) are low-engagement datacenter traffic, and
- * advertisers who check will notice.
+ * The tier-1 figure stays next to the total on purpose, so advertisers can see
+ * how much of the audience is outside their markets.
  */
 const FALLBACK_AUDIENCE = {
-  period: 'Sep 29 – Oct 29, 2026',
-  growth: '+36% on the previous 30 days',
-  visitors: '26.8K',
-  pageviews: '49.1K',
-  tier1Share: '48%',
-  googleShare: '59%',
+  period: 'Nov 15 – Dec 10, 2026',
+  growth: null as string | null,
+  visitors: '32.5K',
+  pageviews: '42.4K',
+  tier1Share: '52%',
+  googleShare: '55%',
+  // Share of page views on playbook, guide and category pages, the pages that
+  // carry sponsor cards.
+  cardPageShare: 89,
 };
 
-// Approximate share of page views by topic. Vercel has no notion of our topics
-// and the API only returns the top 100 pages, so these stay hand-maintained.
+// Approximate share of page views by topic, from PostHog paths mapped to topics
+// for Nov 15 – Dec 10, 2026. PostHog has no notion of our topics, and about 40%
+// of playbook views sit in a long tail that was split by playbook count, so
+// these stay hand-maintained and approximate.
 const AUDIENCE = {
   topics: [
-    { name: 'Writing, content & creative', share: 11 },
-    { name: 'Academic research & education', share: 10 },
-    { name: 'Finance, private equity & investing', share: 8 },
-    { name: 'Consulting & strategy', share: 7 },
-    { name: 'Health & wellness', share: 6 },
-    { name: 'Career & HR', share: 4 },
-    { name: 'Developer tools', share: 4 },
+    { name: 'Academic research & education', share: 17 },
+    { name: 'Writing, content & creative', share: 15 },
+    { name: 'Consulting & strategy', share: 14 },
+    { name: 'Career & HR', share: 13 },
+    { name: 'Developer tools', share: 10 },
+    { name: 'Productivity & knowledge', share: 7 },
+    { name: 'Finance, private equity & investing', share: 6 },
+    { name: 'Health & wellness', share: 4 },
   ],
 };
 
@@ -70,10 +76,15 @@ const linkClass = 'text-[#22d3ee] hover:underline';
 // Bookings made by this date get the founding prices below.
 const FOUNDING_DEADLINE = 'Dec 31, 2026';
 
-// The site-wide figure is the live page-view total; cards only render on
-// playbook, guide and category pages, which are an estimated 55–75% of it until
-// a path-filtered Vercel export replaces the estimate.
-function getPlacements(pageviews: string): {
+// Cards only render on playbook, guide and category pages. Their share of the
+// page-view total is measured in PostHog, not estimated.
+//
+// Prices follow TrustMRR's rate per visitor, scaled to our traffic: about $9
+// per 1,000 views of the pages that carry the card for an exclusive slot, about
+// half that for a rotating one. Category tiers are set by each topic's monthly
+// views (see AUDIENCE); Finance sits above its tier because its advertisers
+// pay more per click.
+function getPlacements(pageviews: string, cardPageShare: number): {
   name: string;
   price: string;
   term: string;
@@ -100,27 +111,31 @@ function getPlacements(pageviews: string): {
     },
     {
       name: 'Category Sponsor',
-      price: '$150',
+      price: 'From $19',
       term: 'per month · billed monthly, cancel anytime',
       blurb: 'Reach the readers of one topic.',
       includes: [
         'Your card on every playbook, guide and category page in one topic',
         'One sponsor per topic',
-        'Finance & investing: $250/mo',
-        '3 months prepaid: $405 ($675 for Finance & investing), 10% off',
+        '$59/mo: Writing & creative, Consulting & strategy, Academic research, Career & HR, Developer tools',
+        '$49/mo: Finance & investing',
+        '$39/mo: Productivity & knowledge',
+        '$19/mo: Health & wellness, Legal & compliance',
+        '3 months prepaid: 10% off ($159, $132, $105 or $51)',
         'Monthly click report',
       ],
     },
     {
       name: 'Site-wide Sponsor',
-      price: '$600',
+      price: '$149',
       term: 'per month · billed monthly, cancel anytime',
-      offer: 'Founding rate: $450/mo for your first 3 months',
+      offer: 'Founding rate: $112/mo for your first 3 months',
       blurb: 'Reach readers across the whole site.',
       includes: [
-        `Your card on every playbook, guide and category page, above category sponsors: an estimated 55–75% of our ${pageviews} monthly page views`,
+        'One of 10 site-wide cards. Each page shows up to 4, drawn from all 10, and the order changes on every page view so each sponsor leads equally often',
+        `Your card on every playbook, guide and category page, above category sponsors: about ${cardPageShare}% of our ${pageviews} monthly page views`,
         'Every topic, including Finance & investing',
-        '3 months prepaid: $1,620, 10% off',
+        '3 months prepaid: $402, 10% off',
         'Monthly click report',
       ],
       featured: true,
@@ -183,7 +198,7 @@ export default async function AdvertisePage() {
     { value: live ? compact(live.visitors) : FALLBACK_AUDIENCE.visitors, label: 'monthly visitors' },
     { value: live ? compact(live.pageviews) : FALLBACK_AUDIENCE.pageviews, label: 'monthly page views' },
     {
-      value: live ? `${live.tier1Share}%` : FALLBACK_AUDIENCE.tier1Share,
+      value: live?.tier1Share != null ? `${live.tier1Share}%` : FALLBACK_AUDIENCE.tier1Share,
       label: 'from the US, UK, Canada, Australia & Western Europe',
     },
     {
@@ -192,9 +207,12 @@ export default async function AdvertisePage() {
     },
   ];
 
-  const placements = getPlacements(stats[1].value);
+  const placements = getPlacements(stats[1].value, live?.cardPageShare ?? FALLBACK_AUDIENCE.cardPageShare);
 
-  const period = live ? formatRange(live.since, live.until) : FALLBACK_AUDIENCE.period;
+  // `until` is the midnight that ends the last full day, so show the day before.
+  const period = live
+    ? formatRange(live.since, new Date(live.until.getTime() - 1))
+    : FALLBACK_AUDIENCE.period;
   const growth = live
     ? live.growth !== null && `${live.growth >= 0 ? '+' : ''}${live.growth}% on the previous 30 days`
     : FALLBACK_AUDIENCE.growth;
@@ -223,7 +241,8 @@ export default async function AdvertisePage() {
           ))}
         </div>
         <p className="text-xs text-muted-foreground/70 mt-3">
-          Vercel Analytics, {period}.{growth && ` ${growth}.`}
+          PostHog, {period}.{growth && ` ${growth}.`} We count visits without cookies, so a
+          returning reader counts as a new visitor each time.
         </p>
       </section>
 
@@ -311,9 +330,9 @@ export default async function AdvertisePage() {
           ))}
         </div>
         <p className="text-xs text-muted-foreground/70 mt-3">
-          Founding prices apply to bookings made by {FOUNDING_DEADLINE}. Earlier versions of this
-          page quoted about 37K page views for the Site-wide Sponsor; that was total site page views
-          for Aug 9 – Sep 8, 2026, not views of the pages that carry the card.
+          Founding prices apply to bookings made by {FOUNDING_DEADLINE}. Traffic figures are
+          measured in PostHog since Nov 14, 2026, when the site moved off Vercel Analytics. The
+          share of page views on pages that carry sponsor cards is measured, not estimated.
         </p>
       </section>
 

@@ -18,6 +18,9 @@ ADVERTISE_NOTIFY_EMAIL=
 NEWSLETTER_REPLY_TO=
 OPENAI_APPS_CHALLENGE_TOKEN=
 
-# Leave unset on Cloudflare: Vercel's numbers shrink once traffic moves, and
-# /advertise falls back to its hand-checked figures without it.
-# VERCEL_ANALYTICS_TOKEN=
+# Live traffic numbers on /advertise. A PostHog personal API key with only the
+# "Query: read" scope, limited to this project. In production set it as a secret:
+#   npx wrangler secret put POSTHOG_PERSONAL_API_KEY
+# Without it /advertise shows its hand-checked fallback figures.
+# POSTHOG_PERSONAL_API_KEY=
+# Optional: POSTHOG_PROJECT_ID (default 350248), POSTHOG_API_HOST (default https://eu.posthog.com).

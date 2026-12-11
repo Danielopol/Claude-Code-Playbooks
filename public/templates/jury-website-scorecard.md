@@ -2,7 +2,7 @@
 
 Use this when someone asks you to review, critique, score, rate or roast a website, portfolio or landing page, asks whether it is good enough for an award like Awwwards Site of the Day, or wants design QA of a live URL or a local build. Not for building or redesigning a site.
 
-Source: https://github.com/juliobsz/skills (the `jury` skill by Julio, MIT licence). This template is a working guide. **The screenshot and audit scripts, the rubric and the calibration notes live in that repository, so install the skill first.** Where this guide and the installed `SKILL.md` disagree, the installed `SKILL.md` wins.
+Credit: Julio (MIT licence). This template is a working guide. **The screenshot and audit scripts, the rubric and the calibration notes ship with the skill, so install the skill first.** Where this guide and the installed `SKILL.md` disagree, the installed `SKILL.md` wins.
 
 **Not affiliated with Awwwards.** The criteria and weights are Awwwards' public ones (awwwards.com/about-evaluation); every score is an estimate. Say so on every score card.
 

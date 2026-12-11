@@ -2,7 +2,7 @@
 
 Use this when someone wants Claude to write social content in their own voice. Trigger phrases: "build my voice", "learn my voice", "script a reel", "turn this into a reel", "write me hooks", "write a post", "score my post", "what should I post this week".
 
-Source: https://github.com/charlie947/social-media-skills (MIT, by Charlie Hills). The original repo has 17 standalone skills for Codex and Claude. This template condenses the core of it: the voice foundation, the Instagram Reels workflow, and the main LinkedIn writing skills. The other skills (profile-optimizer, graphic-designer, newsletter-voice, niche-research, analytics-dashboard, the Gemini image skills, quote-post, pinned-comment, youtube-thumbnail) are not included here. Install them from the repo if you want them.
+Credit: Charlie Hills (MIT). The original repo has 17 standalone skills for Codex and Claude. This template condenses the core of it: the voice foundation, the Instagram Reels workflow, and the main LinkedIn writing skills. The other skills (profile-optimizer, graphic-designer, newsletter-voice, niche-research, analytics-dashboard, the Gemini image skills, quote-post, pinned-comment, youtube-thumbnail) are not included here. Install them from the repo if you want them.
 
 ## Ground rules (apply to every mode)
 

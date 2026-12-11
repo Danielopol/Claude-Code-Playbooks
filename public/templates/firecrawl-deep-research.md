@@ -2,7 +2,7 @@
 
 **When to use:** Investigate questions needing multi-source synthesis: deep dives, comparisons, or find-all lists. Prefer focused workflows for enrichment, prospecting, or docs; not quick lookups or shopping.
 
-Source: https://github.com/firecrawl/firecrawl-claude-plugin/blob/main/skills/firecrawl-deep-research/SKILL.md (MIT, Firecrawl).
+Credit: Firecrawl (MIT).
 
 ## Prerequisite: the Firecrawl MCP
 

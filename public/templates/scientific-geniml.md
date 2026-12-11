@@ -279,7 +279,6 @@ Geniml is part of the BEDbase ecosystem:
 ## Additional Resources
 
 - **Documentation**: https://docs.bedbase.org/geniml/
-- **GitHub**: https://github.com/databio/geniml
 - **Pre-trained models**: Available on Hugging Face (databio organization)
 - **Publications**: Cited in documentation for methodological details
 
@@ -301,7 +300,6 @@ Geniml is part of the BEDbase ecosystem:
 - Use pre-tokenization for single-cell data
 
 **"StarSpace not found" (BEDspace):**
-- Install StarSpace separately: https://github.com/facebookresearch/StarSpace
 - Set `--path-to-starspace` parameter correctly
 
 For detailed troubleshooting and method-specific issues, consult the appropriate reference file.

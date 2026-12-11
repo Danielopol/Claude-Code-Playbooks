@@ -507,5 +507,4 @@ apt-get install ghostscript python3-tk
 ## Resources
 
 - [camelot Documentation](https://camelot-py.readthedocs.io/)
-- [GitHub Repository](https://github.com/camelot-dev/camelot)
 - [Comparison with Other Tools](https://camelot-py.readthedocs.io/en/master/user/intro.html#why-camelot)

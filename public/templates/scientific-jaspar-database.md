@@ -340,4 +340,3 @@ for h in sorted(all_hits, key=lambda x: -x["score"])[:5]:
 - **Biopython motifs**: https://biopython.org/docs/latest/Tutorial/chapter_motifs.html
 - **FIMO tool** (for large-scale scanning): https://meme-suite.org/meme/tools/fimo
 - **HOMER** (motif enrichment): http://homer.ucsd.edu/homer/
-- **GitHub**: https://github.com/wassermanlab/JASPAR-UCSC-tracks

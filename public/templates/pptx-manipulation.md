@@ -401,5 +401,4 @@ pip install python-pptx
 ## Resources
 
 - [python-pptx Documentation](https://python-pptx.readthedocs.io/)
-- [GitHub Repository](https://github.com/scanny/python-pptx)
 - [Slide Layout Guide](https://python-pptx.readthedocs.io/en/latest/user/slides.html)

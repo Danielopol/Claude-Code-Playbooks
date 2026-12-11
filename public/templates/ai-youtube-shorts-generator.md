@@ -2,7 +2,7 @@
 
 Use this when someone wants to turn a long video (a podcast, interview, tutorial or livestream) into ranked, short vertical clips for Shorts, Reels or TikTok. Trigger phrases: "make shorts from this video", "clip the best moments", "turn this podcast into reels", "find the highlights".
 
-Source: https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator (MIT). It ranks highlights with an LLM, transcribes speech with Whisper, and crops each clip to vertical. It runs in two modes, and **the difference matters for privacy and cost**.
+Credit: MIT. It ranks highlights with an LLM, transcribes speech with Whisper, and crops each clip to vertical. It runs in two modes, and **the difference matters for privacy and cost**.
 
 ## Which mode, and where your data goes
 
@@ -29,7 +29,7 @@ Source: https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator (MIT). It ran
 Requires Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator.git
+gh repo clone Anil-matcha/AI-Youtube-Shorts-Generator
 cd AI-Youtube-Shorts-Generator
 python3.10 -m venv venv
 source venv/bin/activate          # on Windows: venv\Scripts\activate

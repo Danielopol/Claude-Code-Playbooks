@@ -1,6 +1,6 @@
 # Get Physics Done (GPD): Operating Guide
 
-Use this when the user is doing physics research with Get Physics Done, or asks for a structured physics workflow: scoping a problem, planning phases, derivations, numerical checks, verification, or writing a paper. Source: https://github.com/psi-oss/get-physics-done (Apache-2.0), by Physical Superintelligence PBC (PSI). This guide is condensed from the project's README.
+Use this when the user is doing physics research with Get Physics Done, or asks for a structured physics workflow: scoping a problem, planning phases, derivations, numerical checks, verification, or writing a paper. Credit: Physical Superintelligence PBC (PSI), Apache-2.0. This guide is condensed from the project's README.
 
 ## What GPD is
 

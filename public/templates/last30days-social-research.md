@@ -1,6 +1,6 @@
 # Last 30 Days Research: Working Guide
 
-This project uses the `/last30days` skill by Matt Van Horn (MIT licence, https://github.com/mvanhorn/last30days-skill) to research what people have said about a topic over the last 30 days on Reddit, X, YouTube, TikTok, Instagram, Hacker News, Polymarket, GitHub, the web and more.
+This project uses the `/last30days` skill by Matt Van Horn (MIT licence) to research what people have said about a topic over the last 30 days on Reddit, X, YouTube, TikTok, Instagram, Hacker News, Polymarket, GitHub, the web and more.
 
 This file is a working guide, not the skill itself. The skill is a 260-line router plus a Python research engine, and it has to be installed first (see "Install" below). This guide tells Claude when to use it, how to ask for good runs, and which privacy choices to leave to the user.
 

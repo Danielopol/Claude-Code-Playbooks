@@ -2,7 +2,7 @@
 
 **When to use:** Collect a named organization's existing logo, colors, fonts, and homepage messaging for a deck or document. Use for website-derived assets; report sourced links and observed styling.
 
-Source: https://github.com/firecrawl/firecrawl-claude-plugin/blob/main/skills/brand-identity/SKILL.md (MIT, Firecrawl).
+Credit: Firecrawl (MIT).
 
 ## Prerequisite: the Firecrawl MCP
 

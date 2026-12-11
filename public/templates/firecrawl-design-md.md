@@ -2,7 +2,7 @@
 
 **When to use:** Extract a reference website's design system into DESIGN.md with tokens, layout, components, and imagery. Use for recreating its visual style or documenting UI patterns.
 
-Source: https://github.com/firecrawl/firecrawl-claude-plugin/blob/main/skills/design/SKILL.md (MIT, Firecrawl).
+Credit: Firecrawl (MIT).
 
 ## Prerequisite: the Firecrawl MCP
 

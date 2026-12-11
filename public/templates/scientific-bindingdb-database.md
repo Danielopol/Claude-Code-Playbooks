@@ -8,7 +8,6 @@ BindingDB (https://www.bindingdb.org/) is the primary public database of measure
 - BindingDB website: https://www.bindingdb.org/
 - REST API: https://www.bindingdb.org/axis2/services/BDBService
 - Downloads: https://www.bindingdb.org/bind/chemsearch/marvin/Download.jsp
-- GitHub: https://github.com/drugilsberg/bindingdb
 
 ## When to Use This Skill
 

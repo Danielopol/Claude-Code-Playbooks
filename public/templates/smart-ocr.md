@@ -452,9 +452,3 @@ pip install paddlepaddle-gpu paddleocr
 # Additional dependencies
 pip install pdf2image Pillow
 ```
-
-## Resources
-
-- [PaddleOCR GitHub](https://github.com/PaddlePaddle/PaddleOCR)
-- [Model Zoo](https://github.com/PaddlePaddle/PaddleOCR/blob/release/2.7/doc/doc_en/models_list_en.md)
-- [Multi-language Support](https://github.com/PaddlePaddle/PaddleOCR/blob/release/2.7/doc/doc_en/multi_languages_en.md)

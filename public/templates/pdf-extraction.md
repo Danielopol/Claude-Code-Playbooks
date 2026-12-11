@@ -471,9 +471,3 @@ pip install pdfplumber
 # For image debugging (optional)
 pip install Pillow
 ```
-
-## Resources
-
-- [pdfplumber Documentation](https://github.com/jsvine/pdfplumber)
-- [Table Extraction Guide](https://github.com/jsvine/pdfplumber#extracting-tables)
-- [Visual Debugging](https://github.com/jsvine/pdfplumber#visual-debugging)

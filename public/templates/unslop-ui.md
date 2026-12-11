@@ -99,7 +99,7 @@ Run it in three shapes as needed:
 The upstream project ships a deterministic Python scanner (`scripts/devibe_scan.py`) that
 does exactly this and exits with the high-severity count so CI can fail the build. Get it
 from the source repo if you want the automated version:
-<https://github.com/JCarterJohnson/vibecoded-design-tells>. Without it, perform the same
+the vibecoded-design-tells reference. Without it, perform the same
 pass by reading the code against the signatures below. The results are the same rules,
 applied by hand.
 

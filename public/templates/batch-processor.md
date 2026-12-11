@@ -120,5 +120,4 @@ pip install python-docx openpyxl python-pptx reportlab jinja2
 
 ## Resources
 
-- [Custom Repository](https://github.com/claude-code/workflows)
 - [Claude Code Hub](https://github.com/claude-code/workflows)

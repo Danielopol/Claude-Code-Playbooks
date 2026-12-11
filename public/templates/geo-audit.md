@@ -325,4 +325,4 @@ Write `GEO-AUDIT-REPORT.md` using this structure:
 
 ## Note on the Full Suite
 
-This audit is the orchestration layer of the geo-seo-claude toolkit, which ships 15 skills covering citability scoring, llms.txt generation, brand mention scanning, schema generation, PDF reporting, and monthly delta tracking. As a single CLAUDE.md, run the five analysis passes yourself instead of delegating to the specialist subagents. The full suite is at https://github.com/zubair-trabzada/geo-seo-claude
+This audit is the orchestration layer of the geo-seo-claude toolkit, which ships 15 skills covering citability scoring, llms.txt generation, brand mention scanning, schema generation, PDF reporting, and monthly delta tracking. As a single CLAUDE.md, run the five analysis passes yourself instead of delegating to the specialist subagents. The full suite is the geo-seo-claude toolkit.

@@ -151,5 +151,4 @@ design:
 ## Resources
 
 - [rendercv Documentation](https://docs.rendercv.com/)
-- [GitHub Repository](https://github.com/sinaatalay/rendercv)
 - [Theme Gallery](https://docs.rendercv.com/user_guide/themes/)

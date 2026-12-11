@@ -8,7 +8,7 @@ category: "legal-compliance"
 difficulty: "advanced"
 timeToSetup: "15 minutes"
 author: "Nous Research"
-sourceUrl: "https://github.com/NousResearch/hermes-agent/tree/main/optional-skills/security/unbroker"
+sourceUrl: "the `unbroker` skill in the Hermes Agent optional skills"
 tags: ["privacy", "data-removal", "opt-out", "security", "pii", "ccpa", "gdpr"]
 createdAt: "2026-07-25"
 ---
@@ -119,7 +119,7 @@ Dossiers never merge and subjects never cross-reference. Family members share ad
 
 ## Limitations
 
-- **This playbook packages the skill's rules as a single CLAUDE.md.** The complete `unbroker` skill is multi-file: a deterministic Python CLI that owns the state machine, a curated broker database with field-verified per-site opt-out playbooks, email templates, and a hermetic test suite. For full functionality, install the real bundle from the [source repo](https://github.com/NousResearch/hermes-agent/tree/main/optional-skills/security/unbroker). The CLAUDE.md carries the procedure and the safety boundaries, and describes how to keep the ledger by hand if you run without the engine.
+- **This playbook packages the skill's rules as a single CLAUDE.md.** The complete `unbroker` skill is multi-file: a deterministic Python CLI that owns the state machine, a curated broker database with field-verified per-site opt-out playbooks, email templates, and a hermetic test suite. For full functionality, install the real bundle from the [source repo](the `unbroker` skill in the Hermes Agent optional skills). The CLAUDE.md carries the procedure and the safety boundaries, and describes how to keep the ledger by hand if you run without the engine.
 - **Coverage changes.** Broker rosters, opt-out mechanics, and form flows shift constantly. A playbook that worked last quarter may point at a dead URL. Refresh the broker list before each run rather than trusting a cached copy.
 - **Results vary by jurisdiction.** California and the EU/UK give you enforceable deletion rights with statutory response windows. Elsewhere you are asking, not compelling, and broker compliance is uneven.
 - **Removal is not erasure.** Public records (voter rolls, property deeds, court filings) stay published, and some brokers keep records in paid tiers after hiding them from free search. The report names both rather than claiming a clean sweep.

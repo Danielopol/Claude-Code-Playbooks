@@ -2,7 +2,7 @@
 
 **When to use:** Find published organizational emails, phone numbers, and official contact forms for named businesses or local services. Use for sourced business contacts; exclude employee direct details.
 
-Source: https://github.com/firecrawl/firecrawl-claude-plugin/blob/main/skills/business-contact-research/SKILL.md (MIT, Firecrawl).
+Credit: Firecrawl (MIT).
 
 ## Prerequisite: the Firecrawl MCP
 

@@ -1,6 +1,6 @@
 # YouTube Thumbnails with Higgsfield: Working Guide
 
-This project uses the `higgsfield-youtube-thumbnail` skill from Higgsfield AI (MIT licence, https://github.com/higgsfield-ai/skills) to make YouTube thumbnails, Shorts covers and Instagram video covers.
+This project uses the `higgsfield-youtube-thumbnail` skill from Higgsfield AI (MIT licence) to make YouTube thumbnails, Shorts covers and Instagram video covers.
 
 This file is a working guide, not the skill itself. The skill drives the `higgsfield` command-line tool, which generates images on Higgsfield's servers and spends credits from the user's Higgsfield account. Install the skill first (see "Install"). This guide tells Claude when to use it, what to ask for, and which choices belong to the user.
 

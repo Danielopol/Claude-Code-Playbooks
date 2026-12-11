@@ -2,7 +2,7 @@
 
 Use this when someone wants a video, motion graphic, captions, overlays, a chart animation, a vertical social clip or a launch film made with HTML, CSS and JavaScript and rendered to MP4. Trigger phrases: "make a video", "render this to MP4", "add captions", "animate this chart", "product launch video", "HyperFrames".
 
-Source: https://github.com/heygen-com/hyperframes (Apache 2.0, by HeyGen). HyperFrames renders HTML to video by seeking a paused timeline frame by frame, so every render is identical. The official skills add a 450-item block registry and detailed references; install them for the full set (see the playbook page). This template carries the contract and the work loop.
+Credit: HeyGen (Apache 2.0). HyperFrames renders HTML to video by seeking a paused timeline frame by frame, so every render is identical. The official skills add a 450-item block registry and detailed references; install them for the full set (see the playbook page). This template carries the contract and the work loop.
 
 Requires Node.js 22+ and FFmpeg. Run the CLI as `npx hyperframes <command>`; every command has `--help`, and most take `--json`.
 

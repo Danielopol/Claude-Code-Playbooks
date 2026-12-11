@@ -171,4 +171,3 @@ Reported results from the technique's users include six repositories generated o
 ## Learn More
 
 - Original technique: https://ghuntley.com/ralph/
-- Ralph Orchestrator: https://github.com/mikeyobrien/ralph-orchestrator

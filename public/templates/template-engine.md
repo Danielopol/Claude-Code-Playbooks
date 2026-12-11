@@ -151,5 +151,4 @@ pip install python-docx openpyxl python-pptx reportlab jinja2
 
 ## Resources
 
-- [docxtpl / yumdocs Repository](https://github.com/elapouya/python-docxtpl)
 - [Claude Code Hub](https://github.com/claude-code/workflows)

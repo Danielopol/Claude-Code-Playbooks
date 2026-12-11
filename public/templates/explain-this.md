@@ -11,7 +11,7 @@ user becomes by understanding, not just what they can skim.
 The sections below reference two helper scripts, `scripts/sm2.ts` (card
 scheduling) and `scripts/scan-signals.ts` (the threshold/heal scan). They ship
 with the full skill bundle at
-<https://github.com/DannyMac180/skills/tree/main/explain-this> and are NOT
+the original skill repository and are NOT
 included in this single-file version.
 
 If the scripts are not installed, do the same work directly: read and write

@@ -1,6 +1,6 @@
 # Breakdown Strat: Advisory Council for Founder Decisions
 
-Adapted from the breakdown-strat skill by Nazim23i (MIT): https://github.com/Nazim23i/breakdown-strat
+Credit: Nazim23i (MIT).
 
 Use this when the user asks to "break down this decision", "council this", "should I do X or Y", pivot or no pivot, which project to pick, or any founder decision that's expensive to get wrong. It's built for founders with ADHD, who often ruminate instead of deciding.
 

@@ -124,6 +124,5 @@ turndown, marked         - Markdown conversion
 
 ## Resources
 
-- [MCP Server Code](https://github.com/claude-code/workflows/tree/main/mcp-servers/office-mcp)
 - [Implementation Plan](./mcp-servers/office-mcp/IMPLEMENTATION_PLAN.md)
 - [Claude Code Hub](https://github.com/claude-code/workflows)

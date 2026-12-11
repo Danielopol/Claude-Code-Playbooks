@@ -2,7 +2,7 @@
 
 **When to use:** Inspect named pages for SEO metadata, headings, canonicals, schema, and link issues. Use for source-backed SEO audits and prioritized fixes; distinguish unverified checks from observed defects.
 
-Source: https://github.com/firecrawl/firecrawl-claude-plugin/blob/main/skills/seo-audit/SKILL.md (MIT, Firecrawl).
+Credit: Firecrawl (MIT).
 
 ## Prerequisite: the Firecrawl MCP
 

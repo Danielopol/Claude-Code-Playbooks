@@ -310,4 +310,4 @@ Write `GEO-CRAWLER-ACCESS.md` with these sections:
 
 ## Note on the Full Suite
 
-This is the AI crawler analysis skill from the geo-seo-claude toolkit, which ships 15 skills covering full GEO audits, citability scoring, llms.txt generation, brand mention scanning, schema markup, and client reporting. Run this one standalone as a CLAUDE.md, or install the whole suite from https://github.com/zubair-trabzada/geo-seo-claude
+This is the AI crawler analysis skill from the geo-seo-claude toolkit, which ships 15 skills covering full GEO audits, citability scoring, llms.txt generation, brand mention scanning, schema markup, and client reporting. Run this one standalone as a CLAUDE.md, or install the whole geo-seo-claude suite.

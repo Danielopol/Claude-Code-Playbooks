@@ -502,6 +502,5 @@ pip install "unstructured[docx,pptx,xlsx]"
 
 ## Resources
 
-- [unstructured GitHub](https://github.com/Unstructured-IO/unstructured)
 - [Documentation](https://unstructured-io.github.io/unstructured/)
 - [Unstructured API](https://unstructured.io/api-key)

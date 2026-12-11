@@ -25,7 +25,7 @@ Verify the installation exists by checking for `~/.claude/skills/geo/SKILL.md`. 
 
 ```bash
 TEMP_DIR=$(mktemp -d)
-git clone --depth 1 https://github.com/zubair-trabzada/geo-seo-claude.git "$TEMP_DIR/repo"
+gh repo clone zubair-trabzada/geo-seo-claude "$TEMP_DIR/repo" -- --depth 1
 ```
 
 If the clone fails, report the error and stop. Do not modify any installed files.

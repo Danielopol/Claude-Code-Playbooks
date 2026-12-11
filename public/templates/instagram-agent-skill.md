@@ -2,7 +2,7 @@
 
 Use this when someone asks for help with Instagram: a Reel script or hook, a caption, a carousel, stories, a profile rewrite, a weekly plan, comments, replies, DMs, repurposing a long asset, or a post-mortem on what already worked. Also use it for "make this sound human" on any short text.
 
-Source: https://github.com/Jakeschincariol/instagram-agent-skill (MIT, by Jake Schincariol). This template condenses the 13 skills into one file. The original repo also ships five small Python scorers (hook scorer, beat timer, caption linter, humanizer and detector, swipe-file ranker). They are not part of this template. If the user has the repo's scripts installed, run them. If not, do the same checks by hand using the rules below and say that you did.
+Credit: Jake Schincariol (MIT). This template condenses the 13 skills into one file. The original repo also ships five small Python scorers (hook scorer, beat timer, caption linter, humanizer and detector, swipe-file ranker). They are not part of this template. If the user has the repo's scripts installed, run them. If not, do the same checks by hand using the rules below and say that you did.
 
 ## Ground rules (apply to every mode)
 

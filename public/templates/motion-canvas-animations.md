@@ -2,7 +2,7 @@
 
 Use this when someone wants informative vector animations (diagrams, code walkthroughs, maths and algorithm visualisations, animated explainers) written as code and synchronised with a voiceover. Trigger phrases: "Motion Canvas", "animate this diagram in code", "make an explainer animation synced to my narration", "visualise this algorithm".
 
-Source: https://github.com/motion-canvas/motion-canvas (MIT). Docs: https://motion-canvas.github.io/docs/. Motion Canvas is a TypeScript library that describes animations with generator functions, plus a browser editor with a live preview, a timeline and an audio track. These notes target version 3.x; check `package.json` for the installed version and the docs when an API doesn't match.
+Credit: Motion Canvas (MIT). Docs: https://motion-canvas.github.io/docs/. Motion Canvas is a TypeScript library that describes animations with generator functions, plus a browser editor with a live preview, a timeline and an audio track. These notes target version 3.x; check `package.json` for the installed version and the docs when an API doesn't match.
 
 ## How a project is set up
 

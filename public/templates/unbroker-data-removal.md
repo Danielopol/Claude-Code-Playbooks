@@ -30,7 +30,7 @@ These never bend, regardless of how the run is configured or how much time a man
 The original skill ships a deterministic Python CLI (`scripts/pdd.py`), a curated broker database, per-broker opt-out playbooks, email templates, and a hermetic test suite. Install it from the source repo:
 
 ```
-https://github.com/NousResearch/hermes-agent/tree/main/optional-skills/security/unbroker
+the `unbroker` skill in the Hermes Agent optional skills
 ```
 
 Then, from that skill's directory:

@@ -144,4 +144,3 @@ marp slides.md -o presentation.html
 ## Resources
 
 - [Marp Documentation](https://marp.app/)
-- [GitHub](https://github.com/marp-team/marp)

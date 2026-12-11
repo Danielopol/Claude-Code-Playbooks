@@ -252,5 +252,4 @@ npm init slidev@latest
 ## Resources
 
 - [Slidev Documentation](https://sli.dev/)
-- [GitHub](https://github.com/slidevjs/slidev)
 - [Themes](https://sli.dev/themes/gallery.html)

@@ -1,6 +1,6 @@
 # ADHD Output Style: Core Rules Plus Optional Add-Ons
 
-Built from the shared ideas of the ADHD output-style skills compared on claudecodehq.com. Most of them descend from ayghri/i-have-adhd (MIT): https://github.com/ayghri/i-have-adhd. Keep the core rules, then keep only the add-ons you want and delete the rest.
+Built from the shared ideas of the ADHD output-style skills compared on claudecodehq.com. Most of them descend from ayghri's i-have-adhd (MIT). Keep the core rules, then keep only the add-ons you want and delete the rest.
 
 ## Core rules (every variant shares these)
 

@@ -60,7 +60,6 @@ Claude ←→ MCP Server ←→ External Resource
 
 Browse available servers:
 - [mcp.run](https://mcp.run) - MCP marketplace
-- [awesome-mcp-servers](https://github.com/wong2/awesome-mcp-servers)
 - [mcp-awesome.com](https://mcp-awesome.com)
 
 ### Using MCP in Workflows
@@ -92,5 +91,4 @@ pip install python-docx openpyxl python-pptx reportlab jinja2
 
 ## Resources
 
-- [MCP Servers Repository](https://github.com/modelcontextprotocol/servers)
 - [Claude Code Hub](https://github.com/claude-code/workflows)

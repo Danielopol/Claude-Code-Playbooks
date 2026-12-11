@@ -29,7 +29,7 @@ Install takes one clone plus one dependency install, and you do it once.
 
 ```bash
 mkdir -p ~/.claude/skills
-git clone https://github.com/itchernetski/threads-carousel-claude-skill.git ~/.claude/skills/threads-carousel
+gh repo clone itchernetski/threads-carousel-claude-skill ~/.claude/skills/threads-carousel
 ```
 
 ### Step 2: Install Dependencies
@@ -137,7 +137,7 @@ Running several carousels at once works: separate working directories on ports 3
 
 ## Limitations
 
-- **The source repo is required.** The downloadable template documents the workflow and the design vocabulary; the Next.js app that renders slides ships with the [GitHub repo](https://github.com/itchernetski/threads-carousel-claude-skill). Clone it first or nothing renders.
+- **The source repo is required.** The downloadable template documents the workflow and the design vocabulary; the Next.js app that renders slides ships with the GitHub repo. Clone it first or nothing renders.
 - Export runs in the browser through `html-to-image` and `jspdf`. No headless CLI export, so someone has to open the preview and click. Server-side rendering via Satori is on the roadmap, not shipped.
 - Adaptive font sizing is calibrated for Latin text. Russian and other Cyrillic copy runs 20-30% longer at the same size and can overflow a slide.
 - Background decoration is global per deck. Per-slide backgrounds are not supported.

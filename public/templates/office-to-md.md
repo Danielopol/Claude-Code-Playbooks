@@ -489,6 +489,4 @@ pip install markitdown[audio]   # Audio transcription
 
 ## Resources
 
-- [GitHub Repository](https://github.com/microsoft/markitdown)
 - [PyPI Package](https://pypi.org/project/markitdown/)
-- [Supported Formats](https://github.com/microsoft/markitdown#supported-formats)

@@ -2,7 +2,7 @@
 
 Use this when someone asks you to build, redesign, restyle or polish a landing page or company website (a cafe, shop, studio, service, SaaS, AI or developer tool, hardware product or game), or says a page looks generic, templated or "AI-made".
 
-Source: https://github.com/Leonxlnx/taste-skill (tasteskill 2.5.1 by Leonxlnx, MIT licence). This template is a working guide. **The skill's scripts, page kit, photograph library and references live in that repository, so install the skill first.** This file tells you how to drive it and what to watch for. Where this guide and the installed `SKILL.md` disagree, the installed `SKILL.md` wins.
+Credit: tasteskill 2.5.1 by Leonxlnx (MIT licence). This template is a working guide. **The skill's scripts, page kit, photograph library and references ship with the skill, so install the skill first.** This file tells you how to drive it and what to watch for. Where this guide and the installed `SKILL.md` disagree, the installed `SKILL.md` wins.
 
 ## Setup (once)
 
@@ -11,7 +11,7 @@ Requirements: Node.js 22 or newer, and Chrome, Edge or Chromium installed (set `
 Install the skill with one of:
 
 ```bash
-npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
+npx skills add Leonxlnx/taste-skill --skill "design-taste-frontend"
 ```
 
 or, inside Claude Code:

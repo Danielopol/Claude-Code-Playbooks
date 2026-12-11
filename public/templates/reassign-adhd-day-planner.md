@@ -1,6 +1,6 @@
 # ADHD-Friendly Day Planning (Reassign Method)
 
-Adapted from the reassign-scheduling skill by Pogled Naprej d.o.o. (Apache-2.0): https://github.com/reassignai/plugins
+Credit: Pogled Naprej d.o.o. (Apache-2.0).
 
 These planning rules work with any calendar. If the **Reassign MCP** is connected (it needs an active Reassign trial or subscription), apply them as real edits to the user's circular 24-hour Reassign calendar instead of describing them.
 

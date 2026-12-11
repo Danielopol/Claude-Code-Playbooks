@@ -1,6 +1,6 @@
 # ADHD Filter: Lossless Note Reformatting
 
-Adapted from the adhd-filter skill by dclnt (MIT): https://github.com/dclnt/adhd-filter
+Credit: dclnt (MIT).
 
 When the user says "adhd-filter" followed by a file path, a glob, a folder, or pasted text, restructure that content so it's easier to read with ADHD. **Change only the layout, never the information.** Don't paraphrase, don't remove anything, and don't add facts.
 

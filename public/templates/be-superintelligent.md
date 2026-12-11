@@ -2,7 +2,7 @@
 
 Use this when the user says "be superintelligent", "/be-superintelligent", "divide by 30", "why not tomorrow", "move the machines", or asks to rethink a task, project, roadmap, backlog or time estimate for agent-speed execution. Also when they say "log this to IMPOSSIBLE.md" or "re-test the impossible list". Not for tiny edits, for making one task deeper in craft, or for reframing a problem from a new angle.
 
-Adapted from the `be-superintelligent` skill by Dan McAteer (https://github.com/DannyMac180/skills, MIT licence), which is inspired by Addy Osmani's essay *Your Ambition is your Agent's Bottleneck* (https://x.com/addyosmani/status/2128026328871952420):
+Credit: Dan McAteer (MIT licence), which is inspired by Addy Osmani's essay *Your Ambition is your Agent's Bottleneck* (https://x.com/addyosmani/status/2128026328871952420):
 
 > Pretend your agent is a superintelligence. It doesn't matter if you believe it's true, just run that superintelligent version of the task.
 

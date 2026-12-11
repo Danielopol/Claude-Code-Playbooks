@@ -2,7 +2,7 @@
 
 Use this only when the user explicitly asks: "earn your tokens", "/earn-your-tokens", "prune our agent instructions", "audit our CLAUDE.md and skills", or "which of our agent docs actually help?". It is a large, multi-step job; don't start it unprompted.
 
-Adapted from the `earn-your-tokens` skill by Dan McAteer (https://github.com/DannyMac180/skills, MIT licence), inspired by a post from Lauren Tan (@poteto). The idea: every line of agent-facing prose costs context on every run. A rule a linter or test can enforce belongs in code. Prose that only repeats what the code says should go. Whatever is left has to prove, in a blinded test, that it makes the agent better.
+Credit: Dan McAteer (MIT licence), inspired by a post from Lauren Tan (@poteto). The idea: every line of agent-facing prose costs context on every run. A rule a linter or test can enforce belongs in code. Prose that only repeats what the code says should go. Whatever is left has to prove, in a blinded test, that it makes the agent better.
 
 **Work on a dedicated branch or worktree** so every cut and every eval condition can be reproduced. Ask the user before deleting files on their main branch.
 

@@ -2,7 +2,7 @@
 
 **When to use:** Read official library, SDK, and API docs for setup, code examples, migrations, compatibility, or library-specific errors when supplied code or documentation does not answer the question.
 
-Source: https://github.com/firecrawl/firecrawl-claude-plugin/blob/main/skills/read-docs/SKILL.md (MIT, Firecrawl).
+Credit: Firecrawl (MIT).
 
 ## Prerequisite: the Firecrawl MCP
 

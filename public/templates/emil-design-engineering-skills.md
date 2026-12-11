@@ -2,7 +2,7 @@
 
 Use this when someone is building or reviewing a web interface and wants it to feel right: choosing whether and how to animate, coordinating several moving parts, building drag and sheet gestures, removing motion that slows the app down, fixing jank, making a web app feel native on a phone, stress-testing a component with worst-case data, prototyping variants, picking a library, or turning design corrections into project rules.
 
-Source: https://github.com/emilkowalski/skills (MIT, by Emil Kowalski). The original has 20 separate skills. This template condenses the workflows. For the full skills, with recipes and reference files, install them from the repo.
+Credit: Emil Kowalski (MIT). The original has 20 separate skills. This template condenses the workflows. For the full skills, with recipes and reference files, install them from the repo.
 
 ## Always
 

@@ -1,6 +1,6 @@
 # Finding AI/LLM Brand Icons
 
-Access AI/LLM model brand icons and logos from the [lobe-icons](https://github.com/lobehub/lobe-icons) library. The library contains 100+ icons for models (Claude, GPT, Gemini), providers (OpenAI, Anthropic, Google), and applications (ComfyUI, LobeChat).
+Access AI/LLM model brand icons and logos from the lobe-icons library. The library contains 100+ icons for models (Claude, GPT, Gemini), providers (OpenAI, Anthropic, Google), and applications (ComfyUI, LobeChat).
 
 ## Icon Formats and Variants
 
@@ -77,7 +77,6 @@ If URL returns 404:
 1. Try `-color` suffix variant
 2. Check alternate naming (e.g., `chatgpt` vs `gpt`, `google` vs `gemini`)
 3. Direct user to https://lobehub.com/icons to browse
-4. Search repository: https://github.com/lobehub/lobe-icons
 
 ## Reference Files
 

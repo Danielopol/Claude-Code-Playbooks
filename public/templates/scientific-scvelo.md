@@ -8,7 +8,6 @@ scVelo is the leading Python package for RNA velocity analysis in single-cell RN
 
 **Key resources:**
 - Documentation: https://scvelo.readthedocs.io/
-- GitHub: https://github.com/theislab/scvelo
 - Paper: Bergen et al. (2020) Nature Biotechnology. PMID: 32747759
 
 ## When to Use This Skill
@@ -306,7 +305,6 @@ After running the workflow, the following fields are added:
 
 - **scVelo documentation**: https://scvelo.readthedocs.io/
 - **Tutorial notebooks**: https://scvelo.readthedocs.io/tutorials/
-- **GitHub**: https://github.com/theislab/scvelo
 - **Paper**: Bergen V et al. (2020) Nature Biotechnology. PMID: 32747759
 - **velocyto** (preprocessing): http://velocyto.org/
 - **CellRank** (fate prediction, extends scVelo): https://cellrank.readthedocs.io/

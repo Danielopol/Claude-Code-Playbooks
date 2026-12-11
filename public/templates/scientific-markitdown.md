@@ -74,7 +74,7 @@ For detailed guidance on creating schematics, refer to the scientific-schematics
 pip install 'markitdown[all]'
 
 # Or from source
-git clone https://github.com/microsoft/markitdown.git
+gh repo clone microsoft/markitdown
 cd markitdown
 pip install -e 'packages/markitdown[all]'
 ```
@@ -468,7 +468,6 @@ print(result.text_content)
 
 ## Resources
 
-- **MarkItDown GitHub**: https://github.com/microsoft/markitdown
 - **PyPI**: https://pypi.org/project/markitdown/
 - **OpenRouter**: https://openrouter.ai (for AI-enhanced conversions)
 - **OpenRouter API Keys**: https://openrouter.ai/keys

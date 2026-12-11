@@ -519,4 +519,4 @@ Markdown content negotiation with a one-line config change. Currently Cloudflare
 
 ## Note on the Full Suite
 
-This is the technical audit skill from the geo-seo-claude toolkit, which ships 15 skills covering full audits, citability scoring, AI crawler analysis, llms.txt generation, schema markup, and client reporting. Run this one standalone as a CLAUDE.md, or install the whole suite from https://github.com/zubair-trabzada/geo-seo-claude
+This is the technical audit skill from the geo-seo-claude toolkit, which ships 15 skills covering full audits, citability scoring, AI crawler analysis, llms.txt generation, schema markup, and client reporting. Run this one standalone as a CLAUDE.md, or install the whole geo-seo-claude suite.

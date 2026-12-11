@@ -439,5 +439,4 @@ pip install openpyxl
 ## Resources
 
 - [openpyxl Documentation](https://openpyxl.readthedocs.io/)
-- [GitHub Repository](https://github.com/theorchard/openpyxl)
 - [Working with Styles](https://openpyxl.readthedocs.io/en/stable/styles.html)

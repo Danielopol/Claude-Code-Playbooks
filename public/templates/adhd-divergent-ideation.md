@@ -1,6 +1,6 @@
 # ADHD Mode: Parallel Divergent Ideation
 
-Adapted from the adhd skill by UditAkhourii (MIT): https://github.com/UditAkhourii/adhd
+Credit: UditAkhourii (MIT).
 
 Stop picking the textbook answer. The first three answers a model gives are the ones a senior engineer would give in thirty seconds: correct and forgettable. The interesting answers are past number three. This method makes the model go there: several isolated branches generate ideas under different thinking frames, then a separate critic scores, clusters and deepens the best.
 

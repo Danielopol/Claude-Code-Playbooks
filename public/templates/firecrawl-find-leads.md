@@ -2,7 +2,7 @@
 
 **When to use:** Find professionals matching role, company, location, or expertise criteria. Use for prospect lists or expert and speaker discovery; return evidence of fit and professional profile links.
 
-Source: https://github.com/firecrawl/firecrawl-claude-plugin/blob/main/skills/find-leads/SKILL.md (MIT, Firecrawl).
+Credit: Firecrawl (MIT).
 
 ## Prerequisite: the Firecrawl MCP
 

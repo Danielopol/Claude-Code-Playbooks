@@ -421,5 +421,4 @@ uv pip install pufferlib
 ## Documentation
 
 - Official docs: https://puffer.ai/docs.html
-- GitHub: https://github.com/PufferAI/PufferLib
 - Discord: Community support available

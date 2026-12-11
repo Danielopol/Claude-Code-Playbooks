@@ -2,7 +2,7 @@
 
 **When to use:** Find current job postings by role, employer, location, or remote eligibility. Use for who's hiring, job shortlists, and openings matching supplied skills, experience, or pay preferences.
 
-Source: https://github.com/firecrawl/firecrawl-claude-plugin/blob/main/skills/job-postings/SKILL.md (MIT, Firecrawl).
+Credit: Firecrawl (MIT).
 
 ## Prerequisite: the Firecrawl MCP
 

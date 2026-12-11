@@ -329,5 +329,4 @@ pip install python-docx
 ## Resources
 
 - [python-docx Documentation](https://python-docx.readthedocs.io/)
-- [GitHub Repository](https://github.com/python-openxml/python-docx)
 - [Office Open XML Spec](https://docs.microsoft.com/en-us/office/open-xml/open-xml-sdk)

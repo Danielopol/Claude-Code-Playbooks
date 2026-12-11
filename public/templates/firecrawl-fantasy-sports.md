@@ -2,7 +2,7 @@
 
 **When to use:** Research fantasy start/sit, waiver, trade, draft, or keeper decisions using current player news, usage, matchups, and league scoring. Use for roster decisions; do not change rosters or place bets.
 
-Source: https://github.com/firecrawl/firecrawl-claude-plugin/blob/main/skills/fantasy-sports/SKILL.md (MIT, Firecrawl).
+Credit: Firecrawl (MIT).
 
 ## Prerequisite: the Firecrawl MCP
 

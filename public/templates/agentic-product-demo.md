@@ -1,6 +1,6 @@
 # Product demo videos
 
-Use this when the user asks for a product demo video, a new demo clip, an animated title or intro, sound for a clip, a social cut, says a clip "feels dead" or "looks like a screen recording", or reports tiling, flashing or flickering in a rendered video. Source: https://github.com/Alexwtlf/agentic-product-demo (MIT).
+Use this when the user asks for a product demo video, a new demo clip, an animated title or intro, sound for a clip, a social cut, says a clip "feels dead" or "looks like a screen recording", or reports tiling, flashing or flickering in a rendered video. Credit: Alexwtlf (MIT).
 
 ## Prerequisite: the kit
 
@@ -439,7 +439,7 @@ over the finished file (§7), never a dependency of the picture.
 ## 3. Motion — the interface must not teleport
 
 A clip reads as a screen recording when states snap between frames. Full
-vocabulary and rationale: `references/motion.md` (https://github.com/Alexwtlf/agentic-product-demo/blob/main/.claude/skills/product-demo/references/motion.md). The rules:
+vocabulary and rationale: `references/motion.md`. The rules:
 
 1. **A boolean in a style is a bug.** `on ? "var(--brand)" : "var(--border)"`
    snaps. Anchor a ramp at the frame the state changes and pass it through
@@ -489,7 +489,7 @@ composition.
 
 ## 4. Titles — the cold open
 
-Full rationale: `references/titles.md` (https://github.com/Alexwtlf/agentic-product-demo/blob/main/.claude/skills/product-demo/references/titles.md). The rules:
+Full rationale: `references/titles.md`. The rules:
 
 1. **Words, not letters.** A 15-glyph title per-letter is still arriving at
    frame 30 of a 66-frame card, and boxing each glyph destroys kerning.
@@ -512,7 +512,7 @@ Full rationale: `references/titles.md` (https://github.com/Alexwtlf/agentic-prod
 ## 5. Hard rules — each one shipped as a visible flash
 
 These are not style. Each was misdiagnosed at least once before it was
-understood. Debugging guide: `references/render.md` (https://github.com/Alexwtlf/agentic-product-demo/blob/main/.claude/skills/product-demo/references/render.md).
+understood. Debugging guide: `references/render.md`.
 
 1. **`--concurrency=1` on every sequence render.** Parallel Chromium returns
    isolated frames whose page texture is wrapped — a 2×3 grid of the same
@@ -620,7 +620,7 @@ It renders `--sequence --image-format jpeg --jpeg-quality 90
 On a failure the frame sequence is **kept**, and the script prints the path.
 That is the point of rendering through stills: open the flagged JPEG and see
 whether the grid is already in it, which is what decides whether the encoder
-is innocent. `references/render.md` (https://github.com/Alexwtlf/agentic-product-demo/blob/main/.claude/skills/product-demo/references/render.md) has the order.
+is innocent. `references/render.md` has the order.
 
 **Back up the previous mp4 and poster before re-rendering over them.**
 

@@ -15,7 +15,7 @@ createdAt: "2026-10-27"
 
 ## What This Does
 
-Gives Claude a workflow for reverse engineering with [REA](https://github.com/morluto/rea), an MIT-licensed MCP server that connects an agent to analysis tools for native binaries, JavaScript and Electron apps, .NET assemblies, Android APKs, firmware, and websites. Analysis runs locally.
+Gives Claude a workflow for reverse engineering with REA, an MIT-licensed MCP server that connects an agent to analysis tools for native binaries, JavaScript and Electron apps, .NET assemblies, Android APKs, firmware, and websites. Analysis runs locally.
 
 The template does three things:
 
@@ -93,7 +93,7 @@ If you say only "my app," Claude should ask which app before searching for files
 | Firmware | Regions, extraction results, and native-analysis handoffs |
 | Packaged and model files | PyInstaller archives, Go and Rust build metadata, GGUF and safetensors headers, SQLite databases, and more |
 
-The full list is in the [REA README](https://github.com/morluto/rea#what-you-can-analyze).
+The full list is in the REA README.
 
 ---
 
@@ -128,7 +128,7 @@ Running the result also needs AgentEnv and Docker.
 
 REA is for lawful analysis: security research, malware and incident analysis, CTFs and education, interoperability, software preservation, and debugging or auditing software you own or are authorized to examine. The REA project does not support circumventing DRM or license checks, building game cheats, bypassing authentication or access controls on systems you aren't authorized to test, or copying proprietary software and its protected code. The template includes these limits so Claude declines out-of-scope requests and asks when your authorization is unclear.
 
-You're responsible for the legal authority and scope of anything you direct an agent to do. Reverse engineering can be restricted by law or by a software license in your jurisdiction. Commercial tools such as IDA, Hopper, and JEB must be legally obtained and licensed. See REA's [full disclaimer](https://github.com/morluto/rea/blob/main/DISCLAIMER.md).
+You're responsible for the legal authority and scope of anything you direct an agent to do. Reverse engineering can be restricted by law or by a software license in your jurisdiction. Commercial tools such as IDA, Hopper, and JEB must be legally obtained and licensed. See REA's full disclaimer.
 
 ---
 

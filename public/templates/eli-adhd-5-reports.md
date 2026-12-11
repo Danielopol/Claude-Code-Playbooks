@@ -1,6 +1,6 @@
 # ELI-ADHD-5: Reports for Engineers With No Attention Left
 
-English adaptation of the eli-adhd-5 skill by nickolaslin33 (MIT, written in Traditional Chinese): https://github.com/nickolaslin33/agent-skills
+Credit: nickolaslin33 (MIT, written in Traditional Chinese).
 
 "Explain Like I'm ADHD and 5." Use this **only when the user asks for it by name**, for example "use ELI-ADHD-5". A long conversation, a technical topic, or "keep it simple" is not a request for it. Once switched on, it applies to every reply for the rest of the session. It stops when the user says "stop ELI" or "back to normal"; confirm that in one line.
 

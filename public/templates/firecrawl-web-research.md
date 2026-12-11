@@ -2,7 +2,7 @@
 
 **When to use:** Search web sources, read supplied pages, and retrieve structured data with Firecrawl. Use when a request needs current external evidence or source discovery.
 
-Source: https://github.com/firecrawl/firecrawl-claude-plugin/blob/main/skills/firecrawl/SKILL.md (MIT, Firecrawl).
+Credit: Firecrawl (MIT).
 
 ## Prerequisite: the Firecrawl MCP
 

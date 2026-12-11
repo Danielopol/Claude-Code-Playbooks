@@ -424,6 +424,5 @@ xlwings addin install
 ## Resources
 
 - [xlwings Documentation](https://docs.xlwings.org/)
-- [GitHub Repository](https://github.com/xlwings/xlwings)
 - [UDF Tutorial](https://docs.xlwings.org/en/stable/udfs.html)
 - [Excel VBA Reference](https://docs.microsoft.com/en-us/office/vba/api/overview/excel)

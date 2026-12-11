@@ -181,5 +181,4 @@ pip install python-docx openpyxl python-pptx reportlab jinja2
 
 ## Resources
 
-- [easy-invoice-pdf Repository](https://github.com/nickmitchko/easy-invoice-pdf)
 - [Claude Code Hub](https://github.com/claude-code/workflows)

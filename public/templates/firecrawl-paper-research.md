@@ -2,7 +2,7 @@
 
 **When to use:** Find scientific papers, follow citations, and verify claims against paper passages. Use for literature questions, related work, citing papers, references, or questions about a named paper.
 
-Source: https://github.com/firecrawl/firecrawl-claude-plugin/blob/main/skills/firecrawl-research-index/SKILL.md (MIT, Firecrawl).
+Credit: Firecrawl (MIT).
 
 ## Prerequisite: the Firecrawl MCP
 

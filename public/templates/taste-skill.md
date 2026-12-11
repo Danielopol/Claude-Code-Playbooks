@@ -1028,25 +1028,21 @@ npm install bootstrap
 ## Appendix B - Canonical Sources (read these before reinventing)
 
 ### Material Web
-- https://github.com/material-components/material-web
 - https://material-web.dev/theming/material-theming/
 - https://m3.material.io/develop/web
 
 ### Fluent UI
 - https://fluent2.microsoft.design/get-started/develop
 - https://fluent2.microsoft.design/components/web/react/
-- https://github.com/microsoft/fluentui
 - https://learn.microsoft.com/en-us/fluent-ui/web-components/
 
 ### Carbon
 - https://carbondesignsystem.com/
-- https://github.com/carbon-design-system/carbon
 - https://carbondesignsystem.com/developing/react-tutorial/overview/
 - https://carbondesignsystem.com/developing/web-components-tutorial/overview/
 
 ### Shopify Polaris
 - https://shopify.dev/docs/api/app-home/web-components
-- https://github.com/Shopify/polaris-react
 - https://polaris-react.shopify.com/components
 
 ### Atlassian
@@ -1057,19 +1053,15 @@ npm install bootstrap
 
 ### Primer
 - https://primer.style/
-- https://github.com/primer/css
-- https://github.com/primer/brand
 
 ### GOV.UK
 - https://design-system.service.gov.uk/components/button/
 - https://design-system.service.gov.uk/styles/layout/
-- https://github.com/alphagov/govuk-frontend
 
 ### USWDS
 - https://designsystem.digital.gov/documentation/developers/
 - https://designsystem.digital.gov/components/button/
 - https://designsystem.digital.gov/components/card/
-- https://github.com/uswds/uswds
 
 ### Bootstrap
 - https://getbootstrap.com/docs/5.3/layout/grid/
@@ -1082,12 +1074,10 @@ npm install bootstrap
 ### Radix
 - https://www.radix-ui.com/themes/docs/components/theme
 - https://www.radix-ui.com/themes/docs/components/card
-- https://github.com/radix-ui/themes
 
 ### shadcn/ui
 - https://ui.shadcn.com/docs
 - https://ui.shadcn.com/docs/components/card
-- https://github.com/shadcn-ui/ui
 
 ### Native CSS / W3C standards
 - https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter

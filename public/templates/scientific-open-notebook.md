@@ -13,7 +13,6 @@ Unlike Google's Notebook LM, which has no publicly available API outside of the 
 - Complete data sovereignty through self-hosting
 - Open source and fully extensible (MIT license)
 
-**Repository:** https://github.com/lfnovo/open-notebook
 
 ## Quick Start
 

@@ -105,7 +105,7 @@ Every entry cites its evidence inline (`[evidence: 5 misses / 3 artifacts, Julâ€
 
 ## Limitations
 
-- **This packages a multi-file skill as one CLAUDE.md.** The original ships helper scripts (`sm2.ts` for card scheduling, `scan-signals.ts` for the threshold and heal scans) that a single file can't include. The template documents every file format and threshold so Claude can maintain the deck directly, but installing the [full bundle](https://github.com/DannyMac180/skills/tree/main/explain-this) is less error-prone if you plan to use review mode heavily.
+- **This packages a multi-file skill as one CLAUDE.md.** The original ships helper scripts (`sm2.ts` for card scheduling, `scan-signals.ts` for the threshold and heal scans) that a single file can't include. The template documents every file format and threshold so Claude can maintain the deck directly, but installing the full bundle is less error-prone if you plan to use review mode heavily.
 - The first run costs about ten minutes before you get any explanation. That's the design, not a bug, but it's real friction if you just wanted one paper explained.
 - State lives in `~/.explain-this/`. Back it up â€” the source calls losing a learner's history the worst failure the tool can have.
 - Spaced repetition only pays off if you actually run the reviews. The skill nudges once when cards are due and is explicitly forbidden from nagging, so the discipline is yours.

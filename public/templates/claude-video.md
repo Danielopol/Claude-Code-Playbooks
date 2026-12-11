@@ -54,7 +54,7 @@ Keys live in `~/.config/watch/.env` (mode `0600`). The script prefers Groq when 
 npx skills add bradautomates/claude-video -g
 
 # Manual
-git clone https://github.com/bradautomates/claude-video.git
+gh repo clone bradautomates/claude-video
 ln -s "$(pwd)/claude-video/skills/watch" ~/.claude/skills/watch
 ```
 

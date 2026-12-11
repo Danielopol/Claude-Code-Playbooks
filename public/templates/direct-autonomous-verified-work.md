@@ -1,6 +1,6 @@
 # Direct: Finish, Prove, Report, Learn
 
-Adapted from the direct skill by rhettcarillo (MIT): https://github.com/rhettcarillo/claude-code-direct-skill
+Credit: rhettcarillo (MIT).
 
 Use this when the owner says `/direct` or "Direct mode", or hands over a job they won't be watching. Deliver the finished thing, prove it works, report honestly (including what failed), and leave the next run smarter.
 

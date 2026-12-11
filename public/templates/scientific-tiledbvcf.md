@@ -302,7 +302,6 @@ config = tiledbvcf.ReadConfig(
 **Open Source Documentation:**
 - TileDB Academy: https://cloud.tiledb.com/academy/
 - Population Genomics Guide: https://cloud.tiledb.com/academy/structure/life-sciences/population-genomics/
-- TileDB-VCF GitHub: https://github.com/TileDB-Inc/TileDB-VCF
 
 ### TileDB-Cloud Resources
 

@@ -524,6 +524,5 @@ pip install docling[ocr]
 
 ## Resources
 
-- [docling GitHub](https://github.com/DS4SD/docling)
 - [Documentation](https://ds4sd.github.io/docling/)
 - [IBM Research Blog](https://research.ibm.com/)

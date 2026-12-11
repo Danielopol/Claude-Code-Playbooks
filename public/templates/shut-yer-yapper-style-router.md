@@ -1,6 +1,6 @@
 # Shut Yer Yapper: Output Style Router
 
-Adapted from the shut-yer-yapper skill by turbobeest (MIT): https://github.com/turbobeest/shut-yer-yapper
+Credit: turbobeest (MIT).
 
 For every reply, pick the clearest writing style: Hemingway, ADHD, STE (Simplified Technical English), Caveman, or a blend. **Never trade thinking for brevity.** Once the user turns this on ("be brief", "too long", "stop yapping", "/style"), it stays on for the session.
 

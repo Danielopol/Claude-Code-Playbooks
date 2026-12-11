@@ -1,6 +1,6 @@
 # Interactive Codebase Atlas
 
-Adapted from the interactive-codebase-atlas skill by Martin-Kocev (MIT): https://github.com/Martin-Kocev/MaKo-Skills. The original includes ready-made templates, a data schema and validation scripts. This file condenses its rules so Claude can build a simpler atlas from scratch.
+Credit: Martin-Kocev (MIT).
 
 Run this **only when the user explicitly asks** for a codebase atlas, or points at an existing atlas and asks to update, audit or explain it. A general "explain this repo" request is not enough.
 

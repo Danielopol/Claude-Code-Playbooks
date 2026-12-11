@@ -2,7 +2,7 @@
 
 **When to use:** Enrich one professional or a supplied list/CSV with role, employer, profile, history, and requested business fields. Use for a named person, professional profile, or existing leads; not prospecting.
 
-Source: https://github.com/firecrawl/firecrawl-claude-plugin/blob/main/skills/enrich-lead/SKILL.md (MIT, Firecrawl).
+Credit: Firecrawl (MIT).
 
 ## Prerequisite: the Firecrawl MCP
 

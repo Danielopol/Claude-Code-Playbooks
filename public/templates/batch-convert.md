@@ -453,6 +453,5 @@ apt install libreoffice   # Ubuntu
 ## Resources
 
 - [Pandoc Documentation](https://pandoc.org/MANUAL.html)
-- [markitdown GitHub](https://github.com/microsoft/markitdown)
 - [pdf2docx Documentation](https://pdf2docx.readthedocs.io/)
 - [LibreOffice CLI](https://help.libreoffice.org/latest/en-US/text/shared/guide/start_parameters.html)

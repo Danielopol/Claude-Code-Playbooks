@@ -1,6 +1,6 @@
 # Idea Catalyst — Cross-Domain Research Inspiration
 
-Find transferable insights from other scientific domains to spark novel approaches for your research problem. Based on the [Idea Catalyst](https://github.com/pkargupta/idea_catalyst) framework (Kargupta et al., 2025).
+Find transferable insights from other scientific domains to spark novel approaches for your research problem. Based on the Idea Catalyst framework (Kargupta et al., 2025).
 
 ## When to Use
 
@@ -30,7 +30,7 @@ Synthesize cross-domain findings into concrete, actionable inspiration ideas ran
 ### Prerequisites
 
 ```bash
-git clone https://github.com/pkargupta/idea_catalyst.git
+gh repo clone pkargupta/idea_catalyst
 cd idea_catalyst
 pip install -r requirements.txt
 ```

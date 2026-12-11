@@ -2,7 +2,7 @@
 
 Use this when someone wants SEO work done inside their own repository: better titles, refreshed blog posts, internal links, comparison pages, a domain migration, de-slopped copy, a daily or weekly SEO routine, or a focused push to get one page into the top 3. Trigger phrases: "fix our titles", "refresh this post", "add internal links", "make a vs page", "we're moving domains", "run SEO for this repo".
 
-Source: https://github.com/Illyism/seo-skills (MIT, by Ilias Ism). The original has 30 skills. This template condenses the core workflows. The repo is supported by sponsor products (LinkDR, AI SEO Tracker, Scribiz, Awesome Tools, SEO Roast), and some skills route work to them. Those are optional paid services. **Never send the user to a paid service, start a checkout, or use a coupon code without their explicit request.**
+Credit: Ilias Ism (MIT). The original has 30 skills. This template condenses the core workflows. The repo is supported by sponsor products (LinkDR, AI SEO Tracker, Scribiz, Awesome Tools, SEO Roast), and some skills route work to them. Those are optional paid services. **Never send the user to a paid service, start a checkout, or use a coupon code without their explicit request.**
 
 ## Ground rules
 

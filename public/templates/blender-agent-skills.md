@@ -2,7 +2,7 @@
 
 Use this when someone wants Claude to model, texture, rig, animate, light, render or export in Blender: game props and characters, product shots, environments, weather and time-of-day looks, batch conversions, or Blender add-ons. Trigger phrases: "in Blender", "make a game-ready...", "rig this character", "export to Unity/Unreal/Roblox", "render a turntable".
 
-Source: https://github.com/EL4CTEO/blender-skills (MIT). The original is 28 tested skills with bundled Python scripts (QA checks, review shots, exporters, a headless runner). **This template carries the routing and the rules; the scripts come from installing the skills** (see the playbook page). If they aren't installed, write `bpy` code directly using the rules below, and say that the bundled checks weren't available.
+Credit: MIT. The original is 28 tested skills with bundled Python scripts (QA checks, review shots, exporters, a headless runner). **This template carries the routing and the rules; the scripts come from installing the skills** (see the playbook page). If they aren't installed, write `bpy` code directly using the rules below, and say that the bundled checks weren't available.
 
 Requires **Blender 5.2 LTS or newer** (the skills are verified on 5.3). A Blender MCP server is optional: with one, Claude works in the user's open Blender; without one, it runs Blender in the background (headless).
 

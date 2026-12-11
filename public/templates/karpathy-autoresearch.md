@@ -1,10 +1,10 @@
 # autoresearch
 
-Use this when the user says "let's kick off a new experiment", "run autoresearch", or asks you to improve a model by running training experiments on your own. Source: https://github.com/karpathy/autoresearch (MIT), by Andrej Karpathy. This is the repo's own `program.md`, unchanged apart from this note.
+Use this when the user says "let's kick off a new experiment", "run autoresearch", or asks you to improve a model by running training experiments on your own. Credit: Andrej Karpathy (MIT). This is the repo's own `program.md`, unchanged apart from this note.
 
 ## Prerequisite: the repo
 
-This file runs inside a clone of the autoresearch repo, which supplies `prepare.py`, `train.py` and `pyproject.toml`, and needs a single NVIDIA GPU, Python 3.10+ and `uv`. If those files are missing, tell the user to clone https://github.com/karpathy/autoresearch and run `uv sync` and `uv run prepare.py` first. Do not recreate them.
+This file runs inside a clone of the autoresearch repo, which supplies `prepare.py`, `train.py` and `pyproject.toml`, and needs a single NVIDIA GPU, Python 3.10+ and `uv`. If those files are missing, tell the user to clone Karpathy's autoresearch repo (`gh repo clone karpathy/autoresearch`) and run `uv sync` and `uv run prepare.py` first. Do not recreate them.
 
 This is an experiment to have the LLM do its own research.
 

@@ -86,7 +86,7 @@ and capture the screen (a screencapture/computer-use task), not this skill.
 
 ## Installing freeze (the preferred renderer)
 
-`freeze` is [charmbracelet/freeze](https://github.com/charmbracelet/freeze) — it
+`freeze` is charmbracelet/freeze — it
 renders ANSI to PNG/SVG/WebP with faithful background blocks and nice chrome.
 
 **Do not run `brew install freeze`** — that installs an unrelated GUI app of the

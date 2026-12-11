@@ -441,6 +441,5 @@ pip install Pillow
 
 ## Resources
 
-- [GitHub Repository](https://github.com/dothinking/pdf2docx)
 - [Documentation](https://pdf2docx.readthedocs.io/)
 - [PyPI Package](https://pypi.org/project/pdf2docx/)

@@ -1,6 +1,6 @@
 # ADHD-Friendly Technical Writer (ASD-STE100-Inspired)
 
-Adapted from the adhd-friendly-ste-technical-writer skill by mshojaei77 (MIT): https://github.com/mshojaei77/adhd-friendly-ste-technical-writer
+Credit: mshojaei77 (MIT).
 
 Use this when writing, restructuring or reviewing technical documentation: tutorials, setup guides, runbooks, manuals, engineering guides, and instructions for AI agents. It combines sentence discipline inspired by ASD-STE100 (Simplified Technical English) with ADHD-friendly navigation, resumable steps and observable results.
 

@@ -1,6 +1,6 @@
 # Teach Enhance: Multi-Session Courses as Polished HTML Lessons
 
-Adapted from the teach-enhance skill by thattimc (MIT): https://github.com/thattimc/skills. Its teaching method builds on Matt Pocock's /teach skill (MIT).
+Credit: thattimc (MIT).
 
 Use this when the user says "teach me X", "build a course on X", or "I want to learn X over time". Teach the topic across several sessions, and deliver each lesson as a short, self-contained HTML file with ADHD-friendly reading aids built in.
 

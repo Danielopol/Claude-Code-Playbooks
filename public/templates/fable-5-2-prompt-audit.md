@@ -2,7 +2,7 @@
 
 Use this when the user asks to audit, review or migrate a project's prompts, `CLAUDE.md`, skills, agent files or harness code for Claude Fable 5.2, or to find instructions written for earlier Claude models. Not for general prompt writing or effort tuning.
 
-Adapted from the `fable-5-2-prompt-audit` skill by Dan McAteer (https://github.com/DannyMac180/skills, MIT licence). Its checklist restates the section "Review instructions written for earlier models" in Anthropic's guide *Prompting Claude Fable 5.2*: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
+Credit: Dan McAteer (MIT licence). Its checklist restates the section "Review instructions written for earlier models" in Anthropic's guide *Prompting Claude Fable 5.2*: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
 
 That section lists seven kinds of instruction, written for earlier models, that now raise cost, cause side effects or do nothing. This audit finds them and reports them. **It edits nothing until the user picks which findings to apply.**
 

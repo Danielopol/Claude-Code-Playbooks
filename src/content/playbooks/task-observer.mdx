@@ -94,7 +94,7 @@ Every observation gets tagged as one or the other. Open-source observations are 
 
 ## Limitations
 
-- This playbook packages the skill as a single merged CLAUDE.md for convenience. The author's actual distribution is a `SKILL.md` plus a `references/` folder loaded on demand, meant to be installed as an Agent Skill (`.claude/skills/task-observer/`) rather than pasted whole into CLAUDE.md. If you want the modular, on-demand-loading version, grab the folder structure directly from the [source repo](https://github.com/rebelytics/one-skill-to-rule-them-all).
+- This playbook packages the skill as a single merged CLAUDE.md for convenience. The author's actual distribution is a `SKILL.md` plus a `references/` folder loaded on demand, meant to be installed as an Agent Skill (`.claude/skills/task-observer/`) rather than pasted whole into CLAUDE.md. If you want the modular, on-demand-loading version, grab the folder structure directly from the source repo.
 - The scheduled review needs a scheduler that can actually reach the same filesystem the observation log lives on. A cloud-hosted scheduled task pointed at a local-only log won't work — the source material documents this gap explicitly rather than hiding it.
 - It only produces recommendations. It doesn't edit your skills for you; you still review and install every change.
 - The heavy concurrent-write safety machinery (numbering discipline, archival, log-write locking) is only load-bearing if you actually run parallel sessions against the same log. A single-session, single-user setup can safely ignore most of it in practice, even though the rules stay active.

@@ -2,7 +2,7 @@
 
 Use this when someone wants a short animated explainer video about a topic, an article, a document, a codebase or a URL. Trigger phrases: "make an explainer video", "explain X in a video", "turn this doc into a video", "/video-explainer".
 
-Source: https://github.com/petergyang/video-explainer (MIT, by Peter Yang). The original skill bundles the rendering engines and pipeline scripts (media fetching, voiceover, word alignment, render, QA, a browser review page). **This template carries the workflow and the craft rules; the scripts come from installing the skill** (see the playbook page). Without the skill installed, say so, and either help the user install it or build a plain HyperFrames composition by hand.
+Credit: Peter Yang (MIT). The original skill bundles the rendering engines and pipeline scripts (media fetching, voiceover, word alignment, render, QA, a browser review page). **This template carries the workflow and the craft rules; the scripts come from installing the skill** (see the playbook page). Without the skill installed, say so, and either help the user install it or build a plain HyperFrames composition by hand.
 
 Output: one `renders/<slug>-vN.mp4` at 1920x1080 and 30 fps (or `9:16` / `1:1` on request), plus the `script.md`, `media/` and `graphics/` files that produced it.
 

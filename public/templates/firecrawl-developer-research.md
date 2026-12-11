@@ -2,7 +2,7 @@
 
 **When to use:** Investigate library/API implementation, bugs, and version discrepancies using public repository code, issues, and pull requests. Use when official documentation alone is insufficient.
 
-Source: https://github.com/firecrawl/firecrawl-claude-plugin/blob/main/skills/firecrawl-developer-index/SKILL.md (MIT, Firecrawl).
+Credit: Firecrawl (MIT).
 
 ## Prerequisite: the Firecrawl MCP
 

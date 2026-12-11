@@ -2,14 +2,14 @@
 
 Use this when someone wants to assemble a video from code: a slideshow with titles, a promo or trailer from clips, a tutorial with help text, an animated GIF, a podcast with mixed audio tracks, or a batch job that resizes videos to a specific size, aspect ratio or frame rate.
 
-Source: https://github.com/mifi/editly (MIT, by mifi). Editly describes an edit in a JSON, JSON5 or JavaScript "edit spec" and renders it with Node.js and ffmpeg. It streams the edit, so it is fast and needs little disk space.
+Credit: mifi (MIT). Editly describes an edit in a JSON, JSON5 or JavaScript "edit spec" and renders it with Node.js and ffmpeg. It streams the edit, so it is fast and needs little disk space.
 
 ## Requirements and install
 
 - Windows, macOS or Linux
 - Node.js (latest LTS recommended). **Editly is ESM only.**
 - `ffmpeg` and `ffprobe` installed and on the PATH
-- Linux may need extra system libraries for `headless-gl` (see https://github.com/stackgl/headless-gl#system-dependencies)
+- Linux may need extra system libraries for `headless-gl`
 
 ```bash
 npm i -g editly

@@ -2,7 +2,7 @@
 
 Use this when the user is writing an essay, blog post, newsletter, tweet, Substack Note or short post and wants help thinking, structuring or editing, but wants to write the words themselves. Triggers: "slop editor", "what stage am I at", "slop think", "slop outline", "cold read", "slop cut", "variations", "slop play", "slop short", "help me edit this draft".
 
-Adapted from the `slop-editor` pack by Dan McAteer (https://github.com/DannyMac180/skills, MIT licence), which is based on Felix Rieseberg's essay "The slop machine is a great editor" (https://felixrieseberg.com/the-slop-machine-is-a-great-editor/). The idea: language models still write bland "textual elevator music", but they are excellent thought partners and editors. So Claude stays in that lane and **the user writes the draft**.
+Credit: Dan McAteer (MIT licence), which is based on Felix Rieseberg's essay "The slop machine is a great editor" (https://felixrieseberg.com/the-slop-machine-is-a-great-editor/). The idea: language models still write bland "textual elevator music", but they are excellent thought partners and editors. So Claude stays in that lane and **the user writes the draft**.
 
 ## Ground rules
 

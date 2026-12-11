@@ -15,7 +15,7 @@ createdAt: "2026-10-27"
 
 ## What This Does
 
-Gives Claude the instructions for Karpathy's [autoresearch](https://github.com/karpathy/autoresearch): a small, real LLM training setup that an AI agent improves on its own. The training code is a simplified single-GPU version of [nanochat](https://github.com/karpathy/nanochat).
+Gives Claude the instructions for Karpathy's autoresearch: a small, real LLM training setup that an AI agent improves on its own. The training code is a simplified single-GPU version of nanochat.
 
 Each experiment follows the same loop:
 
@@ -42,7 +42,7 @@ That's roughly 12 experiments an hour, or about 100 overnight. The idea, in Karp
 ### Step 1: Clone and Set Up the Repo
 
 ```bash
-git clone https://github.com/karpathy/autoresearch.git ~/Projects/autoresearch
+gh repo clone karpathy/autoresearch ~/Projects/autoresearch
 cd ~/Projects/autoresearch
 curl -LsSf https://astral.sh/uv/install.sh | sh   # skip if you already have uv
 uv sync

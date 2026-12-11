@@ -494,6 +494,3 @@ pip install pypandoc
 ## Resources
 
 - [Pandoc User's Guide](https://pandoc.org/MANUAL.html)
-- [GitHub Repository](https://github.com/jgm/pandoc)
-- [Pandoc Templates](https://github.com/jgm/pandoc-templates)
-- [pypandoc Documentation](https://github.com/JessicaTegworthy/pypandoc)

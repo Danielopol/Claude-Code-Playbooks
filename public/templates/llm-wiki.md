@@ -121,4 +121,4 @@ project/
 - **Marp** format lets you generate slide decks from wiki content.
 - **Dataview** (Obsidian plugin) can query YAML frontmatter for dynamic tables and lists.
 - The wiki is just a git repo of markdown files — version history, branching, and collaboration come free.
-- For large wikis, consider adding a local search tool like [qmd](https://github.com/tobi/qmd) for hybrid BM25/vector search.
+- For large wikis, consider adding a local search tool like qmd for hybrid BM25/vector search.

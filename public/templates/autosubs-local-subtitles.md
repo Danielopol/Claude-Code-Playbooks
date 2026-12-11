@@ -2,11 +2,11 @@
 
 Use this when someone wants subtitles or a transcript from audio or video without sending the file to a cloud service: an SRT or VTT file, a readable transcript with speaker labels, a JSON file with word-level timestamps, or a translation to English. Trigger phrases: "transcribe this video", "make subtitles", "generate an SRT", "who said what", "add captions".
 
-Source: https://github.com/tmoroney/auto-subs (MIT, by tmoroney). AutoSubs is a desktop app (standalone, or connected to DaVinci Resolve, Adobe Premiere Pro and After Effects) that also has a command-line mode built for terminals and AI agents. The project states that transcription runs on-device with no cloud, no subscription, and no data leaving the machine. This template drives the **command-line mode**.
+Credit: tmoroney (MIT). AutoSubs is a desktop app (standalone, or connected to DaVinci Resolve, Adobe Premiere Pro and After Effects) that also has a command-line mode built for terminals and AI agents. The project states that transcription runs on-device with no cloud, no subscription, and no data leaving the machine. This template drives the **command-line mode**.
 
 ## Install (let the user do this part)
 
-The user installs the app from the project's official releases page (https://github.com/tmoroney/auto-subs/releases/latest). Installers are provided for Windows (`.exe`), macOS Apple Silicon and Intel (`.pkg`) and Linux (`.deb`, `.rpm`). macOS can also use Homebrew: `brew install --cask auto-subs`.
+The user installs the app from the project's official releases page. Installers are provided for Windows (`.exe`), macOS Apple Silicon and Intel (`.pkg`) and Linux (`.deb`, `.rpm`). macOS can also use Homebrew: `brew install --cask auto-subs`.
 
 Debian or Ubuntu:
 

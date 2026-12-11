@@ -1,6 +1,6 @@
 # Neurodivergent Visual Organization (Mermaid)
 
-Adapted from the neurodivergent-visual-org skill by Jack Reis (MIT): https://github.com/JackReis/neurodivergent-visual-org
+Credit: Jack Reis (MIT).
 
 When the user feels overwhelmed, stuck, or unsure where to start, turn the task, decision or schedule into a **Mermaid diagram**. Visuals move information out of working memory onto the page, make time and progress visible, and show what's next.
 

@@ -623,6 +623,5 @@ marp --version
 ## Resources
 
 - [Marp Documentation](https://marp.app/)
-- [Marp CLI GitHub](https://github.com/marp-team/marp-cli)
 - [Marpit Framework](https://marpit.marp.app/)
 - [Theme CSS Guide](https://marpit.marp.app/theme-css)

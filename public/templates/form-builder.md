@@ -218,4 +218,3 @@ subquestion: |
 ## Resources
 
 - [docassemble Documentation](https://docassemble.org/docs.html)
-- [GitHub Repository](https://github.com/jhpyle/docassemble)

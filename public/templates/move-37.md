@@ -2,7 +2,7 @@
 
 Use this when the user says "move 37", "/move-37", "give me a Move 37", "reframe this problem", "what am I missing", or asks for unconventional approaches to a problem or a task they're about to hand an agent. Not for routine edits, formatting, or an architecture that is already settled.
 
-Adapted from the `move-37` skill by Dan McAteer (https://github.com/DannyMac180/skills, MIT licence). The name comes from AlphaGo's 37th move against Lee Sedol in 2016: a move human players would almost never choose, which reshaped the board and won the game. AlphaGo didn't get there by "being creative" in one pass. It knew what humans would play, searched branches outside that, and kept only the moves that actually won. This template reproduces that mechanism before any code is written.
+Credit: Dan McAteer (MIT licence). The name comes from AlphaGo's 37th move against Lee Sedol in 2016: a move human players would almost never choose, which reshaped the board and won the game. AlphaGo didn't get there by "being creative" in one pass. It knew what humans would play, searched branches outside that, and kept only the moves that actually won. This template reproduces that mechanism before any code is written.
 
 ## Input
 

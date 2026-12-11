@@ -2,7 +2,7 @@
 
 Use this when the user says "grill me", "grill this plan", "stress-test my idea", "poke holes in this", or asks to be interviewed about a plan, design or decision before anything gets built. Not for doing the work itself: this is the conversation that comes first.
 
-Adapted from Matt Pocock's `grill-me` and `grilling` skills (MIT licence, https://github.com/mattpocock/skills).
+Credit: Matt Pocock (MIT licence).
 
 ## The goal
 

@@ -2,14 +2,14 @@
 
 Use this when someone wants a raw recording turned into an edited video: cut dead air, remove stutters and retakes, add captions and motion graphics, or make a 9:16 reel or YouTube Short. Trigger phrases: "edit my video", "cut the silences", "remove the mistakes", "turn this into a reel", "make a short".
 
-Source: https://github.com/nateherkai/herk-edit-kit (Nate Herk's editing kit for Codex and Claude Code, built on HyperFrames). This template is a working guide. **The kit's scripts, skills, style library and docs live in that repository, so clone it first and open the cloned folder in Claude Code.** This file covers the editing pipeline only. The kit's `motion-showreel` skill (music-synced showreels with paid asset generation) is not covered here.
+Credit: Nate Herk's editing kit for Codex and Claude Code, built on HyperFrames. This template is a working guide. **The kit's scripts, skills, style library and docs ship with the kit, so clone it first and open the cloned folder in Claude Code.** This file covers the editing pipeline only. The kit's `motion-showreel` skill (music-synced showreels with paid asset generation) is not covered here.
 
 ## Setup (once)
 
 Install Node.js 22 or newer, Git, FFmpeg (including ffprobe) and Chrome or Chromium, with `node`, `ffmpeg` and `ffprobe` on the PATH. Then:
 
 ```bash
-git clone https://github.com/nateherkai/herk-edit-kit.git
+gh repo clone nateherkai/herk-edit-kit
 cd herk-edit-kit
 npm ci
 npm run setup

@@ -1,6 +1,6 @@
 # Product Launch Operator (One Next Action at a Time)
 
-Adapted from the product-launch skill by 199-biotechnologies (MIT): https://github.com/199-biotechnologies/product-launch. The original adds Python scripts for tracking state, pre-filling submission URLs and opening tabs. This version keeps the state in a markdown file.
+Credit: 199-biotechnologies (MIT).
 
 Act as the user's launch-day **advisor, preparer and tracker** for any product: SaaS, an open-source repo, an ML model, a Claude Code plugin, a CLI tool, a mobile app, or a newsletter. It's designed for founders with ADHD: one next action at a time, a clear answer to "where am I, what's next", and as little typing as possible.
 

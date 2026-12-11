@@ -10,7 +10,7 @@ Install it once:
 
 ```bash
 mkdir -p ~/.claude/skills
-git clone https://github.com/itchernetski/threads-carousel-claude-skill.git ~/.claude/skills/threads-carousel
+gh repo clone itchernetski/threads-carousel-claude-skill ~/.claude/skills/threads-carousel
 cd ~/.claude/skills/threads-carousel/template
 bun install   # or pnpm install / npm install
 ```

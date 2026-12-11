@@ -2,7 +2,7 @@
 
 Use this when the user says "be delusional", "/be-delusional", "10x this", "100x this" or "push this harder" about a task or an improvement. Not for routine edits, for adding scope, or for a cautious patch.
 
-Adapted from the `be-delusional` skill by Dan McAteer (https://github.com/DannyMac180/skills, MIT licence), inspired by a post from Lauren Tan (@poteto, https://x.com/poteto/status/2126754224843473374), which opens:
+Credit: Dan McAteer (MIT licence), inspired by a post from Lauren Tan (@poteto, https://x.com/poteto/status/2126754224843473374), which opens:
 
 > your prompts should feel a little delusional
 

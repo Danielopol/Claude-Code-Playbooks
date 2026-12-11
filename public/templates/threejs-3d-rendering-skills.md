@@ -1,6 +1,6 @@
 # Three.js 3D Rendering Skills: Working Guide
 
-This project uses Meng To's open-source 3D rendering skills (MIT licence, https://github.com/MengTo/Skills/tree/main/agent-skills/3d). They are 36 focused skills for atmospheric Three.js scenes: water, skies and light, materials, buildings, creatures, cameras and interactive objects. Each has step-by-step implementation guidance, performance advice and a verification checklist, and many come with a runnable demo.
+This project uses Meng To's open-source 3D rendering skills (MIT licence). They are 36 focused skills for atmospheric Three.js scenes: water, skies and light, materials, buildings, creatures, cameras and interactive objects. Each has step-by-step implementation guidance, performance advice and a verification checklist, and many come with a runnable demo.
 
 This file is a working guide, not the skills themselves. Install the ones the project needs (see "Install"), and use this guide to pick the right one.
 
@@ -9,7 +9,7 @@ This file is a working guide, not the skills themselves. Install the ones the pr
 The repository has no installer yet. Copy each skill folder you want into your skills directory:
 
 ```bash
-git clone --depth 1 https://github.com/MengTo/Skills.git /tmp/mengto-skills
+gh repo clone MengTo/Skills /tmp/mengto-skills -- --depth 1
 mkdir -p ~/.claude/skills
 cp -r /tmp/mengto-skills/agent-skills/3d/3d-sky-rays ~/.claude/skills/
 ```

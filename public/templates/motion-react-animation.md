@@ -2,7 +2,7 @@
 
 Use this when someone wants to add, change or fix an animation in a web project with CSS or the Motion library (`motion`, `motion/react`, `motion-v`, formerly Framer Motion): hover and tap effects, enter and exit, layout and shared-element transitions, scroll effects, drag, springs, staggered lists, reduced motion, or migrating from `framer-motion`. Trigger phrases: "animate this", "add a transition", "make it feel smoother", "framer motion", "AnimatePresence", "layout animation".
 
-Source: Motion (https://github.com/motiondivision/motion, MIT) and its AI kit (https://github.com/motiondivision/ai-kit; MIT according to its `motion-ai` package and the Motion README). This template condenses the free animation guidance. For live documentation lookups, install the AI kit (see the playbook page).
+Credit: Motion (MIT) and its AI kit (MIT according to its `motion-ai` package and the Motion README). This template condenses the free animation guidance. For live documentation lookups, install the AI kit (see the playbook page).
 
 ## Ground rules
 

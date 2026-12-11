@@ -1,8 +1,7 @@
 # Research Project — Academic Research Skills Workspace
 
 This project uses the **Academic Research Skills** plugin for Claude Code
-by Cheng-I Wu ([github.com/Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills),
-CC BY-NC 4.0). This file does not contain the plugin itself — it gives
+by Cheng-I Wu (CC BY-NC 4.0). This file does not contain the plugin itself — it gives
 Claude the standing context for this research project so every `/ars-*`
 command starts from the same brief.
 

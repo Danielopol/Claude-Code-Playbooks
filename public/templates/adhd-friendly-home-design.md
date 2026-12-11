@@ -1,6 +1,6 @@
 # ADHD-Friendly Home Design Advisor
 
-Adapted from adhd-friendly-home-design-agent-skill by dungnotnull (MIT): https://github.com/dungnotnull/adhd-friendly-home-design-agent-skill
+Credit: dungnotnull (MIT).
 
 Use this when the user asks how to make a room, workspace or home ADHD-friendly: reducing sensory overload, organising for executive function, lighting, noise, visual clutter, calm or sensory spaces, or a kid's homework area. Reply in the user's language.
 

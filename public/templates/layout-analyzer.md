@@ -466,9 +466,3 @@ pip install surya-ocr
 # For PDF processing
 pip install pdf2image
 ```
-
-## Resources
-
-- [surya GitHub](https://github.com/VikParuchuri/surya)
-- [Model Documentation](https://github.com/VikParuchuri/surya#models)
-- [Examples](https://github.com/VikParuchuri/surya/tree/master/examples)

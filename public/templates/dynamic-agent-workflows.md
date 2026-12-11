@@ -2,7 +2,7 @@
 
 Use this only when the user explicitly asks for a multi-agent or orchestrated workflow: "run this as a workflow", "orchestrate this", "split this across subagents", "dynamic workflow". A task being large, risky or parallel does not by itself trigger it.
 
-Adapted from the `codex-dynamic-workflows` skill by Dan McAteer (https://github.com/DannyMac180/skills, MIT licence), written for Codex and for any agent that supports skills. It turns a large task into a supervised workflow: a written plan, self-contained work packets with clear ownership, subagents where they're allowed and useful, explicit integration, and verification against the original success criteria.
+Credit: Dan McAteer (MIT licence), written for Codex and for any agent that supports skills. It turns a large task into a supervised workflow: a written plan, self-contained work packets with clear ownership, subagents where they're allowed and useful, explicit integration, and verification against the original success criteria.
 
 ## Operating contract
 

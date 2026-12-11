@@ -2,7 +2,7 @@
 
 Use this when someone wants to download Instagram media and metadata to a local folder: back up their own account, save a public profile's posts for research, archive stories and highlights, or collect captions and hashtags for analysis. Trigger phrases: "download this Instagram profile", "back up my Instagram", "save these posts", "archive the stories".
 
-Source: https://github.com/instaloader/instaloader (MIT). Instaloader is a command-line tool and Python module. **It is not affiliated with, authorised, maintained or endorsed by Instagram. It is an unofficial project and the README says "Use at your own risk".**
+Credit: MIT. Instaloader is a command-line tool and Python module. **It is not affiliated with, authorised, maintained or endorsed by Instagram. It is an unofficial project and the README says "Use at your own risk".**
 
 ## Read this before running anything
 

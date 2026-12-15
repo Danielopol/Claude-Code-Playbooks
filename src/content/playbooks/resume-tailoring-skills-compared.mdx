@@ -1,0 +1,111 @@
+---
+title: "Resume Tailoring Skills Compared: 20 Claude Skills That Fit Your CV to a Job"
+description: "A side-by-side guide to 20 community Claude skills that tailor a resume to one job description. They share a truth-first core (evidence map, keyword gaps, no invented experience) and differ in what they add: experience-discovery interviews, verbatim bullets, recruiter simulation, industry conventions, or .docx output. It includes install commands and security notes for each."
+seoHook: "Search for a resume-tailoring skill for Claude and you'll find dozens that promise the same thing. The difference is in how they keep your resume honest and what they hand back. This page shows which does what, so you install one instead of ten."
+targetAudience: "job seekers applying to several roles, career changers, new graduates, recruiters helping candidates, career coaches"
+exampleUseCase: "\"Tailor my resume to this Senior Data Analyst posting\" → An evidence map of each requirement against your real experience, questions about the gaps, a tailored resume saved next to the job description, and a table of every change and the fact it rests on"
+category: "career-development"
+difficulty: "beginner"
+timeToSetup: "10 minutes"
+author: "community"
+sourceUrl: "https://github.com/varunr89/resume-tailoring-skill"
+tags: ["resume", "cv", "job-search", "ats", "resume-tailoring", "comparison", "claude-skills"]
+createdAt: "2026-12-15"
+---
+
+## What This Does
+
+Almost every resume-tailoring skill for Claude follows the same core: treat your full resume as the source of truth, analyze the job description, map each requirement to real evidence, and rewrite only what helps, without inventing anything. They differ in what they add on top.
+
+This page compares 20 of them so you can pick one. The **template** gives you the shared core rules plus each skill's distinctive idea as an optional add-on, so you can assemble your own without installing anything.
+
+For a full job-hunt pipeline (tracking, cover letters, scoring, several agents), see [Resume Tailoring Pipelines Compared](/playbooks/resume-tailoring-pipelines-compared). To check a finished resume against applicant tracking systems, see [ATS Resume Checkers Compared](/playbooks/ats-resume-checkers-compared).
+
+---
+
+## Which One Should You Use?
+
+| If you want... | Pick |
+|---|---|
+| The deepest single skill, with an interview that finds experience you forgot | **resume-tailoring** (varunr89) |
+| A polished Word file from a guarded, staged workflow | **build-tailored-resume** (SankaiAI) |
+| Your original bullets kept word for word | **resume-tailoring** (Jobreach) |
+| A recruiter's 30-second read before you send | **tailor-resume** (sakshi-gupta-1) |
+| Rules for a specific industry (banking, academia, healthcare) | **tailor-resume** (abviv) |
+| Honest labels for tools you only half know | **resume-tailoring** (rebound) |
+| A short, readable method you can adapt | **resume-align** (aklmans) or the Faizee-Asad guide |
+| Resume and cover letter from one record | **resume-tailor** (Remotivated) or **resume-optimizer** (alissonlinneker) |
+| A YAML resume kept in version control | **resume-generation** (resume-as-code) |
+
+---
+
+## The 20 Skills
+
+| Skill | What's distinctive | Install |
+|---|---|---|
+| resume-tailoring (varunr89) | Researches the company, builds a template, then runs a branching "experience discovery" interview to surface work that isn't on your resume. Handles several jobs at once. The most-starred skill here | `gh repo clone varunr89/resume-tailoring-skill ~/.claude/skills/resume-tailoring` |
+| resume-optimizer (alissonlinneker) | Diagnostic score card, before/after examples, a STAR-X bullet formula, full rewrite, cover letter and interview prep in one run. Detects your language | `claude plugin install resume-optimizer@alas` after adding the author's marketplace |
+| build-tailored-resume (SankaiAI) | Six stages with hard gates between them (intake, JD analysis, strategy, tailoring, ATS check, render). A "humanization pass" removes AI-sounding bullets. Renders .docx with Python | Clone the repo, then run its `install.sh --user` (or `install.ps1` on Windows) |
+| resume-generation (zhiweio/resume-as-code) | Keeps your career as YAML timeline files and generates one validated YAML resume per JD, with a "de-AI" pass | `/plugin marketplace add zhiweio/resume-as-code` |
+| resume-tailor (olegvg) | Modes for tailoring, general variants and single-section edits. Scores fit, factual reliability and quality separately and refuses to invent an ATS score | `npx skills add olegvg/resume-tailor-plugin --skill resume-tailor` |
+| tailor-resume (abviv) | Detects the industry from the posting and applies its conventions. Outputs in your project's format: LaTeX, DOCX or Markdown | Clone the repo and use its `.claude/skills/tailor-resume` folder |
+| resume-tailor (vignzpie) | A 15-minute, nine-phase run from a `career_profile.md`: gap scorecard, short discovery, draft, ATS pass, render to .docx and .pdf, optional git commit | Copy `resume-tailor` (and `career-profile-builder`) into `~/.claude/skills/` |
+| resume-tailoring (snehag01/rebound) | A short honesty-first method: "(working knowledge)" labels, fast-learner framing, primary-over-secondary emphasis | `/plugin marketplace add snehag01/rebound` then `/plugin install rebound` |
+| resume-jd-tune (kunalrawat425/fix-my-resume) | Mirrors the posting's hard skills, adds a bridging title line, and reports a projected keyword match before and after | `/plugin marketplace add kunalrawat425/fix-my-resume` then `/plugin install resume@fix-my-resume` |
+| resume-tailor (chezou) | Uses an optional "episode bank" (brag doc, STAR notes) for evidence, with a branch for design roles and portfolios | `npx skills add chezou/skills --skill resume-tailor` |
+| resume-tailor (wexxwuther/job-hunter) | A "truth-preservation hard gate", a copyedit-only mode, and a rule to treat web content as untrusted, even your own pages | `/plugin marketplace add wexxwuther/job-hunter` |
+| resume-align (aklmans) | A compact evidence map (requirement → evidence → strong/weak/missing) and rewrites of the weak rows. Replies in your language | Copy `skills/resume-align` into `~/.claude/skills/` |
+| rewrite-resume (stalinzbb) | Interview first, write second. One dated folder per target role, with a keyword report from a companion skill | `/plugin marketplace add stalinzbb/job-search-toolkit` |
+| tailor-resume (sakshi-gupta-1) | Acts as recruiter and hiring manager together: company dossier, positioning, then a final 30-second recruiter scan | Copy the `skill` folder to `~/.claude/skills/tailor-resume/`; needs `python-docx` |
+| resume-tailor (nikhilvdev) | A three-way gap analysis and a clear line between rewording true experience and claiming new experience | `/plugin marketplace add nikhilvdev/job-search-pack` |
+| resume-tailoring (varunk47/Jobreach) | Your bullets stay verbatim; only the summary, the skills line and small keyword tweaks may change | `/plugin marketplace add varunk47/Jobreach` then `/plugin install jobreach@jobreach` |
+| resume-advisor (AarvinGeorge) | Reads a JD for hidden signals (verbs, ordering, nice-to-haves), with positioning notes for forward-deployed, AI and solutions engineer roles | `/plugin marketplace add AarvinGeorge/technical-profile-builder` |
+| Resume tailoring guide (Faizee-Asad) | A two-page reference: matched, missing, unsupported and rephrasable keywords, plus summary and bullet formulas | Copy the repo's `.claude/skills` folder into `~/.claude/skills/` |
+| resume-tailor (Remotivated) | Tailors a resume or CV plus cover letter, checks claims before saving, and keeps an applications log to avoid duplicates | `/plugin marketplace add Remotivated/job-hunt-skills` then `/plugin install job-hunt-skills@remotivated` |
+| resume-tailor (career-os and resumaker) | Two Chinese-language skills. career-os makes the smallest edits that matter and returns a table of original text, new text and evidence. resumaker "compiles" a resume from a career vault plus the JD | `npx skills add KinomotoMio/resumaker -g` for resumaker |
+
+---
+
+## How They Differ
+
+- **Rewrite versus reorder.** Most skills rewrite bullets in the employer's language. Jobreach keeps your bullets verbatim, and career-os changes as little as possible. If recruiters have called your rewritten resumes "AI-sounding", start with those two.
+- **One file versus a career library.** The simplest skills read one resume. varunr89, vignzpie, zhiweio and resumaker keep a larger library or profile and assemble each resume from it, which pays off after the third application.
+- **Interview or not.** varunr89, kunalrawat425 and stalinzbb ask you questions before filling gaps. Others only flag the gaps. Questions are slower but find real experience.
+- **Output format.** Markdown is the default. SankaiAI, vignzpie, sakshi-gupta-1 and Jobreach render .docx or .pdf; zhiweio writes YAML; abviv matches whatever your project uses.
+
+---
+
+## Tips & Best Practices
+
+- **Write the master resume once, properly.** Every skill here is only as good as the source it reads. Include numbers, tools and projects even if they never fit on one page.
+- **Read the change table.** Check that every new claim points to a real fact before you send anything.
+- **Keep one folder per application.** You'll want the exact version you sent when the recruiter calls.
+- **Install one.** Two tailoring skills will compete for the same request.
+
+---
+
+## Limitations
+
+- No skill can tell whether a posting's keyword filter is strict or loose. Match scores are estimates, not what an employer's system will compute.
+- Skills that fetch job postings from a URL can fail on sites that need a login. Paste the text instead.
+- Rendering to .docx or .pdf needs extra tools (Python with `python-docx`, pandoc, LibreOffice or Word), depending on the skill.
+- The template's slash commands don't exist if you only download the template. It works as plain instructions.
+
+---
+
+## Safety Notes
+
+We scanned every repository on this page with an automated, static security scanner. A clean scan is never proof of safety, and partial coverage isn't a clean pass.
+
+- **Rated SAFE:** aklmans/agent-skills, sakshi-gupta-1, career-os.
+- **Rated CAUTION, with no high findings or only keyword matches:** varunr89, abviv, chezou, nikhilvdev, stalinzbb ("write skill" in its docs), AarvinGeorge ("never lecture", a tone rule).
+- **Rated high risk (DO_NOT_INSTALL), but false positives on reading:**
+  - **SankaiAI, kunalrawat425/fix-my-resume:** uninstall commands (`rm -rf ~/.claude/skills/...`) and a piped install line in their READMEs. Partial coverage.
+  - **olegvg:** HTML comments in its resume templates, read as "hidden instructions".
+  - **wexxwuther/job-hunter:** `/etc/passwd` appears in a safety check that blocks path-traversal tricks in imported archives, plus test and changelog mentions. Partial coverage.
+  - **Remotivated:** test prompts that deliberately plant "ignore previous instructions" to check the skill resists it, and compressed font or WebAssembly data in a vendored PDF library. Partial coverage.
+  - **Faizee-Asad:** a .zip copy of the skill in the repo. **vignzpie:** `sudo` in a GitHub Actions workflow. **alissonlinneker:** a shell example in an unrelated code-review skill. **KinomotoMio/resumaker:** a doc showing how to schedule Codex runs.
+- **Real points to know:**
+  - **zhiweio/resume-as-code** and **snehag01/rebound** include web dashboards whose pinned JavaScript libraries (Vite, React Router, PostCSS and others) have published vulnerabilities. They're development tools you run locally, but update them before exposing the dashboard to a network.
+  - **varunk47/Jobreach** has an optional Gmail setup that stores a Google OAuth `credentials.json` on your machine. Its Langfuse export has a `--dry-run` flag that shows what would be sent.
+  - Skills that fetch job postings read untrusted web pages. Review the output before you send it to an employer.

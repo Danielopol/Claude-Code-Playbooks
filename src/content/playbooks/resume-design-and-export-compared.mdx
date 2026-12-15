@@ -1,0 +1,98 @@
+---
+title: "Resume Design and Export Skills Compared: 12 Ways to Get a Clean PDF, Word File or Website"
+description: "A side-by-side guide to 12 community Claude skills and repo templates that turn finished resume text into a designed, verified file: LaTeX, Typst, HTML-to-PDF, ATS-safe Word documents, bilingual layouts and portfolio websites. It includes install commands, the tools each one needs, and security notes."
+seoHook: "The words are finally right, and then the PDF spills onto a second page, the fonts break, or the ATS reads your dates as your job title. These skills handle layout and export and check the result, so the file you send is the file you meant."
+targetAudience: "job seekers who want a polished PDF, developers who keep their resume in LaTeX or code, designers, bilingual and Chinese-English applicants, anyone building a portfolio site"
+exampleUseCase: "\"Export my resume as a one-page A4 PDF and an ATS-safe Word file\" → Both files built from the same source, checked for page count, last-page fill and readable text, with a PNG of each page and a list of anything that failed"
+category: "career-development"
+difficulty: "intermediate"
+timeToSetup: "15 minutes"
+author: "community"
+sourceUrl: "https://github.com/LiuMengxuan04/vibe-resume"
+tags: ["resume", "pdf", "latex", "resume-template", "portfolio-website", "comparison", "claude-skills"]
+createdAt: "2026-12-15"
+---
+
+## What This Does
+
+Writing the resume is half the job. The other half is a file that looks right to a person and reads right to software. These 12 skills and repo templates handle that half with LaTeX, Typst, HTML printed to PDF, or Word, and the better ones check their own output: page count, last-page fill, the text layer, and a picture of each page.
+
+The **template** gives you a format-neutral design and export `CLAUDE.md`: pick a pipeline, apply layout rules, build, then verify.
+
+---
+
+## Which One Should You Use?
+
+| If you want... | Pick |
+|---|---|
+| A polished one- or two-page HTML resume with live preview | **vibe-resume-editor** (LiuMengxuan04) |
+| A safe Word file and a text-based PDF for ATS uploads | **resume-export** (rebound) |
+| A LaTeX resume kept in a Git repo | **hozaifamoustafa-resume-latex** or **nuzzles/resume** |
+| Exact A4 HTML/PDF, with translation between Chinese and English | **html-resume** (Gratia2533) |
+| Several themes and layouts, built from any input | **weave-resume** (ARE404) |
+| A "CEO-grade" design scored until it passes | **premium-resume-studio** (srksourabh) |
+| A bilingual editorial one-pager | **editorial-resume** (wilson534) |
+| Typst rendering from a career vault | **resume-render** (resumaker) |
+| A portfolio website made from your resume | **resume-to-website** (JYL123) |
+
+---
+
+## The 12 Skills and Templates
+
+| Skill | What's distinctive | Install |
+|---|---|---|
+| vibe-resume-editor (LiuMengxuan04) | Edits VibeResume HTML templates and turns facts plus a target role into a one- or two-page resume. A live preview lets you annotate the page, then it validates the PDF. The most-starred skill here | `gh repo clone LiuMengxuan04/vibe-resume`, then `npm install` |
+| resume-review-and-delivery (Li-Baichuan-James/cv-skill) | The final stage of cv-skill: factual review, ATS and research-CV risk checks, LaTeX build validation and packaging | Copy the `skills` folders into `~/.claude/skills/` |
+| hozaifamoustafa-resume-latex | A LaTeX resume repository whose `CLAUDE.md` runs two workflows: build or improve the resume, and a "what am I missing?" gap analysis | `gh repo clone HozaifaMoustafa/hozaifamoustafa-resume-latex` and replace the content |
+| nuzzles/resume | A LaTeX resume and cover letter repo with Make, Python and writing guidance in `AGENTS.md` | `gh repo clone nuzzles/resume`; needs TeX Live, Make, Python and Inkscape |
+| html-resume (Gratia2533) | Turns platform exports, PDFs or notes into editable HTML with exact A4 PDF output. Chinese–English translation, colors you choose, careful portrait handling | Copy the skill folder; `python3 -m pip install playwright` |
+| resume-export (snehag01/rebound) | Renders a JSON resume config to an ATS-safe .docx and a text-based PDF, with fallbacks to LibreOffice or Word | `/plugin marketplace add snehag01/rebound` then `/plugin install rebound` |
+| resume-render (KinomotoMio/resumaker) | Renders with Typst, with a self-check loop, page-count standards and style switching. Written in Chinese | `npx skills add KinomotoMio/resumaker -g`; needs Typst |
+| weave-resume (ARE404) | Create, revise, retheme, relayout, diagnose and export from conversation, PDF, Markdown, photos or visual references. Defaults to a minimal A4 HTML/PDF | `gh repo clone ARE404/weave-resume` and install the plugin it contains |
+| premium-resume-studio (srksourabh) | From one JSON profile: picks a resume type, researches you on the web and LinkedIn, renders PDF, DOCX and ODT with Chromium, and loops with a "model council" until the score reaches 85 | Clone the repo and run `./install-skill.sh` (it runs `npm install` and installs Playwright's Chromium) |
+| resume-builder (adityakhadsecode) | Master profile, JD scraping, keyword grilling and LaTeX compiled with MiKTeX to a one-page budget. **Includes a "strategic exaggeration" step** that proposes inflated metrics for your approval | Copy `.claude/skills/resume-builder` into `~/.claude/skills/`; needs a LaTeX distribution |
+| editorial-resume (wilson534) | A single-page A4 bilingual (Chinese/English) editorial style, built from context without a long interview, auto-fitted with Playwright | `gh repo clone wilson534/editorial-resume ~/.claude/skills/editorial-resume` |
+| resume-to-website (JYL123) | Turns a resume into a one-page portfolio site. It reads "personality signals", chooses from 24 design directions, and writes a design brief first | Copy its `SKILL.md` into `~/.claude/skills/resume-to-website/` |
+
+---
+
+## How They Differ
+
+- **Typesetting engine.** LaTeX (hozaifamoustafa, nuzzles, cv-skill, adityakhadsecode) is precise but heavy to install. Typst (resumaker) is lighter. HTML + Chromium (vibe-resume, html-resume, premium-resume-studio, editorial-resume) gives the most design freedom. Word via Python (rebound) is the safest for ATS uploads.
+- **Verification.** vibe-resume, cv-skill, resumaker, premium-resume-studio and rebound all check their output (page count, text layer, screenshots). Others render and stop.
+- **Honesty.** Most of these skills treat your text as fixed. adityakhadsecode's resume-builder proposes exaggerated metrics, even if it asks first. If you use it, reject any number you can't defend in an interview.
+
+---
+
+## Tips & Best Practices
+
+- **Send two files when you can:** a plain, ATS-safe version for uploads and a designed PDF for people.
+- **Run `pdftotext` on every PDF** before you send it. If the text comes out scrambled, so will the ATS result.
+- **Cut content, not font size,** to fit the page.
+- **Check CJK and accented characters** in the final PDF. Missing fonts show up as empty boxes.
+
+---
+
+## Limitations
+
+- LaTeX and Playwright installs are large (hundreds of MB to several GB).
+- Designed layouts with columns, icons or photos can confuse older applicant tracking systems.
+- Several skills (html-resume, editorial-resume, resumaker) are written for Chinese-English use, although they work in English.
+
+---
+
+## Safety Notes
+
+We scanned every repository on this page with an automated, static security scanner. A clean scan is never proof of safety, and partial coverage isn't a clean pass.
+
+- **Rated SAFE:** HozaifaMoustafa, JYL123.
+- **Rated CAUTION:** Gratia2533 (a random letter sequence in an SVG banner matched a hacking-tool name; partial coverage), ARE404 (partial coverage).
+- **Rated high risk (DO_NOT_INSTALL), but false positives on reading:**
+  - **LiuMengxuan04/vibe-resume:** "delete state" in the live-preview server and `.env` in a test. Partial coverage.
+  - **Li-Baichuan-James/cv-skill:** "without warning" in a test scenario.
+  - **KinomotoMio/resumaker:** a doc showing how to schedule Codex runs.
+  - **srksourabh/premium-resume-studio:** build scripts the scanner couldn't fully analyze. Its installer downloads Playwright's Chromium, and the skill researches you on the web and LinkedIn. Partial coverage.
+  - **adityakhadsecode/resume-builder:** `sudo` and `--noconfirm` appear in install hints that the script prints for you to run. It doesn't run them itself.
+  - **wilson534/editorial-resume:** a random letter sequence in example HTML matched a hacking-tool name, plus an example image. Partial coverage.
+  - **nuzzles/resume:** a CI workflow and encoded data in an animated SVG. Partial coverage.
+- **Real point to know:** **snehag01/rebound** includes a web dashboard whose pinned JavaScript libraries (Vite, PostCSS, nanoid, browserslist) have published vulnerabilities. It runs locally; update before exposing it to a network. Partial coverage.

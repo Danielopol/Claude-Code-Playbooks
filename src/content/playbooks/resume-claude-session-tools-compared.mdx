@@ -1,0 +1,96 @@
+---
+title: "Resume Claude Code Sessions: 11 Tools for Finding and Continuing Past Work Compared"
+description: "A side-by-side guide to 11 community skills and tools that find, rebuild and continue earlier Claude Code sessions, and sessions from Codex, Cursor and other agents. They search local transcripts, fix \"No conversation found\" errors, load saved checkpoints, and check the summary against git before continuing. It includes install commands and security notes."
+seoHook: "The terminal closed, the context filled up, or `claude --resume` says \"No conversation found\", and an afternoon's work feels lost. It isn't: it's in a transcript on your disk. These tools find it and get you back to where you were."
+targetAudience: "Claude Code users, developers working across several sessions or agents, people who hit context limits, teams handing work between Claude Code and Codex"
+exampleUseCase: "\"Resume the session where we fixed the auth bug\" → The three most likely transcripts with dates and first messages, a 30-line summary of goal, progress, decisions and next step, a git check of what actually landed, and work continuing from there"
+category: "developer-tools"
+difficulty: "beginner"
+timeToSetup: "5 minutes"
+author: "community"
+sourceUrl: "https://github.com/hacktivist123/agent-session-resume"
+tags: ["claude-code", "session", "resume", "context", "transcripts", "comparison"]
+createdAt: "2026-12-15"
+---
+
+## What This Does
+
+Claude Code saves every session as a transcript on your machine. These 11 tools use those transcripts, or their own saved checkpoints, to get you back into earlier work. They find the right session, summarize it, check the summary against your repository, and continue.
+
+The **template** is a global `CLAUDE.md` section that does the same with no install: find the session (including the "No conversation found" fix), rebuild a short summary, check it against git, and continue.
+
+We also cover a related single skill in [Continue Claude Work](/playbooks/continue-claude-work). For handoff notes written *before* you stop, see [Session Handoff Skills Compared](/playbooks/session-handoff-resume-compared).
+
+---
+
+## Which One Should You Use?
+
+| If you want... | Pick |
+|---|---|
+| Resume or audit sessions from any agent (Claude Code, Codex, Cursor, OpenCode) | **agent-session-resume** (hacktivist123) |
+| A fast search across all your agents' history | **fast-resume** (angristan) |
+| Fix "No conversation found" | **resume-claude-session** (travcjohnson) |
+| Load a session by ID, or fork one into several | **resume-by-id** (claude-session-tools) |
+| Browse Codex, Claude and Antigravity history in a local viewer | **resume-any-chat** (adarshnagrikar14) |
+| Continue Claude Code work inside Codex | **resume-claude-code** (Weili-0234) |
+| Save small checkpoints and restore them in seconds | **agent-checkpoint** (daurjoy or hotalexnet) |
+| Snapshots taken automatically as context fills up | **got-resume** (Guardians of the Token) |
+| A compressed memory you can load in a few hundred tokens | **resume** (TokenMizer) |
+| Restore a conversation you compacted and saved yourself | **cr-resume** (claude-runway) |
+
+---
+
+## The 11 Tools
+
+| Tool | What's distinctive | Install |
+|---|---|---|
+| agent-session-resume (hacktivist123) | Rebuilds what happened before acting, across Claude Code, Codex, Cursor, Antigravity and OpenCode, with a fixed response shape (summary, task status, next action). Its helper scripts use only Python's standard library | Copy `skills/agent-session-resume` into `~/.claude/skills/` |
+| fast-resume (angristan) | A local search CLI (`fr`) over coding-agent history with JSON output and filters by agent, directory and date. The skill teaches Claude to use it | `brew tap angristan/tap && brew install fast-resume` (or `npm install --global fast-resume`) |
+| got-resume (tonylee2016/guardians_of_the_token) | Loads the `project_state` snapshot that Guardians of the Token writes as a session nears its context limit | `/plugin marketplace add tonylee2016/guardians_of_the_token` then `/plugin install guardians-of-the-token@guardians-of-the-token` |
+| resume (Shweta-Mishra-ai/tokenmizer) | Loads a 100–600 token context block (goals, work done, decisions, open tasks, files) from TokenMizer's graph memory | `pip install tokenmizer`, then `/plugin marketplace add Shweta-Mishra-ai/tokenmizer` |
+| resume-any-chat (adarshnagrikar14) | A local viewer and parsers for Codex, Claude and Antigravity history, native resume commands, a Codex handoff and an experimental import | Install the plugin folder from the repo |
+| cr-resume (Donelle/claude-runway) | Restores a conversation you saved earlier with its `/cr-compact` command, chosen by keyword | Part of the claude-runway skill set; install from its repo |
+| resume-by-id (Vladyslav-Zinchenko/claude-session-tools) | Reads any session's transcript by UUID into the current one, so you can fork one ancestor into several sessions from inside a running session | `/plugin marketplace add Vladyslav-Zinchenko/claude-session-tools` then `/plugin install session-tools@claude-session-tools` |
+| resume-claude-session (travcjohnson) | Fixes "No conversation found": finds the session file in any project folder, reads the real working directory from it, and reruns `claude --resume` from there | `/plugin marketplace add travcjohnson/claude-skills` then `/plugin install resume-claude-session@travcjohnson-claude-skills` |
+| resume (daurjoy/agent-checkpoint) | Reads one memory file, checks it against git, and gives a three-line briefing. Comes with save, onboard and cleanup skills and an optional `PreCompact` hook | `gh repo clone daurjoy/agent-checkpoint` and run its installer |
+| resume-claude-code (Weili-0234/codex-plugins) | A Codex plugin that finds Claude Code transcripts, builds a bounded summary and checks it against the live repository | `codex plugin marketplace add Weili-0234/codex-plugins` |
+| repo-resume (hotalexnet/agent-checkpoint) | Repository-local checkpoints under `.agents/checkpoints/`, shared by any agent. Checks branch, base commit, expiry and local edits before continuing | `gh repo clone hotalexnet/agent-checkpoint` and install the skill folder |
+
+---
+
+## How They Differ
+
+- **Read transcripts or save checkpoints.** agent-session-resume, fast-resume, resume-any-chat, resume-by-id, resume-claude-session and resume-claude-code read the history Claude Code already keeps. agent-checkpoint, got-resume, TokenMizer and claude-runway save their own smaller checkpoint first.
+- **One agent or many.** hacktivist123, angristan and adarshnagrikar14 cover several agents. Weili-0234 bridges Claude Code to Codex.
+- **Check before continuing.** The better tools (hacktivist123, daurjoy, hotalexnet, Weili-0234) compare the summary with git before doing anything.
+
+---
+
+## Tips & Best Practices
+
+- **Start a fresh session and load a summary,** rather than reopening a huge old session that will compact again immediately.
+- **Always check git first.** A transcript says what was planned, not what was committed.
+- **Resume from the right directory.** Most "No conversation found" errors come from running `claude --resume` from a different folder.
+
+---
+
+## Limitations
+
+- Transcript formats change between Claude Code versions, so parsers can break after an update.
+- Checkpoint tools only help if the checkpoint was saved before the session ended.
+- Transcripts can contain secrets you pasted into chat. Tools that index or summarize them can copy those into new places.
+
+---
+
+## Safety Notes
+
+We scanned every repository on this page with an automated, static security scanner. A clean scan is never proof of safety, and partial coverage isn't a clean pass. For claude-runway we scanned only the resume skill folder.
+
+- **Rated SAFE:** Weili-0234/codex-plugins.
+- **Rated CAUTION:** adarshnagrikar14 (partial coverage), Donelle/claude-runway ("secrets.json" in a list of files it won't touch), Vladyslav-Zinchenko ("Extract the conversation", which is what it does; partial coverage).
+- **Rated high risk (DO_NOT_INSTALL), but false positives on reading:**
+  - **hacktivist123, travcjohnson, daurjoy:** they search `~/.claude/` and other agents' folders for transcripts, which is exactly their job. daurjoy's installer prints an optional hook for `~/.claude/settings.json` for you to add yourself. Partial coverage for daurjoy.
+  - **angristan/fast-resume:** `rm` commands in its release workflow and a cache-clearing tip in the README. Partial coverage.
+  - **hotalexnet:** a demo-GIF script that copies the environment, and a test that rewrites a file.
+  - **Shweta-Mishra-ai/tokenmizer:** most flags are test cases and security code that list prompt-injection phrases in order to block them. Its MCP server calls a TokenMizer server at a URL you configure. Partial coverage.
+- **Rated high risk (DO_NOT_INSTALL), with a point to know:** **tonylee2016/guardians_of_the_token** has **opt-in** usage telemetry: anonymous usage data, sent only if you turn it on. Its other flags are `.env` mentions in docs about the guards it provides. Partial coverage.

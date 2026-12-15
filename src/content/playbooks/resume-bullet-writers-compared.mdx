@@ -1,0 +1,85 @@
+---
+title: "Resume Bullet Writer Skills Compared: 6 Ways to Turn Duties into Results"
+description: "A side-by-side guide to six community Claude skills that write and fix resume bullet points. They use XYZ, CAR, STAR or PACTI formulas, ban filler verbs, and ask for numbers instead of inventing them. Some also edit from reviewer feedback or draft bullets from project docs. It includes install commands and security notes for each."
+seoHook: "\"Responsible for managing the team\" tells a recruiter nothing. The same work, written as a result with a number, gets you the interview. These skills do that rewrite, and this page shows which one fits your role."
+targetAudience: "job seekers rewriting their resume, engineers and technical staff, career changers, new graduates with thin experience, career coaches"
+exampleUseCase: "\"Improve this bullet: Responsible for the checkout page\" → \"Cut checkout drop-off 18% by rebuilding the payment form and removing two steps\", with a note on what changed and a request to confirm the 18%"
+category: "career-development"
+difficulty: "beginner"
+timeToSetup: "5 minutes"
+author: "community"
+sourceUrl: "https://github.com/akarsh16reddy/resume-bullet-skills"
+tags: ["resume", "resume-bullets", "xyz-formula", "star-method", "job-search", "comparison", "claude-skills"]
+createdAt: "2026-12-15"
+---
+
+## What This Does
+
+Bullet points do most of the work on a resume, and most people write them as duties. These six skills rewrite them as results: a strong verb, what changed, and a number, all still true.
+
+The **template** combines their formulas, rules and modes (create, improve, diagnose, tailor, compress, variants) in one `CLAUDE.md` you can use without installing anything.
+
+To check the whole resume afterwards, see [ATS Resume Checkers Compared](/playbooks/ats-resume-checkers-compared).
+
+---
+
+## Which One Should You Use?
+
+| If you want... | Pick |
+|---|---|
+| The most complete bullet skill, with six modes | **resume-bullet-skills** (akarsh16reddy) |
+| Bullets for engineering roles that name your technical decision | **resume-bullet-writer** (splash0047) |
+| A short, strict XYZ rewriter | **resume-bullet-refiner** (domala81) |
+| Writing advice that covers word choice and gendered language | **resume-writing** (resumx) |
+| Edits from a reviewer's critique, approved one by one | **edit-resume** (ARPeeketi) |
+| Bullets drafted from your project documents | **resume-generator** (openmemory-plus) |
+
+---
+
+## The Six Skills
+
+| Skill | What's distinctive | Install |
+|---|---|---|
+| resume-bullet-skills (akarsh16reddy) | Create, improve, tailor, diagnose, variants and compress modes. Uses XYZ, CAR and a compact technical format, and insists every bullet proves a skill with evidence | `gh repo clone akarsh16reddy/resume-bullet-skills ~/.claude/skills/resume-bullet-skills` |
+| resume-bullet-writer (splash0047) | The PACTI formula (Problem → Action → Core technical decision → Implementation → Impact), power verbs by category, and ways to estimate impact you didn't measure | `npx skills add splash0047/resume-generator -g` |
+| resume-bullet-refiner (domala81) | Google's XYZ formula, a banned-phrase list, a verb upgrade table and strict rules for handling metrics. No job description needed | `/plugin marketplace add domala81/resume-autopilot` then `/plugin install resume-autopilot@resume-autopilot-marketplace` |
+| resume-writing (resumx) | Writing guidance for any resume text: bullet length, word choice, keyword placement and gendered language. Part of the Resumx toolkit | `npx skills add resumx/skills` |
+| edit-resume (ARPeeketi/claude-resume-kit) | Edits an existing LaTeX resume or cover letter from critique notes. Proposes edits, stops for your approval, then verifies page fit. Part of a kit with a resume generator | `gh repo clone ARPeeketi/claude-resume-kit` and work inside it |
+| resume-generator (Alenryuichi/openmemory-plus) | Reads your project documents and writes XYZ bullets in JSON Resume format, then suggests interview questions. Written in Chinese | `npx openmemory-plus install` (installs the whole memory toolkit) |
+
+---
+
+## How They Differ
+
+- **Formula.** XYZ is the default for most. splash0047 adds PACTI for technical roles; akarsh16reddy lets you switch between XYZ, CAR and a compact format.
+- **Missing numbers.** The stricter skills (domala81, akarsh16reddy) ask you for a metric or leave a placeholder. Watch for any skill that fills one in for you.
+- **Scope.** Four skills work on single bullets. edit-resume edits whole LaTeX documents, and openmemory-plus builds bullets from documents you've already written.
+
+---
+
+## Tips & Best Practices
+
+- **Give the skill the raw story.** "I rebuilt the payment form and drop-off went down" gives it more to work with than an old bullet.
+- **Keep a list of your numbers.** Revenue, time saved, users, team size. Bullet skills are only as good as the metrics you can give them.
+- **Ask for variants** when you apply to different kinds of roles, then save the versions you like in your master resume.
+
+---
+
+## Limitations
+
+- No skill knows your real numbers. Placeholder metrics must be replaced or removed before you send anything.
+- Formulas can make every bullet sound the same. Read the section aloud and vary the rhythm.
+- The edit-resume kit expects LaTeX, and openmemory-plus brings a full memory system you may not want.
+
+---
+
+## Safety Notes
+
+We scanned every repository on this page with an automated, static security scanner. A clean scan is never proof of safety, and partial coverage isn't a clean pass.
+
+- **Rated SAFE:** akarsh16reddy/resume-bullet-skills.
+- **Rated CAUTION:** resumx/skills (a `--no-check` command-line flag in another skill), domala81/resume-autopilot (a cleanup `rm -f` of a temporary file; partial coverage).
+- **Rated high risk (DO_NOT_INSTALL), but false positives on reading:**
+  - **splash0047/resume-generator:** "Don't apologize" tone rules in its cover-letter skills. Partial coverage.
+  - **ARPeeketi/claude-resume-kit:** headings such as "Output Rules" and "print rules" in its docs, read as prompt extraction. Partial coverage.
+  - **Alenryuichi/openmemory-plus:** a large repository (108 high findings), mostly tone rules, scripts in hidden folders from bundled third-party skills, and `.env` mentions. Its CLI suggests installing Ollama with the official piped install script, and its end-to-end tests use a privileged Docker container. The bullet skill itself is a single Markdown file. Partial coverage.

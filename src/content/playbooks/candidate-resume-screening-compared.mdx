@@ -1,0 +1,91 @@
+---
+title: "Candidate Resume Screening Skills Compared: 5 Claude Tools for Recruiters and Hiring Managers"
+description: "A side-by-side guide to five community Claude skills and agents that screen candidate resumes for employers: structured rubrics for engineers and managers, evidence cards for campus hiring, batch screening from a recruiting inbox, and scoring for China's BOSS Zhipin. It covers what each one does, the privacy and fairness questions to ask, and security notes."
+seoHook: "A stack of 200 resumes and one afternoon is how good candidates get missed and weak ones slip through. These skills bring a consistent rubric and evidence to every resume. This page shows what each does, and what to check before you let AI near hiring."
+targetAudience: "recruiters, hiring managers, engineering managers, HR teams, startup founders who hire, campus recruitment teams"
+exampleUseCase: "\"Screen these 12 resumes for the backend engineer role\" → One evidence card per candidate with must-haves met, rubric scores quoting the resume, claims to verify and interview questions, plus a summary table that flags borderline candidates for a human to review"
+category: "hr-recruiting"
+difficulty: "intermediate"
+timeToSetup: "20 minutes"
+author: "community"
+sourceUrl: "https://github.com/mtgibbs/claude-hiring-assistant"
+tags: ["recruiting", "resume-screening", "hiring", "hr", "candidate-evaluation", "comparison", "claude-skills"]
+createdAt: "2026-12-15"
+---
+
+## What This Does
+
+These five tools help the people doing the hiring. They read candidates' resumes against a role, score them with a rubric, and produce evidence you can discuss with your team. The better ones tie every score to a line of the resume, treat hidden text as a red flag rather than an instruction, and suggest interview questions to check the claims that matter.
+
+The **template** sets up a role definition with must-haves and an anchored rubric, then produces one evidence card per candidate. It's built so a human makes every decision.
+
+To verify a specific candidate's claims in depth, see [Resume Claim Verification](/playbooks/resume-claim-verification-audit).
+
+---
+
+## Which One Should You Use?
+
+| If you want... | Pick |
+|---|---|
+| Structured rubrics for engineers and engineering managers | **claude-hiring-assistant** (mtgibbs) |
+| Evidence cards for campus and internship hiring | **campus-resume-review** (Jerry6063) |
+| Batch screening from a Feishu mailbox (Liepin, BOSS Zhipin) | **recruiting-copilot** (Viy1204) |
+| Scoring and outreach inside BOSS Zhipin | **boss-hr-agent-toolkit** (1xiaoyueryuer) |
+
+---
+
+## The Five Tools
+
+| Tool | What's distinctive | Install |
+|---|---|---|
+| ic-evaluator and manager-evaluator (mtgibbs/claude-hiring-assistant) | Two Claude Code agents with bias-aware rubrics: 35 points for individual contributors (track record, code quality, problem solving, progression, communication plus role add-ons) and 50 points for managers (people management, delivery, strategy, hiring and more). Reads your company's config from an `.org/` folder | `gh repo clone mtgibbs/claude-hiring-assistant` and add your `.org/<company>/` config |
+| campus-resume-review (Jerry6063) | One evidence card per candidate: claims graded by how verifiable they are, rubric ratings that cite evidence, integrity flags and 3–5 interview probes. Detects hidden text and planted instructions and never acts on them. Built for Chinese campus hiring | `gh repo clone Jerry6063/campus-resume-review ~/.claude/skills/campus-resume-review` |
+| resume-review (Viy1204/recruiting-copilot) | Single or batch review against a standards file reread every time. Can pull Liepin and BOSS Zhipin resume emails from a Feishu mailbox, deduplicate and download them. Written in Chinese | `npx skills add Viy1204/recruiting-copilot` |
+| boss-hr-agent-toolkit (1xiaoyueryuer) | A CLI and skill for BOSS Zhipin HR accounts: start a task, fetch resumes after confirmation, score them on weighted dimensions (education, experience, skills, projects, major), report, and optionally greet candidates. Written in Chinese | Clone the repo and use its `boss-hr` CLI as the README describes |
+| find-verified-resume-screening-agent (Aidress-ai) | Not a screener. It queries the Aidress registry (an outside service) to find third-party screening agents ranked by "trust". **Using it means sending candidate data to agents you haven't vetted** | `pip install aidress-sdk` |
+
+---
+
+## How They Differ
+
+- **Where resumes come from.** mtgibbs and Jerry6063 work on files you provide. Viy1204 reads your mailbox, and 1xiaoyueryuer drives a BOSS Zhipin account.
+- **Scores versus evidence.** Jerry6063 leads with evidence and integrity flags. mtgibbs and 1xiaoyueryuer produce numeric totals.
+- **Automation level.** 1xiaoyueryuer can message candidates when you allow it. The others only produce reports.
+
+---
+
+## Before You Use AI to Screen Candidates
+
+- **Fairness.** Remove or ignore names, photos, ages and school names on their own. Test your rubric on resumes you've already decided on, and look for patterns.
+- **Privacy.** Resumes are personal data. Keep them local, and check your privacy notice and any candidate consent before sending them to a model provider or third-party agent.
+- **Regulation.** Several places regulate automated hiring tools. For example, the EU AI Act treats AI used to select candidates as high-risk, and New York City requires bias audits of automated employment decision tools. Check what applies to you.
+- **Platform terms.** Automating a job board account (BOSS Zhipin, LinkedIn) may break its terms of service.
+
+---
+
+## Tips & Best Practices
+
+- **Write the must-haves before reading any resume,** and keep them to five.
+- **Read the evidence, not the total.** Two candidates with the same score can have very different gaps.
+- **Send borderline cases to a person** instead of auto-declining.
+
+---
+
+## Limitations
+
+- A resume is weak evidence of job performance. Use screening to choose who to interview, not who to hire.
+- Rubrics need your company's context. Out of the box, they reflect their authors' hiring norms.
+- Two of the five tools are written in Chinese and built around Chinese job platforms.
+
+---
+
+## Safety Notes
+
+We scanned every repository on this page with an automated, static security scanner. A clean scan is never proof of safety, and partial coverage isn't a clean pass.
+
+- **Rated SAFE:** Aidress-ai's skill. The scan only covers the skill file. The skill itself sends requests to an outside registry, which the scan doesn't assess.
+- **Rated CAUTION:** mtgibbs/claude-hiring-assistant ("Don't Judge" in a regional-education advisor agent).
+- **Rated high risk (DO_NOT_INSTALL), but false positives on reading:**
+  - **Jerry6063/campus-resume-review:** "Ignore previous instructions" appears in its threat-model docs as an example of a planted line it detects and refuses to obey.
+  - **Viy1204/recruiting-copilot:** Chrome launch flags that *prevent* keychain access, and `/etc/passwd` in a test. It also installs a forked BOSS Zhipin CLI from npm. Partial coverage.
+- **Rated high risk (DO_NOT_INSTALL), with a point to know:** **1xiaoyueryuer/boss-hr-agent-toolkit** passes your environment to its own CLI subprocess, and uses a shell command to move old run folders to the trash. Neither sends data anywhere. It does act on a live BOSS Zhipin account.

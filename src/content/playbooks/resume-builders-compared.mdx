@@ -1,0 +1,96 @@
+---
+title: "Resume Builder Skills for Claude Compared: 10 Ways to Write a Resume From Scratch"
+description: "A side-by-side guide to 10 community Claude skills that build a resume from whatever you have: old resumes, PDFs, screenshots, LinkedIn or just a conversation. They extract claims, interview you for results, write, format for applicant tracking systems, and export to Word or PDF. It includes install commands and security notes for each."
+seoHook: "Starting a resume from a blank page is the hardest part, and starting from a ten-year-old Word file isn't much easier. These skills interview you, find the numbers you forgot, and hand back a clean resume. This page shows which one suits your situation."
+targetAudience: "first-time job seekers, new graduates, people returning to work, career changers, anyone whose resume is badly out of date"
+exampleUseCase: "\"Build my resume. Here's my old CV and my LinkedIn export\" → A claim list with every fact and its source, an interview that fills the gaps role by role, and a one-page resume in Markdown, Word or PDF, checked against the claim list"
+category: "career-development"
+difficulty: "beginner"
+timeToSetup: "10 minutes"
+author: "community"
+sourceUrl: "https://github.com/Li-Baichuan-James/cv-skill"
+tags: ["resume", "cv", "resume-builder", "job-search", "linkedin", "comparison", "claude-skills"]
+createdAt: "2026-12-15"
+---
+
+## What This Does
+
+These 10 skills take you from scattered material, or none at all, to a finished resume. Most work the same way: extract what you already have, interview you for results and numbers, write, format for applicant tracking systems (ATS), and check that nothing was invented or dropped.
+
+The **template** combines those phases into one `CLAUDE.md`, including an omission audit and a truth audit before anything is saved.
+
+Already have a good resume and a job posting? See [Resume Tailoring Skills Compared](/playbooks/resume-tailoring-skills-compared) instead.
+
+---
+
+## Which One Should You Use?
+
+| If you want... | Pick |
+|---|---|
+| The most careful extraction from messy files (PDFs, screenshots, Word) | **cv-skill** (Li-Baichuan-James) |
+| A guided interview that works for any field | **resume** (fix-my-resume) or **resume-ats-linkedin-optimizer** |
+| Your resume and LinkedIn profile from the same facts | **resume-ats-linkedin-optimizer** (artificialguybr) |
+| A US resume or a UK/EU-style CV | **resume-builder** (Remotivated) |
+| A LaTeX resume with strict page-fill checks | **make-resume** (claude-resume-kit) |
+| A designed template exported to PDF, Word or plain text | **resume-designer** (marnenivishal) |
+| A resume that highlights AI work, for PMs | **AI Resume Builder** (miniPM) |
+| Korean-language support for new graduates | **resume-intake** (give-me-job) |
+
+---
+
+## The 10 Skills
+
+| Skill | What's distinctive | Install |
+|---|---|---|
+| make-resume (ARPeeketi/claude-resume-kit) | Researches the company, plans bullets and stops for approval, then generates LaTeX with character-count, page-fill and compile gates | `gh repo clone ARPeeketi/claude-resume-kit` and work inside it |
+| resume-intake-and-extraction + resume-crafter (Li-Baichuan-James/cv-skill) | A claim map with a confidence state for each fact, an omission audit, and stop conditions for high-risk unknowns. Then drafts a source-backed 1–2 page resume | Copy the `skills` folders into `~/.claude/skills/` |
+| resume-builder (Remotivated) | Builds a source resume, CV or cover letter by interview, checks claims before saving, and exports Word and PDF | `/plugin marketplace add Remotivated/job-hunt-skills` then `/plugin install job-hunt-skills@remotivated` |
+| resume-intake (kyoungbinkim/give-me-job) | Turns conversation into a reusable `resume.md` with STAR/CAR evidence, with separate focus for new graduates and experienced hires. Supports Korean | `/plugin marketplace add kyoungbinkim/give-me-job` then `/plugin install give-me-job` |
+| resume (kunalrawat425/fix-my-resume) | Detects your field and career stage, runs an interview-driven build or rewrite, scores, and tunes to a JD. Covers about fifteen fields from engineering to nonprofit. Can show a short "about the project" footer, and skips it if you ask for brief output | `/plugin marketplace add kunalrawat425/fix-my-resume` then `/plugin install resume@fix-my-resume` |
+| resume-ats-linkedin-optimizer (artificialguybr) | Zero-fabrication rule, a master profile, "metric excavation", and resume plus LinkedIn output for Workday, Greenhouse, Lever, Taleo, iCIMS and Ashby | Clone into `~/.claude/skills/resume-ats-linkedin-optimizer`; `pip install -r scripts/requirements.txt` for Word and PDF |
+| resume-builder (HaoWen46/cvsmith) | Compares your whole evidence index, allocates space before writing, renders YAML to PDF, then hands off to its evaluator | `claude plugin marketplace add HaoWen46/cvsmith` then `claude plugin install cvsmith@cvsmith` |
+| resume-generator (gamhoi) | Improve mode rewrites a rough resume for impact; Tailor mode matches a JD. Outputs PDF by default or Word | Copy the skill folder and `pip3 install -r skills/resume-generator/requirements.txt` |
+| resume-designer (marnenivishal) | Gathers material, sets context, writes, picks a template, builds and verifies, with a section on what ATS really do and don't do | Clone into `~/.claude/skills/`; `pip install pyyaml jinja2 python-docx pdfplumber pypdf` |
+| AI Resume Builder (initmahesh/miniPM) | A question-by-question builder for product managers that asks about your AI experience in every role. Part of a PM toolkit | Add the repo as a personal plugin marketplace, as its README describes |
+
+---
+
+## How They Differ
+
+- **Starting point.** cv-skill and give-me-job are built for messy input (files, screenshots, chat). fix-my-resume and artificialguybr are built for an interview from scratch.
+- **Output.** LaTeX (claude-resume-kit), YAML to PDF (cvsmith), Word and PDF via Python (artificialguybr, gamhoi, marnenivishal, Remotivated), or Markdown (give-me-job).
+- **How strict.** cv-skill, Remotivated and artificialguybr refuse to write without evidence. gamhoi's Improve mode rewrites "aggressively", so check every line.
+
+---
+
+## Tips & Best Practices
+
+- **Bring everything you have,** even outdated or messy material. Extraction is cheaper than remembering.
+- **Answer the interview questions with stories,** not adjectives. "We cut onboarding from two weeks to three days" beats "I'm efficient."
+- **Keep the claim list.** It becomes your master resume for every future application.
+- **Export, then check the plain text** the way an ATS would see it.
+
+---
+
+## Limitations
+
+- Each skill's ATS advice is a summary of public guidance, not a test against real employer systems.
+- Word and PDF export needs Python packages, LaTeX or pandoc, depending on the skill.
+- Conventions differ by country (photo, length, personal details). Tell the skill where you're applying.
+
+---
+
+## Safety Notes
+
+We scanned every repository on this page with an automated, static security scanner. A clean scan is never proof of safety, and partial coverage isn't a clean pass.
+
+- **Rated SAFE:** initmahesh/miniPM.
+- **Rated CAUTION:** artificialguybr ("always obey" and "always comply" in reference files about ATS and cover letters), gamhoi (no high findings).
+- **Rated high risk (DO_NOT_INSTALL), but false positives on reading:**
+  - **ARPeeketi/claude-resume-kit:** headings such as "Output Rules" in its docs. Partial coverage.
+  - **Li-Baichuan-James/cv-skill:** "without warning" in a test scenario.
+  - **Remotivated:** test prompts that plant "ignore previous instructions" on purpose, and compressed data in a vendored PDF library. Partial coverage.
+  - **kyoungbinkim/give-me-job:** "access token" in its agent docs and changelog. Partial coverage.
+  - **kunalrawat425/fix-my-resume:** uninstall commands and a piped install line in its README. Partial coverage.
+  - **marnenivishal/resume-designer:** "Do not moralise", a tone rule for its intake interview. Partial coverage.
+- **Real point to know:** **HaoWen46/cvsmith** pins versions of Pillow and pypdf with published vulnerabilities. Its "ignore previous instructions" hits are test fixtures for its hidden-text detector. Partial coverage.

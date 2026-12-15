@@ -1,0 +1,99 @@
+---
+title: "Session Handoff Skills Compared: 11 Ways to Park Claude Code Work and Pick It Up Cold"
+description: "A side-by-side guide to 11 community skills and plugins that write handoff notes before a Claude Code session ends and pick the work up in a fresh session or another agent. They cover context-limit checkpoints, compaction hooks, interrupted-session detection, scheduled resumes and auto-continue after API errors. It includes install commands and security notes."
+seoHook: "Your usage limit hits mid-refactor, or auto-compaction wipes the details, and the next session starts from nothing. A good handoff note takes a minute to write and saves an hour of re-explaining. These skills make writing and reading it automatic."
+targetAudience: "Claude Code users, developers on usage-limited plans, people who run long sessions, teams passing work between Claude Code, Codex and other agents"
+exampleUseCase: "\"Park this, I'm out of quota\" → A HANDOFF.md with goal, decisions, verified progress, the exact stopping point and next action. Next morning, \"/resume\" checks it against git, reports in three lines and waits for your go-ahead"
+category: "developer-tools"
+difficulty: "beginner"
+timeToSetup: "5 minutes"
+author: "community"
+sourceUrl: "https://github.com/whiteteebhf/the-blessed-handoff"
+tags: ["claude-code", "handoff", "session", "context-window", "compaction", "comparison"]
+createdAt: "2026-12-15"
+---
+
+## What This Does
+
+Picking up work in a new session is easy if the last one left a good note. These 11 skills and plugins handle that: they write a handoff before the session ends (or before compaction), and read it back in the next session. That session can be after `/clear`, the next day, or in another agent.
+
+The **template** is the simplest version: a `/park` step that writes `HANDOFF.md` with goal, decisions, verified progress and the next action, and a `/resume` step that checks it against git, reports in three lines and waits for your go-ahead.
+
+To find and continue sessions that ended *without* a handoff, see [Resume Claude Code Sessions](/playbooks/resume-claude-session-tools-compared).
+
+---
+
+## Which One Should You Use?
+
+| If you want... | Pick |
+|---|---|
+| A simple park/resume pair that waits for your go-ahead | **jsa-park** (kansokusha2026) |
+| A complete handoff and pickup pair, including launching a new instance | **the-blessed-handoff** (whiteteebhf) |
+| Handoffs triggered by quota or context running out | **resume-handoff** (sduhantao-maker) |
+| Context-usage warnings, compaction checkpoints and automatic pickup | **pf-handoff** (turvodnik) |
+| Detection of sessions that were cut off | **resume-interrupted** (haiggoh) |
+| Tasks passed between several agents | **agent-relay-protocol** (yezzzp) |
+| Progress tracked in git commits | **goal-ledger** (AgentTooling) |
+| A session that continues by itself after an API stream error | **resume-watchdog** (nnemirovsky) |
+| Work resumed at a set time, for example after your limit resets | **resume-at** (buildomator) |
+
+---
+
+## The 11 Tools
+
+| Tool | What's distinctive | Install |
+|---|---|---|
+| pf-resume (turvodnik/pf-handoff) | Part of a kit with rules, two skills and four hooks: a context sensor with 40/60/75% zones, a status line, a pre-compaction checkpoint, and a SessionStart hook that tells the agent to read its notes after compaction. Instructions in Russian and English | Follow the repo's install steps (paste the rules section, add the hooks) |
+| handoff-resume (whiteteebhf/the-blessed-handoff) | Reads a `HANDOFF-*.md`, checks its facts against the live state, restores the task list, writes a three-line acknowledgement and continues. Can open a new terminal instance for the pickup. Has an opt-in PreCompact hook | `/plugin marketplace add whiteteebhf/the-blessed-handoff` then `/plugin install the-blessed-handoff@the-blessed-handoff` |
+| resume-handoff (sduhantao-maker) | For when quota or context runs out: checkpoint early rather than waiting, with a guide to what makes a handoff usable. Optional PreCompact hook. Triggers in Chinese and English | `gh repo clone sduhantao-maker/resume-handoff ~/.claude/skills/resume-handoff` |
+| jsa-resume (kansokusha2026/jsa-park) | Reads `RESUME.md`, reports goal, decisions, proposals and next action, then waits for a go-ahead. Triggers in Japanese and English | Clone and copy `skills/jsa-park` and `skills/jsa-resume` into `~/.claude/skills/` |
+| resume (yezzzp/agent-relay-protocol) | Picks up a task another agent left in `docs/ai/tasks/`, rebuilds the real state, takes ownership and closes each step. Instructions in Spanish | `/plugin marketplace add yezzzp/agent-relay-protocol` then `/plugin install agent-core@agent-core` |
+| goal-ledger-resume (AgentTooling/goal-ledger) | Recovers an unfinished "goal ledger" by matching `.goal-ledger` files with branch, baseline, goal-ID commits and worktree state. Licensed 0BSD | Follow the repo's agent install guide |
+| resume-interrupted (haiggoh) | A SessionStart hook spots a prior session that was cut off (for example by a usage limit) and checks whether that limit has expired. The skill then recovers the work. Python standard library only | `/plugin marketplace add haiggoh/get-haiggoh` then `/plugin install resume-interrupted@haiggoh` |
+| resume-at (buildomator) | Schedules a future resume (`/gsd:resume-at 09:00`, `+2h`, or with a command to run). Part of the large buildomator plugin | Install the buildomator plugin |
+| resume-watchdog (nnemirovsky/cc-resume-watchdog) | Restarts a turn killed by a transient API stream error, a failure no normal hook catches, after a grace period | `/plugin marketplace add nnemirovsky/cc-resume-watchdog` then `/plugin install resume-watchdog@resume-watchdog` |
+| resume (sgamma/skills, soloterm) | Reads the `checkpoint` scratchpad from the Solo terminal app and offers the next steps as a clickable menu | `npx skills add sgamma/skills` |
+| cadence-resume (hxt9805/cadence) | Lists saved discussion handoffs, loads a snapshot, checks file hashes and continues. Instructions in Chinese | `/plugin marketplace add hxt9805/cadence` then `/plugin install cadence@cadence` |
+
+---
+
+## How They Differ
+
+- **Manual or automatic.** jsa-park, resume-handoff and the template rely on you saying "park". pf-handoff, the-blessed-handoff and resume-interrupted use hooks to save or detect state automatically.
+- **Waits or acts.** jsa-park and the template wait for your go-ahead. resume-watchdog and resume-at act without you, which is convenient but means work resumes while you're away.
+- **One agent or many.** agent-relay-protocol, the-blessed-handoff and goal-ledger are built for handing work between different agents and models.
+
+---
+
+## Tips & Best Practices
+
+- **Hand off early.** A note written at 60% context is better than one written in a panic at 95%.
+- **Write "Done" with proof.** "Tests pass (`npm test`)" is useful; "done" alone isn't.
+- **Check before continuing.** The next session should compare the note with git before touching code.
+- **Be careful with tools that resume by themselves.** Know what they'll do while you're away.
+
+---
+
+## Limitations
+
+- A handoff is only as good as its last update. Old notes mislead.
+- Hook-based tools depend on Claude Code's hook events and payloads, which change between versions.
+- Several skills are written in Chinese, Japanese, Russian or Spanish. They work in other languages but trigger on their own phrases.
+
+---
+
+## Safety Notes
+
+We scanned every repository on this page with an automated, static security scanner. A clean scan is never proof of safety, and partial coverage isn't a clean pass. For buildomator we scanned only the resume-at skill folder.
+
+- **Rated SAFE:** kansokusha2026/jsa-park, sgamma/skills.
+- **Rated CAUTION:** buildomator, with no high findings. Partial coverage.
+- **Rated high risk (DO_NOT_INSTALL), but false positives on reading.** Most flags are mentions of `~/.claude/settings.json` (where you add hooks), `rm` in tests or CI, `.env` handling and tone rules:
+  - turvodnik, whiteteebhf, yezzzp, AgentTooling, haiggoh, nnemirovsky, hxt9805. Partial coverage on all but nnemirovsky.
+  - **sduhantao-maker/resume-handoff:** its README offers a `curl … | bash` installer. Prefer cloning the repo and reading `install.sh` before you run it. Partial coverage.
+- **Points to know:**
+  - **Hooks run automatically.** pf-handoff, the-blessed-handoff (opt-in), resume-interrupted and resume-watchdog all run scripts on Claude Code events. Read them before you enable them.
+  - **yezzzp/agent-relay-protocol** copies your project's `.env` into each new worktree it creates, by design. Keep that in mind if worktrees are shared or synced.
+  - **haiggoh/resume-interrupted's** SessionStart hook reads `~/.claude/settings.json` only to see which plugins are enabled, and runs a local transcript check. We found no network calls in it.
+  - **Self-resuming tools act unattended.** resume-watchdog continues your session without you there, and resume-at runs at the time you set.
+- **Left out:** allenphant/herdr-limit-resume, which its author has discontinued and advises against installing.

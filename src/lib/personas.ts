@@ -223,6 +223,16 @@ export const personas: PersonaInfo[] = [
     icon: 'Heart',
     categories: ['academic-research', 'data-reporting', 'personal-development'],
   },
+  // 20 playbook matches (career-development category)
+  {
+    id: 'job-seekers',
+    name: 'Job Seekers & Career Changers',
+    title: 'Claude for Job Seekers: Resumes, Applications & Career Moves',
+    description: 'Tailor resumes to each job, pass ATS screening, write stronger bullets, and keep your career record in one place.',
+    seoDescription: 'How to use Claude for your job search — Claude Code playbooks for job seekers and career changers: resume tailoring, ATS checks, resume bullets, resume builders and PDF export, career records, and Chinese or role-specific resumes.',
+    icon: 'Briefcase',
+    categories: ['career-development', 'personal-development'],
+  },
   // 20 playbook matches
   {
     id: 'ecommerce',

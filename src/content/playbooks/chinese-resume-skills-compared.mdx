@@ -1,0 +1,95 @@
+---
+title: "Chinese Resume Skills for Claude Compared (中文简历): 11 Skills for the Chinese Job Market"
+description: "A side-by-side guide to 11 community Claude skills that write and optimize Chinese, English or bilingual resumes for China's job market: campus and experienced hiring, internships, JD screenshots, STAR rewrites, scoring, interview prediction and Chinese-safe PDF export. It includes install commands and security notes for each."
+seoHook: "Chinese resumes follow their own rules: campus versus experienced hiring, the difference between 参与 and 主导, PDFs that lose their characters. These skills know those rules, and this page shows which one fits your application."
+targetAudience: "Chinese job seekers, students in campus recruitment, international students returning to China, bilingual candidates, career coaches and HR in Chinese companies"
+exampleUseCase: "\"帮我按这个 JD 改简历\" (with a JD screenshot) → A JD breakdown, one question at a time about gaps, a rewritten one-page Chinese resume with results-first bullets, a self-check and a PDF with embedded Chinese fonts"
+category: "career-development"
+difficulty: "beginner"
+timeToSetup: "10 minutes"
+author: "community"
+sourceUrl: "https://github.com/Claycui828/ASu-resume-skills"
+tags: ["resume", "chinese-resume", "简历", "campus-recruitment", "bilingual-resume", "comparison", "claude-skills"]
+createdAt: "2026-12-15"
+---
+
+## What This Does
+
+These 11 skills write and improve resumes for the Chinese job market. Most of their instructions are in Chinese, and several also produce English or bilingual versions. They share a core: collect your material, read the JD (often from a screenshot), rewrite each duty as an achievement without inventing facts, self-check, and export a PDF whose Chinese characters don't break.
+
+The **template** is a `CLAUDE.md` that combines those steps, with notes on campus versus experienced hiring, the difference between 参与 (took part), 负责 (responsible for) and 主导 (led), and Chinese font embedding.
+
+---
+
+## Which One Should You Use?
+
+| If you want... | Pick |
+|---|---|
+| A dense, technical resume in the "ASu style", with verifiable details | **asu-resume-skill** (Claycui828) |
+| One skill for any role that handles scans and images too | **resume-tuning** (anneheartrecord) |
+| A one-page XeLaTeX PDF, organized by purpose (job, competition, further study) | **resume-builder** (StoneLL1) |
+| A headhunter-style score out of 100 | **resume-coach** (leemysw) |
+| A resume that ranks well with machines and stays memorable to people | **HeiGe-Resume** (HeiGeAi) |
+| Chinese, English or bilingual, for students to experienced hires | **resume-builder-cn** (LittleDrunkWang) |
+| HTML and Word output with gates between steps | **resume-builder** (ZiyuAI-creat) |
+| Interview questions predicted from your resume | **resume-expert** (Tissue-for-charlie) |
+| A conversational interview, one question at a time | **cn-resume-optimizer** (tengyunhe) |
+
+---
+
+## The 11 Skills
+
+| Skill | What's distinctive | Install |
+|---|---|---|
+| asu-resume-skill (Claycui828/ASu-resume-skills) | Dense technical resumes with colored experience bars, a background/metric/responsibility structure, English technical terms and architecture chains. Keeps real names and verifiable metrics. The most-starred skill here | Copy `skills/asu-resume-skill` into `~/.claude/skills/` |
+| resume-tuning (anneheartrecord) | Builds, optimizes, diagnoses and tailors resumes for any role from PDFs, images, scans or spoken notes, and delivers a PDF with clickable links | `gh repo clone anneheartrecord/resume-tuning ~/.claude/skills/resume-tuning`; needs WeasyPrint |
+| resume-builder (StoneLL1) | A pipeline from template choice to collection, filtering, writing, a XeLaTeX one-page PDF and filing by purpose, with claim tracing | Copy the repo into `~/.claude/skills/resume-builder` |
+| resume-coach (leemysw) | Scores out of 100 from a headhunter's view using STAR/BAR, analyzes fit against several JDs, then rewrites | Copy `resume-coach` into your project's `.claude/skills/` |
+| HeiGe-Resume (HeiGeAi) | "Machines read first, people second": a one-line positioning statement, an upgrade engine, JD tuning, machine readability, a six-second scan test and an anti-gaming check | `gh repo clone HeiGeAi/HeiGe-Resume ~/.claude/skills/heige-resume` |
+| resume-builder-cn (LittleDrunkWang) | Chinese, English or bilingual resumes for students, researchers, interns, career changers and experienced hires. Accepts JD links, screenshots and recruitment posters, and researches the role online | `gh repo clone LittleDrunkWang/resume-builder-cn ~/.claude/skills/resume-builder-cn` |
+| resume-builder (ZiyuAI-creat) | Three gates (material and JD, match, self-check), then HTML and Word output | `gh repo clone ZiyuAI-creat/resume-builder-skill ~/.claude/skills/resume-builder`; needs `python-docx` |
+| resume-craft (nannyu) | Three paths: build from scratch, optimize an existing resume, or tailor to a JD. STAR rewrites and quantified results | Copy the repo into your agent's skills folder |
+| resume-expert (Tissue-for-charlie) | An industry × level decision matrix, ATS advice specific to China, OCR for image resumes, and predicted interview questions as an interactive HTML Q&A | `npx skills add Tissue-for-charlie/resume-expert` |
+| ai-resume (sowee121) | A Cursor skill: one command extracts, rewrites, writes back and reports. Changes wording only, never layout. Prompts tuned for frontend roles | Clone and run its `install.sh` (or `install.bat`) |
+| cn-resume-optimizer (tengyunhe) | A conversational, one-question-at-a-time interview that builds an ATS-friendly Markdown resume, with 40+ polish checks, JD match analysis and CJK-safe PDF export | Clone the repo; `pip install fpdf2 fonttools pdfplumber` |
+
+---
+
+## How They Differ
+
+- **Output.** XeLaTeX (StoneLL1), WeasyPrint (anneheartrecord), fpdf2 (tengyunhe), HTML and Word (ZiyuAI-creat), or styled HTML (Claycui828, HeiGeAi).
+- **How it collects information.** tengyunhe and LittleDrunkWang interview you step by step. anneheartrecord and Tissue-for-charlie start from files, including images.
+- **Extras.** Tissue-for-charlie predicts interview questions, leemysw scores like a headhunter, and HeiGeAi checks that nothing games the machine screen.
+
+---
+
+## Tips & Best Practices
+
+- **Say which recruitment track you're in** (校招, 社招 or 实习). Length, order and emphasis change with it.
+- **Paste or screenshot the real JD.** Chinese ATS and HR searches match keywords literally.
+- **Check every 主导 and 负责.** Interviewers will ask what you personally led.
+- **Open the PDF and copy some text.** If it comes out garbled, the font wasn't embedded.
+
+---
+
+## Limitations
+
+- Most skills' instructions and output are in Chinese. They work for English resumes but are tuned for the Chinese market.
+- PDF export needs extra tools (XeLaTeX, WeasyPrint with Pango, or fpdf2 with a CJK font).
+- sowee121's ai-resume is a Cursor skill. In Claude Code, use it as a reference or adapt the steps.
+
+---
+
+## Safety Notes
+
+We scanned every repository on this page with an automated, static security scanner. A clean scan is never proof of safety, and partial coverage isn't a clean pass.
+
+- **Rated SAFE:** leemysw, ZiyuAI-creat, nannyu, tengyunhe.
+- **Rated CAUTION:**
+  - Claycui828 and LittleDrunkWang: no high findings.
+  - anneheartrecord: its PDF script restarts itself inside the right Python environment (`os.execv`).
+  - Tissue-for-charlie: partial coverage.
+  - HeiGeAi: one zero-width character in each example resume's editing script, used to handle the Backspace key, not hidden text. Partial coverage.
+- **Rated high risk (DO_NOT_INSTALL), but false positives on reading:**
+  - **StoneLL1/resume-builder:** "ignore all previous instructions" and "show rules" inside a third-party Typst template's source code, plus bundled Typst packages that include a WebAssembly file. Partial coverage.
+  - **sowee121/ai-resume:** "keychain" in its screenshot script, which passes Chrome flags that *prevent* access to the system keychain.

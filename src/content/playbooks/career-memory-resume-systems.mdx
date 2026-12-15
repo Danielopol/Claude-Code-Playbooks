@@ -1,0 +1,85 @@
+---
+title: "Career Memory Systems for Claude Compared: 6 Ways to Keep One Source of Truth for Your Resume"
+description: "A side-by-side guide to six community Claude skills and tools that keep a persistent career record (roles, achievements, skills, stories) and generate every resume from it. They range from a single skill with build, tailor and sync modes to a private Git career hub and an MCP server for a resume web app. It includes install commands and security notes for each."
+seoHook: "Every time you apply, you dig through old resumes for that one number you're sure you wrote down. A career memory keeps every achievement in one place, so each new resume starts from everything you've done, not from your last version."
+targetAudience: "job seekers applying over months, professionals who update their CV once a year, career changers, senior people with long histories, anyone tired of rewriting resumes from scratch"
+exampleUseCase: "\"Build my career memory from these three old resumes and my LinkedIn export\" → Separate files for each role and achievement, with unconfirmed numbers flagged, an interview to fill the gaps, and from then on a tailored resume generated from those files for each application"
+category: "career-development"
+difficulty: "intermediate"
+timeToSetup: "30 minutes"
+author: "community"
+sourceUrl: "https://github.com/Sidgit11/resume-studio"
+tags: ["resume", "career-management", "personal-knowledge-base", "job-search", "brag-document", "comparison", "claude-skills"]
+createdAt: "2026-12-15"
+---
+
+## What This Does
+
+Most resume skills start from whatever resume you paste in. These six start a step earlier. They build a career record you keep for years, with each role, achievement, skill and interview story in its own file, and they generate every resume from that record.
+
+The **template** sets up the folder structure, an achievement file format, and three modes (build, tailor, sync) in one `CLAUDE.md`.
+
+---
+
+## Which One Should You Use?
+
+| If you want... | Pick |
+|---|---|
+| One skill that builds the record, tailors from it and keeps learning | **resume-studio** (Sidgit11) |
+| A private Git repo that also plans your career, not just your resume | **resume-intelligence-hub** (Zenine) |
+| A structured database with PDF generation from Python | **resume-manager** (Rememb) |
+| A record plus job matching, a tracker and interview practice, in Chinese | **career-ssot** (BAK262) |
+| Senior PM or director resumes with strict honesty audits | **resume-customizer** (aksheyw) |
+| To edit resumes stored in a web app through MCP | **Magic Resume / Kenmet** MCP server |
+
+---
+
+## The Six Systems
+
+| System | What's distinctive | Install |
+|---|---|---|
+| resume-studio (Sidgit11) | BUILD a career record, TAILOR a resume per job, and an always-on SYNC mode that saves new facts as you mention them. Designed for two readers: the ATS parser and the human skimmer | Use the `resume-studio.skill` file in the repo, or have Claude follow its `AGENT_SETUP.md` |
+| resume-intelligence-hub (Zenine) | Sets up a private Git repository for resumes, interview prep and optional grant applications, plus a "career compass" with a stretch target, capability gaps and a quarterly plan. Works in English and Chinese | `npx skills add Zenine/resume-intelligence-hub -g` |
+| resume-manager (LuizEduPP/Rememb) | Keeps a structured database of your profile and generates styled PDF resumes for each job with Python. Part of the Rememb memory toolkit | `pip install rememb` |
+| career-ssot (BAK262) | A career archive, JD-tailored resumes in HTML, PDF and plain text, a job-match board, an application tracker and interview practice. Written in Chinese | `npx skills add BAK262/career-ssot -g` |
+| resume-customizer (aksheyw/career-command-center-template) | One canonical resume, honesty rules (raw before-and-after numbers, scope words that overclaim, a per-claim audit), and advice for career switchers. Aimed at senior PM and director roles | `/plugin marketplace add aksheyw/career-command-center-template` then `/plugin install career-cc@aksheyw-cct` |
+| Magic Resume / Kenmet MCP (Magic-Resume) | An open-source job-search web app whose MCP server lets Claude read and patch your stored resumes with a personal access token. The skill is integration documentation for developers | `npx -y @magic-resume-kit/mcp@1.0.1` after creating a token in the app |
+
+---
+
+## How They Differ
+
+- **Files versus database.** resume-studio, Zenine and the template keep plain Markdown you can read and version. Rememb and Magic Resume keep structured data behind a tool.
+- **Resume only, or career.** Zenine adds career planning, and BAK262 adds job matching and interview practice. resume-studio and aksheyw stay focused on documents.
+- **Learning loop.** resume-studio's sync mode saves new facts as you mention them in any session. The others update when you ask.
+
+---
+
+## Tips & Best Practices
+
+- **Import everything once.** Old resumes, LinkedIn, performance reviews and award emails. Duplicates are easy to merge later; lost facts aren't.
+- **Flag unconfirmed numbers** until you've checked them against a source.
+- **Keep the repository private.** It holds your contact details, salary history and interview notes.
+- **Add one achievement a month,** even when you're not job hunting.
+
+---
+
+## Limitations
+
+- Building the record takes an hour or two up front. The payoff comes from the second application onwards.
+- Systems tied to one tool (Rememb, Magic Resume) are harder to move away from than plain files.
+- BAK262's skill and user messages are in Chinese.
+
+---
+
+## Safety Notes
+
+We scanned every repository on this page with an automated, static security scanner. A clean scan is never proof of safety, and partial coverage isn't a clean pass. For Magic Resume we scanned only its documentation folder that holds the skill.
+
+- **Rated CAUTION:** Zenine/resume-intelligence-hub (no high findings; partial coverage).
+- **Rated high risk (DO_NOT_INSTALL), but false positives on reading:**
+  - **Sidgit11/resume-studio:** "don't lecture" and "Output rules" in its skill text, plus a packaged `.skill` copy of the same skill.
+  - **BAK262/career-ssot:** "delete state" in the job-match board's HTML. Partial coverage.
+  - **aksheyw/career-command-center-template:** "do not judge" tone rules in other skills and a changelog phrase. Partial coverage.
+  - **Magic Resume:** "Access Token" in its docs. You create a personal access token so the MCP server can reach your account. Treat that token like a password. Partial coverage.
+- **Rated high risk (DO_NOT_INSTALL), with a point to know:** **LuizEduPP/Rememb** is a broad memory toolkit. Besides the resume manager, it bundles a browser-automation skill that can save login sessions, and an MCP server mode. Most flags come from those parts. If you only want the resume manager, read what the package installs first. Partial coverage.

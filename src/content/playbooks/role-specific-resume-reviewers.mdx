@@ -1,0 +1,81 @@
+---
+title: "Role-Specific Resume Reviewers Compared: PM, PMM, Engineering and Early-Career Skills"
+description: "A side-by-side guide to six community Claude skills that review resumes against the standards of a specific role: product managers, product marketing managers, software engineers, and students or early-career candidates. They apply role-specific best practices, rank bullets by fit, and rewrite. It includes install commands and security notes for each."
+seoHook: "A product manager's resume fails for different reasons than an engineer's, and a student's for different reasons again. General resume advice misses what hiring managers in your field look for. These skills review against your role's standard."
+targetAudience: "product managers, product marketing managers, software engineers, students and new graduates, interns, career coaches"
+exampleUseCase: "\"Review my PM resume for this senior product manager role\" → Feedback against ten PM best practices, each marked pass, warning or fail with a fix, three before-and-after rewrites using XYZ+S, and questions about missing outcomes"
+category: "career-development"
+difficulty: "beginner"
+timeToSetup: "5 minutes"
+author: "community"
+sourceUrl: "https://github.com/artbyjazi/resume-strategist"
+tags: ["resume", "product-manager", "product-marketing", "software-engineer", "new-graduate", "comparison", "claude-skills"]
+createdAt: "2026-12-15"
+---
+
+## What This Does
+
+These six skills review a resume against the standard of one kind of role. The PM reviewers apply ten product-management best practices. The PMM skill ranks bullets by fit with the job and rebuilds the resume. The tech optimizer follows engineering hiring norms. The two early-career skills turn student writing into employer writing.
+
+The **template** puts all four tracks in one `CLAUDE.md`: universal checks plus a section for each role.
+
+---
+
+## Which One Should You Use?
+
+| If you want... | Pick |
+|---|---|
+| A product manager resume review | **review-resume** from the PM skills (Chinese or Korean edition) |
+| A product marketing resume rebuilt for one job, IC to VP | **pmm-resume** (stefanoskarakasis) |
+| An engineering or technical resume | **tech-resume-optimizer** (splash0047) |
+| Help as a student or early-career applicant, with a strategy talk first | **resume-strategist** (artbyjazi) |
+| Student materials turned into employer-facing evidence, including interview answers | **resume-master** (Leev1s) |
+
+---
+
+## The Six Skills
+
+| Skill | What's distinctive | Install |
+|---|---|---|
+| review-resume, Chinese edition (killvxk/pm-skills-zh) | A Chinese translation of the PM resume review from phuryn's pm-skills: ten best practices, the XYZ+S formula, keywords and structure | Add the pm-skills marketplace (`claude plugin marketplace add phuryn/pm-skills`) for the English original, or copy the translated skill folder |
+| review-resume, Korean edition (lucas-flatwhite/pm-skills-ko) | The same review in Korean | Copy `pm-toolkit/skills/review-resume` into `~/.claude/skills/` |
+| tech-resume-optimizer (splash0047) | A five-stage hiring funnel, an evidence-grounding rule, bullet styles for specific companies, and section order for technical resumes | `npx skills add splash0047/resume-generator -g` |
+| pmm-resume (stefanoskarakasis/Product-Marketing-Skills) | A JD dissection, then bullets ranked by impact fit (with a weighted score), then a full rebuild in one pass. Has a director-level benchmark and covers AI PMM roles | `npx skills add stefanoskarakasis/Product-Marketing-Skills --skill pmm-resume` |
+| resume-strategist (artbyjazi) | For 0–5 years of experience: intake, a compressed strategy conversation, decoding the posting, a "5-5-5" top third designed for a seven-second scan, and a cover letter | `gh repo clone artbyjazi/resume-strategist ~/.claude/skills/resume-strategist` |
+| resume-master (Leev1s) | Six shifts from student-style writing to role-fit evidence, for resumes, cover letters, interview self-introductions, LinkedIn summaries and career-switch stories. Licensed CC BY 4.0 | Copy `skills/resume-master` into `~/.claude/skills/` |
+
+---
+
+## How They Differ
+
+- **Review or rebuild.** The PM reviewers give structured feedback. pmm-resume and resume-strategist rebuild the resume for the job.
+- **Level.** pmm-resume reaches director and VP. resume-strategist and resume-master are for students and early careers.
+- **Beyond the resume.** resume-master also covers interview introductions and LinkedIn, and resume-strategist adds cover letters.
+
+---
+
+## Tips & Best Practices
+
+- **Name your target level.** "Senior PM" and "Group PM" are judged on different evidence.
+- **Keep a bullet bank.** pmm-resume and similar skills work best when they can choose from more bullets than fit on the page.
+- **For early-career resumes, projects count as experience.** Describe them like work: goal, approach, result.
+
+---
+
+## Limitations
+
+- The PM review is available here in Chinese and Korean. The English original is in phuryn's pm-skills.
+- Role standards vary by company and country. Treat the best practices as defaults, not rules.
+- Leev1s/skills is licensed CC BY 4.0. If you republish its text, credit the author.
+
+---
+
+## Safety Notes
+
+We scanned every repository on this page with an automated, static security scanner. A clean scan is never proof of safety, and partial coverage isn't a clean pass.
+
+- **Rated SAFE:** killvxk/pm-skills-zh, lucas-flatwhite/pm-skills-ko, artbyjazi/resume-strategist.
+- **Rated high risk (DO_NOT_INSTALL), but false positives on reading:**
+  - **splash0047/resume-generator:** "Don't apologize" tone rules in its cover-letter skills. Partial coverage.
+  - **stefanoskarakasis/Product-Marketing-Skills:** a repository check script and docs describing which MCP servers each skill can connect to (`mcp.json`), plus wording about saving context. Partial coverage.
+  - **Leev1s/skills:** an unrelated Polymarket CLI skill in the same repository that updates itself and deletes its own temporary files. The resume skill is a single Markdown file. Partial coverage.

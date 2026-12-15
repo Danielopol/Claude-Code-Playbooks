@@ -1,0 +1,81 @@
+---
+title: "Resume From Code: 4 Claude Skills That Turn Repos and Projects into Bullets"
+description: "A side-by-side guide to four community Claude skills that write resume entries from your actual work: a code repository, your git commits, a project you just finished, or your AI-coding history. They read the evidence first, then write role-specific bullets. It includes install commands and security notes for each."
+seoHook: "You shipped the project, but the resume line says \"Built a web app using React.\" The real story is in your commits, your architecture and your test results. These skills read that evidence and write the bullet an engineering manager wants to see."
+targetAudience: "software engineers, developers with side projects, bootcamp and computer science graduates, AI engineers, open-source contributors, product managers who build"
+exampleUseCase: "\"Turn this repo into resume bullets for a backend engineer role\" → A project line, a tech stack line, four XYZ bullets about the data model, caching and test coverage, and a table showing which file or commit each bullet comes from"
+category: "career-development"
+difficulty: "beginner"
+timeToSetup: "5 minutes"
+author: "community"
+sourceUrl: "https://github.com/Ssabby1/repo-to-resume-tailor"
+tags: ["resume", "software-engineer", "git", "portfolio", "projects", "comparison", "claude-skills"]
+createdAt: "2026-12-15"
+---
+
+## What This Does
+
+Developers are often worst at describing their own projects. These four skills start from the evidence, such as code, config, commits, docs and tests, and turn it into resume entries aimed at a specific role.
+
+The **template** is a `CLAUDE.md` you drop into a repository. It asks for the target role and your part in the project, collects the evidence, and writes bullets with a table showing where each fact came from.
+
+---
+
+## Which One Should You Use?
+
+| If you want... | Pick |
+|---|---|
+| A whole repository summarized for one role, grounded in code | **repo-to-resume-tailor** (Ssabby1) |
+| Bullets from your own git commits | **git-resume-builder** (tanpenggood) |
+| A quick write-up of a project you just finished in this chat | **project-to-resume** (ChenxDeng) |
+| A resume built from your AI-coding history across many tools | **ai-used-resume** (vibe-resume) |
+
+---
+
+## The Four Skills
+
+| Skill | What's distinctive | Install |
+|---|---|---|
+| repo-to-resume-tailor (Ssabby1) | Analyzes the repository before writing, ranks evidence by reliability, maps it to backend, AI/agent, data, full-stack, platform or MLOps roles, and returns one resume-ready project entry. Built for Codex, with generated commands for Claude Code | Clone the repo and follow its installation guide (`install.py`) |
+| git-resume-builder (tanpenggood) | Collects your commits, date range and changed files with git commands (including PowerShell for Windows), detects the tech stack and writes quantified bullets | Copy `skills/git-resume-builder` into `~/.claude/skills/` |
+| project-to-resume (ChenxDeng) | Asks your target role (PM, AI PM, frontend, full-stack, designer), then writes two versions of the project entry from the current conversation. Written in Chinese | Copy its `SKILL.md` into `~/.claude/skills/project-to-resume/` |
+| ai-used-resume (easyvibecoding/vibe-resume) | Reads your history from Claude Code, Cursor, Copilot, Aider, ChatGPT exports, git and more, then renders a scored resume in 10 locales as Markdown, DOCX or PDF. Needs Python 3.12+ and uv | Install the repo as a plugin, or use the symlinked skill folder its README describes |
+
+---
+
+## How They Differ
+
+- **Source of evidence.** Ssabby1 reads the whole repository, tanpenggood reads git history, ChenxDeng reads the current conversation, and vibe-resume reads your AI tools' local history files.
+- **Scope.** Three skills write one project entry. vibe-resume generates and scores a full resume and tracks how it improves over versions.
+- **Privacy.** vibe-resume needs access to your local chat histories with AI tools. The others only read the project in front of them.
+
+---
+
+## Tips & Best Practices
+
+- **Filter to your commits** in shared repositories (`git log --author=...`). Team work you didn't do shouldn't appear on your resume.
+- **Give it your numbers.** Code rarely shows users, revenue or time saved. Add them yourself.
+- **Check that every technology listed is one you can discuss** in an interview.
+- **Run it as you finish each project,** while the details are fresh.
+
+---
+
+## Limitations
+
+- Repositories show what was built, not why it mattered. Business impact has to come from you.
+- Git statistics (commits, lines changed) are weak evidence on their own, and recruiters rarely care about them.
+- vibe-resume supports macOS and Linux and needs several tools (Python 3.12+, uv, optionally pandoc and the Claude CLI).
+
+---
+
+## Safety Notes
+
+We scanned every repository on this page with an automated, static security scanner. A clean scan is never proof of safety, and partial coverage isn't a clean pass.
+
+- **Rated SAFE:** Ssabby1/repo-to-resume-tailor, ChenxDeng/project-to-resume.
+- **Rated high risk (DO_NOT_INSTALL), but false positives on reading:** **tanpenggood/skills**, where `.env` appears in skip lists inside two unrelated skills' scripts. Partial coverage.
+- **Rated high risk (DO_NOT_INSTALL), with real points to know:** **easyvibecoding/vibe-resume.**
+  - **Privacy:** by design, it reads your local histories from AI coding tools and any chat exports you give it. Those can contain code, secrets you pasted and personal conversations. Point it only at sources you're comfortable summarizing.
+  - **Optional extractors** call services with keys you supply. For example, the ElevenLabs extractor reads your own account history.
+  - **Pinned libraries:** it pins versions of Pillow, WeasyPrint, Brotli and orjson that have published vulnerabilities. Update them before use.
+  - Its other flags are changelog wording and test fixtures. Partial coverage.

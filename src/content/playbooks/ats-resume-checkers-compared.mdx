@@ -1,0 +1,93 @@
+---
+title: "ATS Resume Checkers for Claude Compared: 10 Skills That Score and Fix Your CV"
+description: "A side-by-side guide to 10 community Claude skills that check a resume against applicant tracking systems and recruiters: text extraction, field parsing, keyword gaps, skim tests and claim checks. Some score with scripts, some simulate recruiters, one targets AI screeners. It includes install commands and security notes for each."
+seoHook: "You've sent forty applications and heard nothing back. Maybe the resume is weak, or maybe the software never read it properly. These skills check both, and this page shows which one fits your problem."
+targetAudience: "job seekers getting no callbacks, career changers, new graduates, people applying through Workday or Greenhouse, career coaches"
+exampleUseCase: "\"Check my resume against this job and tell me if it'll pass ATS\" → A one-line verdict, the critical fixes ranked by how likely each is to cost you an interview, before-and-after rewrites of your three weakest bullets, and a keyword table"
+category: "career-development"
+difficulty: "beginner"
+timeToSetup: "5 minutes"
+author: "community"
+sourceUrl: "https://github.com/TrainWithShubham/skills"
+tags: ["resume", "ats", "applicant-tracking-system", "resume-review", "job-search", "comparison", "claude-skills"]
+createdAt: "2026-12-15"
+---
+
+## What This Does
+
+An applicant tracking system (ATS) converts your resume to plain text and splits it into fields such as title, company and dates. A recruiter then searches and skims those fields. If the conversion goes wrong, a good resume can look empty.
+
+These 10 skills check for that, and most also check what a human reader will think. The **template** combines their checks into one review you can run without installing anything.
+
+To fit a resume to a specific job afterwards, see [Resume Tailoring Skills Compared](/playbooks/resume-tailoring-skills-compared).
+
+---
+
+## Which One Should You Use?
+
+| If you want... | Pick |
+|---|---|
+| A thorough review with a score and before/after rewrites | **resume-review** (TrainWithShubham) |
+| Tough, ranked feedback without a rewrite | **resume-review** (promptmechanic) |
+| Fix why Workday leaves fields blank | **ats-resume-formatting** (msdanyg) |
+| A score from a script, not just the model's opinion | **resume-score** (fix-my-resume) or **resume-evaluator** (cvsmith) |
+| A "send or don't send" decision on a finished PDF | **resume-evaluator** (cvsmith) |
+| To know what an AI screener sees when it reads your GitHub | **resume-radar** (SakethKanchi) |
+| Three separate verdicts: ATS, phone screen, hiring manager | **resume** (agenticexpert) |
+| A quick check and fix in one pass | **ats-resume-checker** (art2url or jirawatp) |
+
+---
+
+## The 10 Skills
+
+| Skill | What's distinctive | Install |
+|---|---|---|
+| resume-review (TrainWithShubham) | Detects your level and market, scores five dimensions, runs a "7 Deadly Sins" check and a 70/30 JD match, and rewrites your top bullets | `npx skills add TrainWithShubham/skills --skill resume-review` |
+| resume-critic (splash0047) | The final gate in a resume pipeline: a ten-dimension scorecard with a truthfulness gate, a positioning check and three recruiter personas | `npx skills add splash0047/resume-generator -g` |
+| resume-review (promptmechanic) | A critical review only: machine parsing, keywords, a skim audit and a truth pass, ranked by impact. It offers a rewrite afterwards | Copy `skills/resume-review` into `~/.claude/skills/` |
+| ats-resume-checker (art2url) | A short check-and-fix: formatting problems, bullets rewritten with numbers, and a keyword match | `npx skills add art2url/career-agent-skills -g` |
+| ats-resume-formatting (msdanyg) | Detailed parse-safe rules for Workday, Greenhouse, Lever and iCIMS: date formats, canonical company names, block structure | Copy the repo into `~/.claude/skills/ats-resume-formatting` |
+| resume-radar (SakethKanchi) | Scores your resume against the published rubric of an open-source AI hiring agent, including how it judges your GitHub repos | Copy the repo into `~/.claude/skills/resume-radar/` |
+| resume-score (kunalrawat425/fix-my-resume) | A Python script scores parsability, headings, numbers, verb variety, active voice, filler and length | `/plugin marketplace add kunalrawat425/fix-my-resume` then `/plugin install resume@fix-my-resume` |
+| resume (agenticexpert) | Grades three decisions (ATS, phone screener, hiring manager), makes the smallest evidence-backed fixes, and writes local HTML and JSON reports | `npx skills add agenticexpert/skills` |
+| resume-evaluator (HaoWen46/cvsmith) | Inspects the actual PDF with scripts (extraction, hidden text, structure), simulates a recruiter skim, and returns READY TO SEND, REVISE or DO NOT SEND | `claude plugin marketplace add HaoWen46/cvsmith` then `claude plugin install cvsmith@cvsmith` |
+| ats-resume-checker (jirawatp) | A three-layer checklist (file extraction, structural parsing, keyword scoring) and a list of things never to do | Install from the author's plugin marketplace, or copy the skill folder |
+
+---
+
+## How They Differ
+
+- **Script versus judgement.** fix-my-resume and cvsmith run code against your file, so their parsing checks are repeatable. The others rely on the model reading your resume, which is quicker but less consistent.
+- **Review versus rewrite.** promptmechanic and cvsmith review first and change nothing. TrainWithShubham and art2url rewrite bullets in the same pass.
+- **Which reader.** Most target keyword-based ATS. resume-radar targets AI screeners that read your GitHub, and agenticexpert separates the machine, the screener and the manager.
+
+---
+
+## Tips & Best Practices
+
+- **Check the plain text yourself.** Copy everything from your PDF into a plain-text editor. If the order is scrambled or text is missing, an ATS will have the same problem.
+- **Fix parsing before wording.** No bullet rewrite helps if your dates and titles don't parse.
+- **Run the check on the exact file you'll upload,** not the source document.
+- **Treat scores as a guide.** Fix the critical items, then stop polishing.
+
+---
+
+## Limitations
+
+- No skill can reproduce a specific employer's ATS settings. Scores are estimates, and figures such as "75% of resumes are rejected by ATS" are widely repeated but not well sourced.
+- Checks that run scripts need Python, and some need `pdftotext` or other PDF tools.
+- Feedback on design and length varies by country and industry. Tell the skill where you're applying.
+
+---
+
+## Safety Notes
+
+We scanned every repository on this page with an automated, static security scanner. A clean scan is never proof of safety, and partial coverage isn't a clean pass.
+
+- **Rated SAFE:** msdanyg/ats-resume-skill, SakethKanchi/resume-radar, jirawatp/resume-career-toolkit.
+- **Rated CAUTION:** TrainWithShubham ("don't lecture" and "no caveats" tone rules in its other skills), promptmechanic (partial coverage), art2url ("rewrite personality", a phrase about bullet tone).
+- **Rated high risk (DO_NOT_INSTALL), but false positives on reading:**
+  - **splash0047/resume-generator:** "Don't apologize" tone rules in its cover-letter and section skills. Partial coverage.
+  - **kunalrawat425/fix-my-resume:** an uninstall script and a piped install line in its README (the README itself recommends cloning and reading the installer instead). Partial coverage.
+  - **agenticexpert/skills:** phrases such as "change your saved data" and "clear conversation" in its memory and task skills. Partial coverage.
+- **Real point to know:** **HaoWen46/cvsmith** pins versions of Pillow and pypdf with published vulnerabilities (mostly crashes or slowdowns on malformed files). Its other flags are test files that deliberately hide "ignore previous instructions" in a resume, which its hidden-text check is built to catch. Update the pinned libraries if you install it. Partial coverage.

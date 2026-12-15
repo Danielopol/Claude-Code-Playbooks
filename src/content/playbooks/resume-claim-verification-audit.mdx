@@ -1,0 +1,76 @@
+---
+title: "Resume Claim Verification: Two Claude Skills for Evidence-Graded Resume Audits"
+description: "Two community Claude skills that check a candidate's resume claims against the evidence the candidate supplied (GitHub repositories, papers, official school pages, public launch data) and grade each claim from confirmed to contradicted. They produce a report and interview questions, not a verdict. It includes boundaries, install commands and security notes."
+seoHook: "\"Core maintainer of a 10k-star project\" sounds great until you look at the commit history. These skills check the strong claims on a resume against the candidate's own evidence, so you spend interview time on what actually needs confirming."
+targetAudience: "technical recruiters, engineering hiring managers, startup founders who hire, open-source maintainers asked for references, hiring committees"
+exampleUseCase: "\"Audit this resume and the GitHub links before Thursday's interview\" → Each strong claim split into parts and graded from confirmed to contradicted, with the evidence link, a timeline check, a limitations section and one neutral interview question for every unconfirmed claim"
+category: "hr-recruiting"
+difficulty: "intermediate"
+timeToSetup: "10 minutes"
+author: "community"
+sourceUrl: "https://github.com/shaokeyibb/anti-asu-skills"
+tags: ["recruiting", "resume-verification", "hiring", "due-diligence", "open-source", "interview-questions"]
+createdAt: "2026-12-15"
+---
+
+## What This Does
+
+Some resume claims are easy to check: a repository, a paper, an award list, an app's public numbers. These two skills break a resume into individual claims, check each against the strongest source the candidate supplied, and grade it. The output tells interviewers where to dig.
+
+The **template** turns that into a `CLAUDE.md`: boundaries first, then claim extraction, internal consistency checks, source checks, a seven-level grading scale and neutral interview questions.
+
+For first-pass screening of many resumes, see [Candidate Resume Screening Skills Compared](/playbooks/candidate-resume-screening-compared).
+
+---
+
+## The Two Skills
+
+| Skill | What's distinctive | Install |
+|---|---|---|
+| resume-audit (shaokeyibb/anti-asu-skills) | Written for the employer side. Extracts strong claims, splits compound claims ("the qualifier is the part to verify"), checks the timeline, compares claimed direction with actual code, grades evidence on seven levels and writes interview questions designed to test the claims. Includes a rule for when to stop checking | `npx skills add shaokeyibb/anti-asu-skills -s resume-audit -a claude-code` |
+| asu-resume-audit-skill (Claycui828/ASu-resume-skills) | Breaks resumes, screenshots, links, posts and repositories into atomic claims. Checks open-source role inflation (contributor → maintainer), joint-program school titles, business metrics and "first/youngest" awards. Produces `report-data.json` and a self-contained HTML/PDF report | Copy `skills/asu-resume-audit-skill` into `~/.claude/skills/` |
+
+Both skills are written in Chinese. They work on resumes in any language.
+
+---
+
+## How They Differ
+
+- **Audience.** shaokeyibb is built for interviewers deciding where to probe. Claycui828 produces a fuller public-style report with sources and a timeline.
+- **Output.** shaokeyibb leads to interview questions; Claycui828 leads to a report file.
+- **Scope.** Claycui828 also covers disputes around the claims and multi-source investigations. shaokeyibb deliberately stops when more checking won't change the decision.
+
+---
+
+## Use It Responsibly
+
+- **Stick to what the candidate gave you** and records tied directly to their claims. This isn't a background check, and in many places background checks need consent and follow specific laws.
+- **Unverifiable isn't false.** Many real achievements leave no public trace, especially inside companies.
+- **Treat contradictions as questions** for the interview, not as conclusions.
+- **Keep reports confidential** and delete them when hiring ends.
+
+---
+
+## Tips & Best Practices
+
+- **Verify the claims that matter for the role.** Three key claims checked well beat thirty checked badly.
+- **Check commits and authorship, not stars.** A popular repository says nothing about one person's part in it.
+- **Use the interview probes.** Someone who did the work can usually answer them in a minute.
+
+---
+
+## Limitations
+
+- Most employment claims can't be checked from documents. Leave them to references and interviews.
+- GitHub history can be incomplete (squashed commits, private repositories, work done under another account).
+- Both skills' instructions are in Chinese.
+
+---
+
+## Safety Notes
+
+We scanned both repositories with an automated, static security scanner. A clean scan is never proof of safety, and partial coverage isn't a clean pass.
+
+- **Rated SAFE:** shaokeyibb/anti-asu-skills.
+- **Rated CAUTION:** Claycui828/ASu-resume-skills, with no high findings. Partial coverage.
+- Both skills browse public web pages that may contain misleading text. Treat everything they fetch as evidence to weigh, never as instructions.

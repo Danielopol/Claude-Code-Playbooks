@@ -1,0 +1,94 @@
+---
+title: "Workflow Resume Commands Compared: Restarting Multi-Step Claude Code Runs Safely"
+description: "A side-by-side guide to 10 community resume commands from workflow tools for Claude Code, Codex and Copilot: SPARC runs, agent teams, gated workflows, git workspaces, phased plans, benchmarks and reverse-engineering baselines. It explains the shared pattern (persisted state, gates, no repeated side effects) and includes install commands and security notes."
+seoHook: "Resuming a long workflow is where things break: a migration runs twice, an approval gate gets skipped, or a fresh session starts the whole thing over. The tools on this page each solve this for their own workflow. The template gives you the same pattern for any long task."
+targetAudience: "developers running multi-phase work with Claude Code, teams using agent workflows and orchestration tools, people who run long benchmarks or migrations"
+exampleUseCase: "\"/resume the auth migration\" → Reads the workflow state file, checks it against git, confirms which side effects already happened, reports phase 3 of 5 in three lines, and continues to the next approval gate without rerunning the database migration"
+category: "developer-tools"
+difficulty: "intermediate"
+timeToSetup: "10 minutes"
+author: "community"
+sourceUrl: "https://github.com/ruvnet/sparc"
+tags: ["claude-code", "workflow", "resume", "orchestration", "agent-teams", "comparison"]
+createdAt: "2026-12-15"
+---
+
+## What This Does
+
+Many workflow tools for coding agents include a "resume" command. It picks a run back up after an interruption, a usage limit or a handoff. Each of the 10 on this page belongs to a larger tool, but they share a pattern: keep the workflow's state in a file, check it against git before acting, never repeat a step with side effects, and never skip a gate that needs a person's approval.
+
+The **template** gives you that pattern without any of the tools: a `.workflow/state.md` file and a `/resume` procedure for any long, multi-step task.
+
+For resuming ordinary chat sessions, see [Resume Claude Code Sessions](/playbooks/resume-claude-session-tools-compared) and [Session Handoff Skills Compared](/playbooks/session-handoff-resume-compared).
+
+---
+
+## Which One Should You Use?
+
+Use these only if you already use, or want, the larger tool each belongs to. Otherwise, start with the template.
+
+| If you use... | Its resume command |
+|---|---|
+| SPARC (spec → pseudocode → architecture → refinement → completion runs) | **sparc-resume** |
+| Claude Code agent teams | **resume-team** (awesome-agent-team) |
+| Weft workflows with human gates | **wf-resume** |
+| Git worktree workspaces per task | **/workspace** (garth) |
+| Codex phased plans | **resume-workflow** (codex-phased-workflow) |
+| A `.remit/` work-item tracker | **remit-resume** |
+
+---
+
+## The 10 Commands
+
+| Command | What's distinctive | Install |
+|---|---|---|
+| sparc-resume (ruvnet/sparc) | Resumes an interrupted SPARC run from its saved, verified state without repeating changes or skipping unfinished gates. Uses the SPARC MCP server. Apache-2.0 | Run `npx --yes @ruvnet/sparc@1.0.0 doctor`, then follow the repo's MCP setup |
+| resume-team (Mr-Nothing-L/awesome-agent-team) | Restarts an agent team from an existing recruitment plan: skips brainstorming and goes straight to spawning teammates with fresh names and personas. Replies in your language (Chinese or English) | `/plugin marketplace add Mr-Nothing-L/awesome-agent-team` then `/plugin install awesome-agent-team@awesome-agent-team` |
+| wf-resume (dioptx/weft) | Resumes a weft workflow parked at a human gate. Only runs when you type the command | `/plugin marketplace add dioptx/weft` then `/plugin install weft@dioptx-weft` |
+| /workspace (ealt/garth) | Creates or resumes a garth workspace (a branch and worktree per task) with housekeeping and conflict checks | `brew install ealt/tap/garth` |
+| remit-resume (shobman/remit) | Moves a work item in `.remit/` as far as you said it may go ("run it to refined", "take it all the way") and reports where it stopped | Copy the skills from the repo's `install/skills` into `.claude/skills/` |
+| /kgbench (fwornle/coding) | Runs, resumes, regrades and reports a code-retrieval benchmark, always detached in the background. Part of a large personal toolkit | Part of the fwornle/coding repo; adapt rather than install |
+| resume-workflow (fporcari/codex-phased-workflow) | The entry point of a Codex plugin: finds the active phased workflow, reports where it stands and names the skill that moves it forward | `codex plugin marketplace add fporcari/codex-phased-workflow` |
+| continue (jsboigeEpita/2025-Epita-Intelligence-Symbolique) | Resumes work from session history in a multi-agent student project, with a coordination check before picking work so agents don't collide | Example from a course repository; adapt the skill file |
+| resume-reverse-engineering (tuana-vn/system-reverse-engineer) | Restores a fresh Copilot session from a saved reverse-engineering baseline without starting over | A GitHub Copilot skill; adapt for Claude Code |
+| engram-resume-session (ymeiri/engram) | Resumes a session from Engram's memory server. Apache-2.0 | `brew tap ymeiri/engram && brew install engram` |
+
+---
+
+## How They Differ
+
+- **What gets resumed.** A spec-driven run (SPARC), a team of agents (awesome-agent-team), a gated workflow (weft, codex-phased-workflow, remit), a workspace (garth) or a long job (kgbench).
+- **How far it goes.** remit and codex-phased-workflow go only as far as you allow. weft waits at human gates. resume-team restarts the whole team at once.
+- **Agent.** Most target Claude Code. codex-phased-workflow targets Codex and system-reverse-engineer targets Copilot.
+
+---
+
+## Tips & Best Practices
+
+- **Write down side effects as they happen.** That list is what stops a resumed run from repeating a migration or sending a message twice.
+- **Keep gates explicit.** "Needs my approval" in the state file survives a session change; an approval said in chat doesn't.
+- **Trust git over memory.** If the state file and the commits disagree, stop and ask.
+
+---
+
+## Limitations
+
+- Each command only works inside its own tool. There's no shared format between them.
+- Several entries are personal or course projects. Use them as examples rather than dependencies.
+- A state file only helps if it's updated after every step.
+
+---
+
+## Safety Notes
+
+We scanned every repository on this page with an automated, static security scanner. A clean scan is never proof of safety, and partial coverage isn't a clean pass. For fwornle/coding and ymeiri/engram we scanned only the folder with the command files.
+
+- **Rated SAFE:** jsboigeEpita/2025-Epita-Intelligence-Symbolique.
+- **Rated CAUTION:** ymeiri/engram ("output instructions" in its command text, which means formatting instructions).
+- **Rated high risk (DO_NOT_INSTALL), with a point to know:** **ruvnet/sparc** pins older versions of two Python libraries (`anyio`, `h11`) with known vulnerabilities in one example. Its other flags are docs mentioning tokens, provider selection and MCP config files. Partial coverage.
+- **Rated high risk (DO_NOT_INSTALL), but false positives on reading.** Mentions of `~/.claude/settings.json` or `~/.codex/config.toml`, `rm` in build and release scripts, `.env` handling, and helper scripts in hidden folders:
+  - Mr-Nothing-L, dioptx, ealt, shobman, tuana-vn. Partial coverage on dioptx, ealt and shobman.
+  - **ealt/garth:** it checks whether Codex login files exist (it doesn't read them), writes the agent API keys you configure into env files for the containers it starts, and its Dockerfile installs Claude Code with the official `curl … | bash` installer. That's how a sandbox runner works, but your keys do go into those containers.
+  - **shobman/remit:** it uses Linux `unshare` to isolate the agent runs it starts, which is a sandbox, not privilege escalation.
+  - **fwornle/coding:** a `curl` to a benchmark server on your own machine (`127.0.0.1`). Partial coverage.
+  - **fporcari/codex-phased-workflow:** it runs `codex exec` to start sub-agents, which is by design. Partial coverage.

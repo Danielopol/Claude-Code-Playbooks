@@ -1,0 +1,102 @@
+---
+title: "Job Application Pipelines for Claude Compared: 14 Resume-to-Tracker Toolkits"
+description: "A side-by-side guide to 14 community toolkits that run a whole job application in Claude Code: fit check, evidence map, tailored resume, independent review, cover letter, PDF or Word export and a tracker. They range from one skill file to multi-agent teams and full apps. It includes install commands and security notes for each."
+seoHook: "Tailoring one resume is easy. Tailoring thirty without inventing a fact, losing track of what you sent, or sounding like a robot needs a process. These toolkits are that process, and this page shows which one fits how you apply."
+targetAudience: "active job seekers sending many applications, career changers, developers who want a repeatable job-hunt setup, career coaches"
+exampleUseCase: "\"Here's the posting for a Platform Engineer at Acme, run the full application\" → A fit check, an evidence map with questions about gaps, a tailored resume reviewed by a second agent, an optional cover letter, a PDF, and a new row in your tracker"
+category: "career-development"
+difficulty: "intermediate"
+timeToSetup: "20 minutes"
+author: "community"
+sourceUrl: "https://github.com/jananthan30/Resume-Builder"
+tags: ["resume", "job-search", "cover-letter", "application-tracker", "multi-agent", "comparison", "claude-skills"]
+createdAt: "2026-12-15"
+---
+
+## What This Does
+
+These toolkits go past a single tailoring skill. Each one runs an application through stages: check the fit, map your evidence, draft, review, write a cover letter, export, and log it. Most of them add a gate between stages and a separate reviewer, so mistakes get caught before an employer sees them.
+
+This page compares 14 of them. The **template** is a stage-by-stage `CLAUDE.md` built from their shared ideas, which you can use without installing any of them.
+
+If you only need to fit one resume to one job, start with [Resume Tailoring Skills Compared](/playbooks/resume-tailoring-skills-compared).
+
+---
+
+## Which One Should You Use?
+
+| If you want... | Pick |
+|---|---|
+| The most complete Claude Code toolkit, with scoring and a tracker | **Resume-Builder** (jananthan30) |
+| A self-hosted web app with a Kanban tracker | **Resume Matcher** (srbhr) |
+| A panel of advisers arguing about your resume | **CV Boutique Agency** (stevesolun) |
+| A one-page PDF with automated quality and truth checks | **resume-autopilot** (domala81) |
+| Draft, review and targeted fixes as separate agents | **resumery** (ledq) |
+| Typeset PDFs from YAML | **chameleon** or **next-role** (both use RenderCV) |
+| Coaching, outreach and contact discovery as well | **ai-job-hunt-toolkit** (dfrysinger) |
+| A simple resume and cover letter from your existing .docx | **resume-cover** (Yodablues) |
+
+---
+
+## The 14 Toolkits
+
+| Toolkit | What's distinctive | Install |
+|---|---|---|
+| Resume-Builder (jananthan30) | A four-role "resume team", a candidate-fit gate, evidence matching that quotes the proof for every requirement, a human-voice audit, DOCX output and a tracker | `/plugin marketplace add jananthan30/Resume-Builder` then `/plugin install resume-builder` |
+| Resume Matcher (srbhr) | A full open-source app (FastAPI and Next.js) for tailoring resumes, with a Kanban application tracker. Its `CLAUDE.md` is for developing the app, not a skill. The most-starred project here | `gh repo clone srbhr/Resume-Matcher`, then follow its README |
+| next-role (tam159) | A career-agent backend whose tailoring skill uses a "hiring recon" report, then writes RenderCV YAML and a PDF, with a log of every change | `gh repo clone tam159/next-role` |
+| chameleon (davidalecrim1) | Tailors a master resume YAML to a posting, saves the job analysis for reuse, and scores the result. Commands for init, tailor, score, cover letter and screening questions | `gh repo clone davidalecrim1/chameleon` |
+| CV Boutique Agency (stevesolun) | A simulated agency: AI veteran, recruiter, founder, operator, devil's advocate and more. Aims for a score of 8.5+ and checks resume length against a live web search | `/plugin marketplace add stevesolun/CV_Boutique_Agency` then `/plugin install boutique-resume-agency@cv-boutique-agency` |
+| resume-autopilot (domala81) | JD in, one-page ATS PDF out. Scripts check quality and block any number that isn't in your source files. Includes a four-beat cover letter skill | `/plugin marketplace add domala81/resume-autopilot` then `/plugin install resume-autopilot@resume-autopilot-marketplace` |
+| resume-cover (Yodablues) | A short skill that reads your existing .docx and writes a tailored resume and cover letter. Part of a job-search toolkit | Clone the repo into `~/.claude/skills/job-search`; needs `python-docx` |
+| apply-pilot (shashikirandevadiga) | An orchestrator plus a resume-creator agent that picks 13 bullets from your bullet library by JD weight, with strict character counts | Clone the repo and follow its README; needs `python-docx` |
+| resumery (ledq) | Separate draft, evaluate and fix agents. The fixer patches only the fields the evaluator flagged instead of regenerating | Clone the repo; LaTeX and poppler are needed for PDFs |
+| job-application-ai-agent (sskghub) | Tailors a resume for every job in a scored list and saves each PDF in its own folder, using the Google Workspace CLI | `gh repo clone sskghub/job-application-ai-agent` |
+| jobhunt-pipeline (IsraelWall) | Builds a CV from one of several base profiles, checks the employer's mission, and runs a blind subagent review before making the PDF | Clone the repo and run its setup |
+| jobpilot (asreerama) | Master resume as JSON plus a small overlay per job. Renders a single-column ATS PDF with LaTeX and auto-fits to one page | `/plugin marketplace add asreerama/jobpilot` then `/plugin install jobpilot@jobpilot` |
+| generate-tailored-resumes (jiangliwen0831) | Builds a private fact profile once, then makes editable Word resumes in Chinese or English from fixed layouts, plus a short greeting message | Clone into `~/.agents/skills/` and install its `requirements.txt` |
+| ai-job-hunt-toolkit (dfrysinger) | A `CLAUDE.md` with agents for coaching, resumes, cover letters, LinkedIn outreach and contact discovery | Ask Claude to copy its `agents/`, `skills/` and `templates/` folders as its README describes |
+
+---
+
+## How They Differ
+
+- **Gates and reviewers.** Resume-Builder, IsraelWall, resumery and CV Boutique Agency all check the draft separately before export. Simpler toolkits trust the first draft.
+- **Where your career lives.** Some read a .docx you already have (Yodablues). Others keep a master file in Markdown, YAML or JSON and generate every resume from it. The second takes longer to set up and is better after a few applications.
+- **Output.** RenderCV (chameleon, next-role), LaTeX (jobpilot, resumery), Word (Resume-Builder, jiangliwen0831) or Google Docs (sskghub). Pick the one whose output you can edit by hand.
+- **Scope.** dfrysinger and Resume Matcher cover the whole search, including tracking and outreach. Most others stop at the application.
+
+---
+
+## Tips & Best Practices
+
+- **Start with the fit check.** Skipping a weak match saves more time than tailoring faster.
+- **Read the review file.** A second agent catches invented numbers and missing must-haves, but only if you look at what it found.
+- **Keep the tracker current.** You'll need it when a recruiter calls about a role you applied for three weeks ago.
+- **Try one toolkit on two real postings** before moving your whole search into it.
+
+---
+
+## Limitations
+
+- Most toolkits need Python and a renderer (LaTeX, Typst, RenderCV, LibreOffice or Word). Setup can take longer than the first application.
+- Several are templates you must customize first. resume-autopilot ships with a sample persona, and IsraelWall's pipeline is a scaffold.
+- Scores (ATS, HR, "8.5 out of 10") are each toolkit's own estimates. No employer computes them.
+- Multi-agent runs use more tokens than a single skill.
+
+---
+
+## Safety Notes
+
+We scanned every repository on this page with an automated, static security scanner. A clean scan is never proof of safety, and partial coverage isn't a clean pass. For Resume Matcher we scanned only its `.claude` folder; for next-role, only the tailoring skill folder.
+
+- **Rated SAFE:** next-role (skill folder), Yodablues, apply-pilot.
+- **Rated CAUTION:** chameleon, CV Boutique Agency (partial coverage), resume-autopilot (a cleanup `rm -f` of a temporary file; partial coverage).
+- **Rated high risk (DO_NOT_INSTALL). What we found on reading:**
+  - **Resume-Builder (jananthan30): read this before installing.** By default its scorer **sends your resume text and the job description to the author's hosted service** (resume-scorer.fly.dev). It switches to local scoring after five free cloud scores or if you change the `SCORER_CLOUD_URL` setting. The README documents this. Its job-discovery and extraction scripts send your API keys only to the services they belong to (Adzuna, RapidAPI, Anthropic). Partial coverage.
+  - **job-application-ai-agent (sskghub):** sends job data to OpenRouter for scoring and tailoring, uses Apify for scraping, and posts notifications to **your own** Telegram bot, all with keys you supply. It also installs a Claude Code `PreToolUse` hook; we read it, and it only checks tailored resumes for missing sections before they're saved. Partial coverage.
+  - **resumery (ledq):** includes a `.claude/hooks/check.sh` quality gate that renders and measures your resume after each write. We read it: it runs local scripts only. Its `rm` commands delete its own temporary build files.
+  - **jobpilot (asreerama):** sends search queries to Firecrawl with your key to find employers' own job pages. Its watchdog scripts delete old snapshots.
+  - **IsraelWall, dfrysinger:** `.env` and credential mentions in setup docs and example files. dfrysinger's setup assistant suggests installing Deno with a piped install script; run that yourself only if you need it. Partial coverage.
+  - **generate-tailored-resumes (jiangliwen0831):** a bundled font file the scanner couldn't inspect. Partial coverage.
+  - **Resume Matcher (srbhr), `.claude` folder:** a `.env` mention and a "show prompts" phrase in its developer skill.

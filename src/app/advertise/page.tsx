@@ -14,13 +14,13 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: 'Advertise | Claude Code Playbooks',
-  description: 'Put your tool in front of professionals who use Claude to get real work done. Tool listings, category and site-wide sponsorships and sponsored articles — clearly labeled, reviewed for fit.',
+  description: 'Put your tool in front of professionals who use Claude to get real work done. Tool listings, category and site-wide sponsorships, sponsored articles and sponsored links — clearly labeled, reviewed for fit.',
   alternates: {
     canonical: '/advertise',
   },
   openGraph: {
     title: 'Advertise | Claude Code Playbooks',
-    description: 'Tool listings, category and site-wide sponsorships and sponsored articles on Claude Code Playbooks.',
+    description: 'Tool listings, category and site-wide sponsorships, sponsored articles and sponsored links on Claude Code Playbooks.',
     url: 'https://www.claudecodehq.com/advertise',
     type: 'website',
     images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Advertise | Claude Code Playbooks',
-    description: 'Tool listings, category and site-wide sponsorships and sponsored articles on Claude Code Playbooks.',
+    description: 'Tool listings, category and site-wide sponsorships, sponsored articles and sponsored links on Claude Code Playbooks.',
     images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
@@ -154,6 +154,19 @@ function getPlacements(pageviews: string, cardPageShare: number): {
         'Publish date agreed before you pay; full refund if we decide not to publish',
       ],
     },
+    {
+      name: 'Sponsored Link',
+      price: '$150',
+      term: 'one-time · 12 months, prepaid',
+      blurb: 'One labeled mention of your product inside one of our existing blog guides.',
+      includes: [
+        'One short sentence marked Sponsored, with a rel="sponsored" link',
+        'Our own blog guides only, never playbooks',
+        'We write the sentence and approve both the product and the page',
+        'At most one paid link per guide',
+        'No promised ranking or SEO value',
+      ],
+    },
   ];
 }
 
@@ -166,8 +179,8 @@ const STEPS = [
 
 const RULES = [
   'Every paid placement is labeled Sponsored.',
-  'Sponsored links carry rel="sponsored". We don’t sell dofollow links or link insertions.',
-  'We keep editorial control of sponsored articles and can turn down any topic or draft. We don’t add paid mentions to existing playbooks or guides.',
+  'Sponsored links carry rel="sponsored". We don’t sell dofollow or unlabeled links.',
+  'We keep editorial control of sponsored articles and links and can turn down any product, page or draft. Paid mentions can go in our own blog guides, marked Sponsored, never in playbooks.',
   'Payment never changes which playbooks we publish, how we describe them, or where they rank on the site.',
   'We review every application and turn down tools that aren’t a fit for our readers. You only pay after approval.',
   'Sponsor copy can’t claim or imply endorsement by Anthropic. This site is independent and not affiliated with Anthropic.',
@@ -295,7 +308,7 @@ export default async function AdvertisePage() {
           {placements.map((p) => (
             <div
               key={p.name}
-              className={`flex flex-col p-5 rounded-lg border bg-[#161b22] ${
+              className={`flex flex-col p-5 rounded-lg border bg-[#161b22] md:last:odd:col-span-2 ${
                 p.featured ? 'border-[#22d3ee]/60' : 'border-[#30363d]'
               }`}
             >

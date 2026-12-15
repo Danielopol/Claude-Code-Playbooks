@@ -18,6 +18,7 @@ const PLACEMENTS: Record<string, string> = {
   category: 'Category Sponsor',
   'site-wide': 'Site-wide Sponsor',
   'sponsored-article': 'Sponsored Article',
+  'sponsored-link': 'Sponsored Link',
   'not-sure': 'Not sure yet',
 };
 

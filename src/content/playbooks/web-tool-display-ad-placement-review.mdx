@@ -1,0 +1,108 @@
+---
+title: "Can Your Web Tool Fit a Display Ad? A Read-Only Placement Review"
+description: "A read-only review for owners of calculators, converters and data pages who are thinking about adding one display ad. Claude checks whether the ad script can run, whether it's already loaded, whether there's a spot that doesn't get between visitors and their answer, and whether ads.txt is served from the right address."
+seoHook: "An ad in the wrong place can push down the answer your visitors came for, or invite accidental clicks that put your ad account at risk. This review finds layout, duplicate-script and ads.txt problems before you touch any code."
+targetAudience: "owners of online calculators and converters, indie developers with free web tools, publishers of public data pages, bloggers with interactive pages, small teams considering their first display ad"
+exampleUseCase: "\"Review /paint. Can we add one display ad?\" → BLOCKED, with evidence: the ad script already loads twice, the proposed spot sits between the Calculate button and the answer, and ads.txt is published at /app/ads.txt instead of the domain root"
+category: "developer-tools"
+difficulty: "intermediate"
+timeToSetup: "10 minutes"
+author: "Rocket Sloth"
+sourceUrl: "https://rocketsloth.ai/"
+sourceNofollow: true
+tags: ["display-ads", "ads-txt", "adsense", "website-monetization", "content-security-policy", "read-only-review"]
+createdAt: "2026-12-19"
+---
+
+> **Disclosure:** this workflow was submitted by Rocket Sloth, a website monetization service that places ads on sites. We edited it so that it works with any ad network. You don't need an account with them, and we haven't tested their service.
+
+## What This Does
+
+Claude reviews one page and one proposed ad spot, using only the files you give it. It runs five checks and returns **PASS** or **BLOCKED**, with a file line or quote as evidence for each:
+
+1. Can an external ad script run on this page?
+2. Is the same script already loaded somewhere?
+3. Is there a spot that doesn't interfere with the tool?
+4. Is `ads.txt` served from the root of your domain?
+5. Which seller lines are missing from it?
+
+It doesn't edit your site. A PASS means the plan is ready for you to check the layout, not that the ad will earn money or be approved.
+
+---
+
+## Quick Start
+
+### Step 1: Make a review folder
+
+Create an empty folder outside your project, such as `ad-review/`. Click **Download** above and save the template there as `CLAUDE.md`. This keeps your project's own instructions separate.
+
+### Step 2: Copy in the evidence
+
+Add copies of the page, the shared layout, the relevant CSS, your hosting or redirect rules, your current `ads.txt` and the seller lines the network gave you. Remove anything private first. Note anything you don't know.
+
+### Step 3: Start a read-only session
+
+From that folder, run:
+
+```
+claude --tools "Read" --strict-mcp-config
+```
+
+This leaves Claude with only its file-reading tool and skips your connected MCP servers.
+
+### Step 4: Ask for the review
+
+```
+Review /paint. The proposed script is https://ads.example/load.js.
+Can we add one display ad? Show the evidence for each check.
+```
+
+---
+
+## Example: The Same Page, Two Results
+
+These are made-up examples that show how the rules apply.
+
+| | PASS | BLOCKED |
+|---|---|---|
+| **Ad spot** | After the calculator and a "How we round" section, in its own labeled area with space reserved | Inside the form, right after the answer |
+| **Existing scripts** | None in the page, layout or tag manager | `load.js` and `load.js?v=2`, which are the same script |
+| **ads.txt** | Served at `/ads.txt` | Served only at `/app/ads.txt` |
+| **Missing seller lines** | One of the two proposed lines | Unknown, because there's no confirmed root file |
+| **Next step** | Check the narrow layout with the longest possible answer | Find out who controls the root of the domain |
+
+---
+
+## Tips & Best Practices
+
+- **Include the shared layout.** A page can look ad-free and still inherit a script from the site-wide head.
+- **Check your tag manager.** It can add a script that appears nowhere in your code.
+- **Open `/ads.txt` in a browser.** Copy what is live, not the file in your project.
+- **Use the label your network allows.** Google AdSense accepts only "Advertisements" or "Sponsored Links".
+- **Test with the longest answer** on a phone-sized screen. That's where an ad is most likely to crowd the result.
+
+---
+
+## Limitations
+
+- It reads files and doesn't see the live page. It can't confirm how the ad behaves, how it affects page speed, or whether the network will approve you.
+- It doesn't cover privacy consent, such as cookie banners, or rules for sites aimed at children.
+- It covers one page and one ad at a time, and not automatic formats such as anchor or full-screen ads, which can appear without a spot of their own.
+- It stops if your site has games. Those need your ad network's own guidance, because play buttons and game windows near ads can lead to accidental clicks.
+
+---
+
+## Troubleshooting
+
+- **Blocked because of an unknown script source:** export your tag manager's tag list and add it to the folder.
+- **Blocked on ads.txt:** some hosts and website builders manage this file themselves. Copy the live version and their routing notes.
+- **One copy of the script was found:** don't add another. Check whether the existing one can serve the new spot.
+
+---
+
+## Safety Notes
+
+- **Remove secrets before you copy files in.** Hosting settings and tag manager exports can contain keys.
+- **Don't loosen your Content Security Policy just to fit an ad** without understanding what else it would let in.
+- **Ad scripts run third-party code on your page.** Check the network's privacy terms before you install one.
+- **Be careful with setup files that tell an AI agent to sign you up.** Some ad services publish them. Review each step, and make account and payment decisions yourself.

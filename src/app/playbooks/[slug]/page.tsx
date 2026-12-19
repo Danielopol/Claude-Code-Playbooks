@@ -273,7 +273,7 @@ export default async function PlaybookPage({ params }: PlaybookPageProps) {
               <a
                 href={playbook.sourceUrl}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel={playbook.sourceNofollow ? 'nofollow noopener noreferrer' : 'noopener noreferrer'}
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#161b22] border border-[#30363d] hover:border-[#22d3ee] hover:text-[#22d3ee] transition-colors"
               >
                 <ExternalLink className="h-3.5 w-3.5" />

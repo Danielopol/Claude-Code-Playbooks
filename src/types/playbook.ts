@@ -48,6 +48,7 @@ export interface Playbook {
   timeToSetup: string;
   author: string;
   sourceUrl?: string;
+  sourceNofollow?: boolean;
   tags: string[];
   createdAt: string;
   updatedAt?: string;
@@ -69,6 +70,11 @@ export interface PlaybookFrontmatter {
   timeToSetup: string;
   author: string;
   sourceUrl?: string;
+  /**
+   * Add rel="nofollow" to the Source link. Set it when a vendor submitted the
+   * playbook and sourceUrl points to their own product page.
+   */
+  sourceNofollow?: boolean;
   tags: string[];
   createdAt: string;
   updatedAt?: string;

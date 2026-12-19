@@ -1,0 +1,101 @@
+---
+title: "Coordinator Handoff: Plan Once, Let Claude Code Implement and Codex Review"
+description: "A workflow for running two coding agents on one goal. Claude Code splits the work into self-contained packets, waits for your approval, implements independent packets in parallel worktrees, and has Codex review each diff separately. One checklist tracks every packet, and nothing is done until its acceptance checks pass."
+seoHook: "Running Claude Code and Codex side by side often turns you into the messenger: copying briefs, pasting diffs, and remembering which terminal was doing what. This playbook gives one session the coordinator's job, so you state the goal once and step in only for decisions."
+targetAudience: "developers who use both Claude Code and Codex, tech leads delegating multi-part changes, solo founders running several coding agents, teams that want an independent review of AI-written code"
+exampleUseCase: "\"Add rate limiting to our public API without changing response formats\" → A three-packet plan to approve, two packets built in parallel worktrees, a separate Codex review of each diff, one disputed finding brought to you with both positions, and a final report with the real test results"
+category: "developer-tools"
+difficulty: "advanced"
+timeToSetup: "15 minutes"
+author: "Tutuo, Inc."
+sourceUrl: "https://www.tutuo.ai/en/octuo/"
+sourceNofollow: true
+tags: ["claude-code", "codex", "multi-agent", "orchestration", "code-review", "git-worktrees", "approval-gates"]
+createdAt: "2026-12-19"
+---
+
+> **Disclosure:** this workflow was submitted by Tutuo, Inc., which makes Octuo, a paid app for coordinating coding agents. We rewrote it so that it works with Claude Code and Codex alone. You don't need Octuo to use it, and we haven't tested the app.
+
+## What This Does
+
+One Claude Code session acts as coordinator. It turns your goal into packets that another agent can finish without seeing the conversation, and it keeps them in a `PACKETS.md` checklist. Claude Code implements each packet and Codex reviews the diff without hearing the implementer's reasoning. The coordinator then settles disagreements and runs the final checks.
+
+You're asked for input at two kinds of gate: once to approve the plan, and again before anything hard to reverse, such as a deploy, a deletion or a merge to the main branch.
+
+---
+
+## Quick Start
+
+### Step 1: Check your tools
+
+You need a git repository, Claude Code, and the Codex CLI signed in under your own account. Run `codex --version` to confirm Codex is available.
+
+### Step 2: Add the template
+
+Click **Download** above and save the file as `CLAUDE.md` in your project's root. If you already have one, save the template as `COORDINATOR.md` instead and start with "Follow COORDINATOR.md".
+
+### Step 3: Give it one brief
+
+```
+Goal: add rate limiting to the public API.
+Constraints: no new paid services, response formats stay the same.
+Done when: npm test passes, and a burst of 200 requests gets 429s after the limit.
+Off limits: the billing module.
+Plan first.
+```
+
+### Step 4: Approve the packets
+
+Read the packet table before you approve it. Check that each packet has a check that could fail, and that parallel packets don't share files.
+
+---
+
+## How the Work Is Divided
+
+| Role | Who | Job |
+|---|---|---|
+| Coordinator | Your main Claude Code session | Plans, tracks, reconciles, runs the final checks |
+| Implementer | Claude Code subagent or second session | Builds one packet in its own worktree |
+| Reviewer | Codex | Reads the diff independently and doesn't edit |
+| Decision-maker | You | Approves the plan and anything hard to reverse |
+
+---
+
+## Tips & Best Practices
+
+- **Start with two packets.** Add more once you trust how the work is being split.
+- **Keep the reviewer independent.** Give Codex the requirements and the diff, not the implementer's explanation.
+- **Ask for evidence when the agents disagree.** A failing test settles an argument faster than another round of opinions.
+- **Test the combined result.** Packets that pass on their own can still break each other.
+- **Skip this for small jobs.** For a one-file fix, a single session is faster and cheaper.
+
+---
+
+## Limitations
+
+- Two agents use more tokens than one. Claude Code and Codex are billed separately by their providers.
+- A second model catches different mistakes, but both can miss the same bug. Read important diffs yourself.
+- Codex's read-only sandbox can block tests that write files, so the coordinator runs the acceptance checks itself.
+- Codex commands change between versions. If `codex review` fails, check `codex --help`.
+
+---
+
+## Doing This in Octuo (Optional)
+
+Octuo is the submitter's own app. The company says it carries one brief across Claude Code, Codex and other coding tools under your own accounts, keeps the checklist on a shared board called Canvas, and lets you answer decisions from your phone.
+
+According to its website on December 19, 2026:
+
+- It runs on macOS 15 or later, iPhone and iPad, Android (US) and in the browser.
+- Plans start at $20 a month. New accounts get up to 1,000 trial credits with no card, but email-only web sign-ups start with 150.
+- Claude Code and Codex charges are separate.
+
+Octuo isn't affiliated with Anthropic or OpenAI.
+
+---
+
+## Safety Notes
+
+- **Your code goes to two providers.** Claude Code sends it to Anthropic and Codex sends it to OpenAI. A coordination app such as Octuo adds another company. Check your employer's or client's rules first.
+- **Keep secrets out of packets.** They're plain text, and several agents read them.
+- **Gates in a `CLAUDE.md` are instructions, not locks.** For real protection, use branch protection, limited credentials and each tool's own permission settings.

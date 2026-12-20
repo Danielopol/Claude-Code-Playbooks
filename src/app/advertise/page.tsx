@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { unstable_cache } from 'next/cache';
 import Link from 'next/link';
 import { Megaphone, Check, ShieldCheck, AlertTriangle } from 'lucide-react';
 import { AdvertiseForm } from '@/components/AdvertiseForm';
@@ -70,6 +71,14 @@ const AUDIENCE = {
     { name: 'Health & wellness', share: 4 },
   ],
 };
+
+/*
+ * Awaiting this during a render lowers that render's revalidate time from an
+ * hour to a minute; the cached value itself is unused. The deploy build has no
+ * PostHog key, so every deploy prerenders the fallback numbers, and without
+ * this they would stay up for an hour.
+ */
+const retrySoon = unstable_cache(async () => true, ['advertise-fallback-retry'], { revalidate: 60 });
 
 const linkClass = 'text-[#22d3ee] hover:underline';
 
@@ -206,6 +215,7 @@ export default async function AdvertisePage() {
 
   // Falls back to the last hand-checked numbers if the API is unreachable.
   const live = await getLiveAudience();
+  if (!live) await retrySoon();
 
   const stats = [
     { value: live ? compact(live.visitors) : FALLBACK_AUDIENCE.visitors, label: 'monthly visitors' },

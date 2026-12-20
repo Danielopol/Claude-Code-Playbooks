@@ -24,7 +24,7 @@ const RULES: [RegExp, string, TopicId][] = [
   [/accountants|tax-season|invoice-processing/, 'accountants', 'finance'],
   [/personal-finance/, 'your personal finances', 'finance'],
   [/consultants/, 'consultants', 'consulting-strategy'],
-  [/job-seekers|resume-cv/, 'job seekers', 'career-hr'],
+  [/job-seekers|resume-cv|cover-letters/, 'job seekers', 'career-hr'],
   [/recruiters|-hr$/, 'HR and recruiting', 'career-hr'],
   [/adhd/, 'people with ADHD', 'health-wellness'],
   [/health-fitness/, 'health and fitness', 'health-wellness'],

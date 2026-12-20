@@ -10,6 +10,21 @@ import { BlogPost } from '@/types/blog';
  */
 export const internalBlogPosts: BlogPost[] = [
   {
+    id: 'do-ai-cover-letters-work-research',
+    slug: 'do-ai-cover-letters-work-research',
+    title: 'Do AI Cover Letters Actually Get You Hired? What the Experiments Found',
+    description: 'Three studies tested AI cover letters with real recruiters and real job applications. The letters got better, but interviews barely moved. Here is why, which part of the letter still matters, and how to use AI without wasting it.',
+    category: 'guide',
+    difficulty: 'basic',
+    readingTime: '9 min read',
+    featured: true,
+    thumbnailType: 'default',
+    thumbnailTitle: 'AI Cover Letters',
+    tags: ['ai cover letter', 'do ai cover letters work', 'chatgpt cover letter', 'ai job application', 'cover letter research', 'claude cover letter', 'job search ai'],
+    createdAt: '2026-12-20',
+    author: 'Claude Code Playbooks',
+  },
+  {
     id: 'i-have-adhd-skill-claude-ai-adhd-guide',
     slug: 'i-have-adhd-skill-claude-ai-adhd-guide',
     title: 'The I Have ADHD Skill and 19 More: What AI Can (and Can’t) Do for ADHD in 2026',

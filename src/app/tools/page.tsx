@@ -52,8 +52,9 @@ export default function ToolsPage() {
         Tools that work alongside Claude, listed by the people who make them.
       </p>
       <p className="text-sm text-muted-foreground/80 mb-8 max-w-3xl">
-        Every listing here is paid and labeled Sponsored. We review each one for fit before it goes
-        live, but a listing is not an editorial recommendation. Building something for our readers?{' '}
+        Every listing here is labeled Sponsored. Listings are paid, except for our own products, which
+        say so. We review each one for fit before it goes live, but a listing is not an editorial
+        recommendation. Building something for our readers?{' '}
         <Link href="/advertise" className={linkClass}>List your tool</Link>.
       </p>
 

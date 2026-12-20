@@ -30,4 +30,22 @@ import type { Sponsor } from '@/types/sponsor';
  *     category: { start: '2026-09-15', end: '2026-12-14', topics: ['academic-research'] },
  *   },
  */
-export const sponsors: Sponsor[] = [];
+export const sponsors: Sponsor[] = [
+  {
+    // Our own product, placed free of charge. Nobody paid for it, so leave it
+    // out of sponsor revenue and keep the ownership line in both texts. While
+    // siteWide runs, it also covers the career-hr pages; the category dates
+    // keep the card there if the site-wide placement ends first.
+    slug: 'resume-skills',
+    name: 'Resume Skills',
+    tagline: 'Free ATS resume checker and job fit check, from the team behind this site.',
+    description:
+      'See what hiring software reads in your resume or CV, then check it against a real job ad and get a straight answer on whether to apply. Resume Skills is made by the team behind this site.',
+    url: 'https://resume-skills.com/',
+    logo: '/sponsors/resume-skills.png',
+    topics: ['career-hr'],
+    pricing: 'Free ATS check · first job check free',
+    siteWide: { start: '2026-12-19', end: '2027-12-31' },
+    category: { start: '2026-12-19', end: '2027-12-31', topics: ['career-hr'] },
+  },
+];

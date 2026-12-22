@@ -1,0 +1,93 @@
+---
+title: "Outdated Advice Check: Find the Tactics in Your Plan That No Longer Work"
+description: "Claude pulls the tactics, limits and benchmarks out of a plan, post, page or email, looks each one up in a dated source, and marks it Still true, Changed, Disputed or Not proven. It then saves a corrected copy where only the outdated lines are rewritten."
+seoHook: "Marketing advice goes out of date fast, and an AI model repeats whatever it learned in training. Before you send the campaign or pay for the plan, find out which of its rules have changed, with a dated source for each."
+targetAudience: "founders, marketers, freelancers, consultants, growth and sales teams about to send, publish or pay for something"
+exampleUseCase: "\"Check cold-email-plan.md for outdated advice\" → A table of nine claims, each with a verdict and a dated source, plus cold-email-plan-checked.md with only the outdated lines rewritten and a short list of what's still yours to decide"
+category: "marketing-content"
+difficulty: "beginner"
+timeToSetup: "5 minutes"
+author: "Tenured"
+sourceUrl: "https://asktenured.com/"
+sourceNofollow: true
+tags: ["fact-checking", "marketing", "cold-email", "web-research", "mcp", "outdated-advice"]
+createdAt: "2026-12-22"
+---
+
+> **Disclosure:** this workflow was submitted by the maker of Tenured, an MCP server of dated lessons from working specialists. It works without Tenured, using web search, and we haven't tested Tenured itself.
+
+## What This Does
+
+Claude reads your draft and lists the claims it depends on: tactics, rules, limits and benchmarks. It looks each one up, notes the date of the evidence, and gives you:
+
+- **A table** with each claim, a verdict (Still true, Changed, Disputed or Not proven) and a dated source.
+- **A corrected copy,** saved beside your draft as `<name>-checked.md`. Only the lines marked Changed are rewritten.
+- **A short list** of what you still need to decide or test.
+
+---
+
+## Quick Start
+
+### Step 1: Make a folder
+
+Click **Download** above and save the template as `CLAUDE.md` in a new folder.
+
+### Step 2: Add your draft
+
+Put the plan, post, page or email in the same folder, for example `cold-email-plan.md`.
+
+### Step 3: Optional, connect a dated source
+
+Tenured offers a free MCP server. If you want Claude to check it before searching the web, connect it in Claude Code:
+
+```
+claude mcp add --transport http tenured https://asktenured.com/mcp
+```
+
+Then type `/mcp` in Claude Code to sign in. Without it, Claude uses web search and follows the same steps.
+
+### Step 4: Ask for the check
+
+```
+Check cold-email-plan.md for outdated advice.
+```
+
+---
+
+## Example
+
+The submitter reported this run on a made-up, six-line cold email plan for selling scheduling software to dental clinics, with Tenured connected. Claude checked nine claims: one was still true, five had changed, one was disputed and two weren't proven. These were three of the rewrites:
+
+| In the draft | In the corrected copy |
+| --- | --- |
+| Send 150 emails a day from one new inbox, starting in week one. | Warm up the new inbox for two weeks, then send 5 cold emails a day. Add one a day up to 15, counting follow-ups. |
+| Track opens and drop any subject line under a 40% open rate. | Turn open tracking off and compare subject lines by interested replies per email sent. |
+| Follow up eight times over three weeks. Start each one with "Just bumping this up." | Follow up once, about three days later. Give a new reason to reply, such as a result from a similar clinic. |
+
+The run also pointed out that the lower sending limit put the plan's goal of 15 demos at risk. According to the submitter, a run on the same draft using web search alone marked four claims as changed. We haven't re-run either. Your results depend on your draft and on what's been published since.
+
+---
+
+## Tips & Best Practices
+
+- **Give it specific tactics.** "Send 150 emails a day" can be checked. "Be authentic" can't.
+- **Ask about one verdict in detail,** for example "Show me the source for claim 3."
+- **Run it again before you reuse an old plan.**
+- **Treat "Not proven" as something to test,** not as wrong.
+
+---
+
+## Limitations
+
+- It checks advice, not your numbers or your strategy.
+- A dated source can still be wrong for your market. Read it before you make an expensive change.
+- It needs web search or a connected source. Without either, most verdicts will be "Not proven".
+- It checks at most 10 claims per run and says how many it left out.
+
+---
+
+## Safety Notes
+
+- **Your draft's claims are sent to search engines,** and to Tenured if it's connected. Remove client names or confidential figures first.
+- **Web pages can contain misleading text.** The template tells Claude to treat what it reads as evidence, not instructions, but check the sources behind any change you act on.
+- **Your original is never overwritten.** The corrected version is a separate file.

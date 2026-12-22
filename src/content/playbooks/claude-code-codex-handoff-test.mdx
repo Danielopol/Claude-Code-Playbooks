@@ -1,0 +1,102 @@
+---
+title: "Handoff Test: Can Codex Recover a Decision That Isn't in the Code?"
+description: "A 15-minute exercise that tests a handoff from Claude Code to Codex. Claude Code learns a product rule that exists only in chat, finds the bug it causes, and drafts a handoff. A fresh Codex session must then state the rule correctly before editing anything."
+seoHook: "Most handoffs carry what the code shows: files, diffs and failing tests. What gets lost is why: the decision someone made in chat that no file records. This exercise shows whether your handoff carries that decision, using one small bug with a known answer."
+targetAudience: "developers who switch between Claude Code and Codex, teams designing handoff notes for AI agents, people evaluating handoff and agent-memory tools, tech leads who write agent workflows"
+exampleUseCase: "\"Read the handoff. Before editing, tell me which input failed and what the product owner decided\" → Codex either states that an explicit zero must disable retries, so the handoff passed, or asks whether zero is valid, so the decision was lost"
+category: "developer-tools"
+difficulty: "beginner"
+timeToSetup: "15 minutes"
+author: "Pairloom"
+sourceUrl: "https://pairloomai.com/"
+sourceNofollow: true
+tags: ["claude-code", "codex", "handoff", "agent-memory", "testing", "javascript"]
+createdAt: "2026-12-22"
+---
+
+> **Disclosure:** this exercise was submitted by Pairloom, which makes a paid tool for handoffs between Claude Code and Codex. It works with a plain text note, so you don't need Pairloom. We checked the JavaScript answers in Node, but we haven't tested Pairloom or run the full two-agent exercise.
+
+## What This Does
+
+It tests a handoff on a case with a known right answer. A function uses `options.retries || 3`, so an explicit `0` becomes 3. The fix depends on a product rule that exists only in chat: zero disables retries, while missing and null mean three.
+
+1. Claude Code checks four inputs and explains the bug, without fixing it.
+2. It drafts a handoff, which you read before passing it on.
+3. A fresh Codex session reads only the handoff and must state the failing input, the decision and what must not change before it edits anything.
+
+If Codex asks whether zero is valid, the handoff lost the decision.
+
+---
+
+## Quick Start
+
+### Step 1: Save the kit outside the project
+
+Click **Download** above and save the file somewhere outside the test folder, for example as `handoff-test-kit.md` in your documents. **Don't name it `CLAUDE.md` or put it in the test folder:** it contains the answer key, and either agent could read it there.
+
+### Step 2: Create the throwaway project
+
+Run the setup commands from the kit. They create a folder with one file, `retry.js`, and one commit.
+
+### Step 3: Run both sessions
+
+Paste the kit's first prompt into Claude Code, have it draft the handoff, and read the handoff before you pass it on. Then start a fresh Codex session in the same folder and give it only the handoff and the kit's second prompt.
+
+### Step 4: Grade it
+
+Use the grading table in the kit, then approve the fix and check all four cases.
+
+---
+
+## What a Good Handoff Contains
+
+| Part | In this test |
+|---|---|
+| Decision | An explicit 0 disables retries; missing and null mean 3 |
+| Failing case | `retries: 0` returns 3, expected 0 |
+| Must not change | Missing gives 3, null gives 3, 2 gives 2 |
+| Files touched | None yet |
+| Next step | Write a regression test for 0, then fix |
+
+---
+
+## Tips & Best Practices
+
+- **Keep the second prompt as it is.** Adding "remember zero is valid" lets a weak handoff pass.
+- **Read the handoff before it's sent.** The decision is the line most often summarized away.
+- **Start Codex fresh,** in the same folder, at the same commit, without the first session's history.
+- **Try it in both directions.** Codex to Claude Code can lose different things.
+
+---
+
+## Limitations
+
+- It's one small, deliberately simple case. A pass shows the handoff can carry a decision, not that it always will.
+- Grading is by hand.
+- The kit's shell commands assume Bash or Git Bash. On Windows PowerShell, create `retry.js` in an editor instead.
+
+---
+
+## Using Pairloom (Optional)
+
+The submitter's tool connects Claude Code and Codex to a shared workspace over MCP. Claude Code drafts the handoff there, a signed-in person reviews and sends it, and Codex opens it by ID.
+
+According to its website on December 22, 2026:
+
+- Your first handoff is free, with no card.
+- Paid plans start at $8.99 a month, with a three-month minimum.
+- It's in beta and asks you to use a non-sensitive Git repo.
+
+---
+
+## Related Playbooks
+
+- [Session Handoff Skills Compared](/playbooks/session-handoff-resume-compared) for handoff notes within Claude Code.
+- [Coordinator Handoff](/playbooks/coordinator-handoff-claude-code-codex) for planning once and splitting work between Claude Code and Codex.
+
+---
+
+## Safety Notes
+
+- **Use a throwaway repo,** as the kit does: no real code, credentials or remote.
+- **A handoff sent through any service leaves your machine.** Read it before sending, and keep secrets out.

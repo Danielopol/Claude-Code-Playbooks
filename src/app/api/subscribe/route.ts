@@ -8,6 +8,12 @@ const getResend = () => new Resend(process.env.RESEND_API_KEY);
 const AUDIENCE_ID = process.env.RESEND_AUDIENCE_ID;
 const NOTIFY_EMAIL = process.env.SUBSCRIBE_NOTIFY_EMAIL || 'valentin.marin83@gmail.com';
 
+// Sends from the verified domain. This was onboarding@resend.dev while
+// claudecodehq.com was unverified; that shared sandbox address only reaches the
+// account owner, so leaving it here would silently cap the fallback path.
+const NOTIFY_FROM =
+  process.env.SUBSCRIBE_NOTIFY_FROM || 'Claude Code Playbooks <playbooks@claudecodehq.com>';
+
 // Deliberately permissive but real: catches typos and empty submissions
 // without rejecting valid unusual addresses.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -71,7 +77,7 @@ export async function POST(request: NextRequest) {
     // the owner so a subscriber is never lost to a misconfiguration.
     if (!stored) {
       const { error } = await getResend().emails.send({
-        from: 'Claude Code Playbooks <onboarding@resend.dev>',
+        from: NOTIFY_FROM,
         to: [NOTIFY_EMAIL],
         subject: `New subscriber: ${normalized}`,
         html: `

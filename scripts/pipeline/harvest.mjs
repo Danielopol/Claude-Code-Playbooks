@@ -23,9 +23,10 @@
  *   node scripts/pipeline/harvest.mjs --all-licenses   # ignore license gate
  *   node scripts/pipeline/harvest.mjs --limit 50       # smoke test
  */
+import fs from 'fs';
 import matter from 'gray-matter';
 import { repoTree, rawFile, mapLimit, api, checkToken, stats } from './lib/github.mjs';
-import { JsonlStore, Checkpoint, readJsonl, progress, endProgress } from './lib/store.mjs';
+import { JsonlStore, Checkpoint, readJsonl, progress, endProgress, dataPath } from './lib/store.mjs';
 import {
   classifyPath,
   isExcluded,
@@ -45,6 +46,12 @@ const opt = (n, d) => {
 const ALL_LICENSES = flag('all-licenses');
 const LIMIT = Number(opt('limit', '0'));
 const FILE_CONCURRENCY = Number(opt('concurrency', '12'));
+// Process at most this many repos, then exit cleanly, even if work remains.
+// Bounds a single process's memory footprint on a multi-hour unattended run
+// regardless of root cause — see run-harvest.mjs, which relaunches until a
+// run reports the queue is actually empty. 0 = unbounded (single-shot runs,
+// smoke tests).
+const BATCH = Number(opt('batch', '0'));
 
 /** Skip anything too small to be a real instruction set, or absurdly large. */
 const MIN_BYTES = 200;
@@ -52,7 +59,12 @@ const MAX_BYTES = 400_000;
 /** Guard against a single repo dominating the corpus with generated files. */
 const MAX_FILES_PER_REPO = 800;
 
-const corpus = new JsonlStore('corpus.jsonl', (r) => `${r.repo}@${r.path}`);
+// resumeScan: false — see the JsonlStore doc comment. checkpoint.has() below
+// already prevents a repo from being harvested twice across runs, and git
+// tree paths are unique within one recursive listing, so corpus-level
+// cross-run dedup was redundant, not just slow — it's what threw
+// ERR_STRING_TOO_LONG once corpus.jsonl crossed V8's string-length ceiling.
+const corpus = new JsonlStore('corpus.jsonl', (r) => `${r.repo}@${r.path}`, { resumeScan: false });
 const extraRepos = new JsonlStore('repos-extra.jsonl', (r) => r.full_name.toLowerCase());
 const checkpoint = new Checkpoint('harvest.checkpoint');
 
@@ -235,41 +247,87 @@ async function main() {
   console.log(`  corpus so far     : ${corpus.size} files\n`);
 
   const seenNames = new Set(byName.keys());
-  let processed = 0;
+  let totalSeen = 0; // advanced through the queue this run, including skips
+  let worked = 0; // actually attempted (>=1 network call) this run — what BATCH limits
   let filesTotal = 0;
   let truncatedRepos = 0;
   const pending = [...queue];
 
-  while (pending.length) {
-    const repo = pending.shift();
+  // Index cursor, NOT pending.shift(). shift() re-indexes the entire
+  // remaining array on every call — O(n) per call, O(n^2) over a run this
+  // size. At ~70k starting entries that's on the order of billions of
+  // element copies, which is almost certainly what actually killed the
+  // first full run: V8 constantly reallocating array backing stores faster
+  // than GC could reclaim them, matching the "allocation failure; scavenge
+  // might not succeed" message in that crash. Reading by index is O(1);
+  // push() for newly-discovered repos stays amortized O(1) at the tail.
+  // The consumed prefix is trimmed periodically so the array doesn't grow
+  // unbounded over a multi-hour run.
+  let cursor = 0;
+
+  let queueExhausted = false;
+
+  while (cursor < pending.length) {
+    // BATCH caps genuine work (>=1 network call), not raw iterations. Capping
+    // on iterations was the actual bug caught by testing: on a resumed run,
+    // the queue starts with a long prefix of already-checkpointed repos —
+    // ~19,800 of them on this crawl. Each skip is a single Set.has() lookup
+    // with zero network calls, but counting it toward BATCH meant every
+    // relaunch exhausted its whole batch re-skipping that same prefix and
+    // never reached a single unprocessed repo — an infinite loop that looks
+    // like progress (clean exits, no crash) while doing nothing forever.
+    if (BATCH && worked >= BATCH) break;
+
+    const repo = pending[cursor++];
     const result = await harvestRepo(repo);
-    processed++;
+    totalSeen++;
 
-    if (result.files) filesTotal += result.files;
-    if (result.truncated) truncatedRepos++;
+    if (!result.skipped) {
+      worked++;
+      if (result.files) filesTotal += result.files;
+      if (result.truncated) truncatedRepos++;
 
-    // Marketplace manifests can add repos mid-run; fold them into the queue.
-    if (result.newRepos?.length) {
-      const added = await resolveAndQueue(result.newRepos, seenNames);
-      const eligible = added.filter((r) => (ALL_LICENSES || r.permissive) && !r.fork);
-      pending.push(...eligible);
-      if (eligible.length) {
-        console.log(`\n  +${eligible.length} repos from ${repo.full_name} marketplace manifest`);
+      // Marketplace manifests can add repos mid-run; fold them into the queue.
+      if (result.newRepos?.length) {
+        const added = await resolveAndQueue(result.newRepos, seenNames);
+        const eligible = added.filter((r) => (ALL_LICENSES || r.permissive) && !r.fork);
+        pending.push(...eligible);
+        if (eligible.length) {
+          console.log(`\n  +${eligible.length} repos from ${repo.full_name} marketplace manifest`);
+        }
       }
+    }
+
+    // Drop the already-processed prefix every 5,000 repos rather than after
+    // every iteration — splice is itself O(n), so batching this keeps total
+    // trimming cost at O(n) over the whole run instead of adding it back in.
+    if (cursor >= 5000) {
+      pending.splice(0, cursor);
+      cursor = 0;
     }
 
     progress(
       'harvest',
-      processed,
-      processed + pending.length,
-      `| ${corpus.size} files | ${repo.full_name.slice(0, 40)}`
+      totalSeen,
+      totalSeen + (pending.length - cursor),
+      `| ${corpus.size} files | worked ${worked}${BATCH ? `/${BATCH}` : ''} | ${repo.full_name.slice(0, 40)}`
     );
   }
+  queueExhausted = cursor >= pending.length;
   endProgress();
+
+  if (BATCH) {
+    console.log(
+      queueExhausted
+        ? '\n  batch complete — queue is now empty'
+        : `\n  batch complete — ${worked} newly processed (${pending.length - cursor} repos remaining), exiting for supervisor to relaunch`
+    );
+    fs.writeFileSync(dataPath('harvest.exhausted'), queueExhausted ? '1' : '0');
+  }
 
   const s = stats();
   console.log('\n=== Harvest complete ===');
-  console.log(`  repos processed : ${processed}`);
+  console.log(`  repos seen      : ${totalSeen} (${worked} newly processed, ${totalSeen - worked} already checkpointed)`);
   console.log(`  files harvested : ${corpus.size} (${filesTotal} this run)`);
   console.log(`  API requests    : ${s.totalRequests}`);
   console.log(`  elapsed         : ${((Date.now() - started) / 60000).toFixed(1)}m`);

@@ -57,3 +57,6 @@ scripts/pipeline/data/
 .wrangler/
 .dev.vars*
 !.dev.vars.example
+
+# Generated newsletter issues (issues.json is state and IS tracked)
+newsletter/out/

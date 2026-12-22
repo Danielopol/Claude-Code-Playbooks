@@ -1,0 +1,213 @@
+{
+  "issues": [
+    {
+      "number": 1,
+      "date": "2026-09-08",
+      "subject": "Claude Code Playbooks: 5 new workflows (and a late hello)",
+      "lead": "writing-for-ai-agents",
+      "featured": [
+        "writing-for-ai-agents",
+        "secure-coding-practices",
+        "project-graveyard-autopsy",
+        "wayfinder-decision-mapping",
+        "business-analysis-framework-toolkit"
+      ],
+      "blog": "claude-skills-pdf"
+    },
+    {
+      "number": 2,
+      "date": "2026-09-15",
+      "subject": "Claude Code Playbooks: strip the AI tells out of your writing",
+      "lead": "simplified-technical-english",
+      "featured": [
+        "simplified-technical-english",
+        "paul-graham-thinking-partner",
+        "elon-musk-first-principles-thinking",
+        "inventory-demand-planning",
+        "subagent-driven-development"
+      ],
+      "blog": "claude-skills-complete-playbook"
+    },
+    {
+      "number": 3,
+      "date": "2026-09-22",
+      "subject": "Claude Code Playbooks: AI citations are wrong about 40% of the time",
+      "lead": "ml-paper-writing",
+      "featured": [
+        "ml-paper-writing",
+        "fundamental-stock-analysis-framework",
+        "adhd-shaped-output",
+        "paid-ads-account-audit",
+        "excalidraw-diagram-generator"
+      ],
+      "blog": "fiscal-ai-mcp-earnings-note"
+    },
+    {
+      "number": 4,
+      "date": "2026-09-29",
+      "subject": "Claude Code Playbooks: the invisible characters hiding in AI text",
+      "lead": "clean-user-facing-text",
+      "featured": [
+        "clean-user-facing-text",
+        "academic-research-skills",
+        "project-status-artifact",
+        "ilya-sutskever-thinking-partner",
+        "planning-with-files"
+      ],
+      "blog": "claude-skills-resume-cv"
+    },
+    {
+      "number": 5,
+      "date": "2026-10-06",
+      "subject": "Claude Code Playbooks: start here if you don't write code",
+      "lead": "non-technical-claude-code-onboarding",
+      "featured": [
+        "non-technical-claude-code-onboarding",
+        "voice-dna-writing-clone",
+        "finance-manager",
+        "interview-prep",
+        "plan-stress-tester"
+      ],
+      "blog": "fmp-api-dcf-claude-code"
+    },
+    {
+      "number": 6,
+      "date": "2026-10-13",
+      "subject": "Claude Code Playbooks: why brainstorming gives you generic ideas",
+      "lead": "creative-thinking-frameworks-research",
+      "featured": [
+        "creative-thinking-frameworks-research",
+        "scholarly-writing-refiner",
+        "technical-writing-style",
+        "visual-explainer-html",
+        "long-horizon-agent-prompting"
+      ],
+      "blog": "claude-skills-academic-writing"
+    },
+    {
+      "number": 7,
+      "date": "2026-10-20",
+      "subject": "Claude Code Playbooks: the hidden setting that can multiply your bill",
+      "lead": "claude-code-cost-optimizer",
+      "featured": [
+        "claude-code-cost-optimizer",
+        "multi-stage-prompt-pipeline",
+        "auth-authorization-patterns",
+        "better-typography",
+        "research-paper-structure-editor"
+      ],
+      "blog": "automate-morning-market-note-claude-code"
+    },
+    {
+      "number": 8,
+      "date": "2026-10-27",
+      "subject": "Claude Code Playbooks: why one prompt can't make a podcast episode",
+      "lead": "podcast-production-team",
+      "featured": [
+        "podcast-production-team",
+        "energy-procurement-strategy",
+        "latex-conference-template-organizer",
+        "secret-scan-and-rotation",
+        "simplicity-first"
+      ],
+      "blog": "claude-accountants-month-end-close-stack"
+    },
+    {
+      "number": 9,
+      "date": "2026-11-03",
+      "subject": "Claude Code Playbooks: stop asking for a summary of a summary",
+      "lead": "be-ambitious",
+      "featured": [
+        "be-ambitious",
+        "firecrawl-job-postings",
+        "agentic-product-demo",
+        "documentation-review-system",
+        "zotero-cli"
+      ],
+      "blog": "claude-skills-excel"
+    },
+    {
+      "number": 10,
+      "date": "2026-11-10",
+      "subject": "Claude Code Playbooks: Reviewer 2 misread your methods. Now what?",
+      "lead": "academic-rebuttal-writer",
+      "featured": [
+        "academic-rebuttal-writer",
+        "meeting-minutes-taker",
+        "ux-writing-toolkit",
+        "geo-citability",
+        "legal-memo-drafting"
+      ],
+      "blog": "claude-skills-reports"
+    },
+    {
+      "number": 11,
+      "date": "2026-11-17",
+      "subject": "Claude Code Playbooks: why AI explanations don't stick",
+      "lead": "socratic-tutor",
+      "featured": [
+        "socratic-tutor",
+        "social-media-skills",
+        "instagram-agent-skill",
+        "llm-error-analysis"
+      ],
+      "blog": "ai-portfolio-monitoring-weekly-brief"
+    },
+    {
+      "number": 12,
+      "date": "2026-11-24",
+      "subject": "Claude Code Playbooks: scrubbing em dashes doesn't make a draft yours",
+      "lead": "slop-free-check",
+      "featured": [
+        "slop-free-check",
+        "workflow-clone-system",
+        "accessible-docs",
+        "ai-production-house",
+        "free-backlink-finder"
+      ],
+      "blog": "claude-skills-authors"
+    },
+    {
+      "number": 13,
+      "date": "2026-12-01",
+      "subject": "Claude Code Playbooks: before you write next year's resolutions",
+      "lead": "annual-life-audit",
+      "featured": [
+        "annual-life-audit",
+        "year-in-review-generator",
+        "budget-analyzer",
+        "resume-tailoring",
+        "emil-design-engineering-skills"
+      ],
+      "blog": "claude-skills-goal-setting"
+    },
+    {
+      "number": 14,
+      "date": "2026-12-08",
+      "subject": "Claude Code Playbooks: a list of what you did, not what's left",
+      "lead": "reverse-todo-list",
+      "featured": [
+        "reverse-todo-list",
+        "adhd-filter-notes",
+        "ai-chief-of-staff-obsidian",
+        "adhd-friendly-home-design",
+        "grill-me"
+      ],
+      "blog": "i-have-adhd-skill-claude-ai-adhd-guide"
+    },
+    {
+      "number": 15,
+      "date": "2026-12-15",
+      "subject": "Claude Code Playbooks: let AI edit your writing, not write it",
+      "lead": "slop-editor",
+      "featured": [
+        "slop-editor",
+        "company-ai-stack-teardown",
+        "teach-enhance-html-course",
+        "breakdown-strat-founder-council",
+        "be-superintelligent"
+      ],
+      "blog": "practice-ai-skills-at-work"
+    }
+  ]
+}

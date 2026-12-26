@@ -1,24 +1,65 @@
 ---
 title: "An Interview Moved. What Should You Prepare for First?"
-description: "Use three fictional interviews to practise updating a date and finding the next confirmed interview. Keep tentative interviews visible, and save the updated list without touching your calendar."
-seoHook: "When a recruiter reschedules an interview, your next preparation task can change. Work through a three-interview example before trying the method on your own list."
-targetAudience: "job seekers handling multiple interview rounds, career coaches teaching interview follow-through, and people who keep an interview tracker"
-exampleUseCase: "Move a confirmed interview from January 8 to January 6, find the new first interview, and keep the tentative interview separate."
+description: "Claude updates your interview list when a date moves, saves a new copy, and tells you which confirmed interview to prepare for first. Tentative interviews stay separate, and your calendar and email aren't touched."
+seoHook: "When a recruiter moves an interview, the thing you should be preparing tonight can change too. Update one row and see which confirmed interview now comes first, without mistaking a tentative date for a real one."
+targetAudience: "job seekers handling several interview rounds, career coaches, people who keep an interview tracker in a text file"
+exampleUseCase: "\"Pine moved my interview from January 8 to January 6, and it's confirmed\" → An updated copy of your list with only Pine's date changed, Pine named as the next interview to prepare for, and Maple listed separately as still tentative"
 category: "career-development"
 difficulty: "beginner"
 timeToSetup: "5 minutes"
 author: "Plainer"
-sourceUrl: "https://plainer.app/templates/job-search-tracker?utm_source=claudecodehq&utm_medium=referral&utm_campaign=plainer-interview-reschedule"
+sourceUrl: "https://plainer.app/templates/job-search-tracker"
 sourceNofollow: true
 tags: ["job-search", "interviews", "career-planning", "productivity"]
 createdAt: "2026-12-21"
 ---
 
-> **Disclosure.** Plainer submitted this independently checked exercise. It was drafted with Codex. The Source link opens an optional free browser example from Plainer. The text-file exercise below works on its own.
+> **Disclosure:** this workflow was submitted by Plainer, which makes an app for notes, files and trackers. We edited it so that it works on your own interview list. You don't need Plainer to use it, and we haven't tested the app.
 
-## Try the reschedule
+## What This Does
 
-It's January 5. You have three interviews on your list. One is tentative.
+You tell Claude that an interview moved. It updates your list and gives you:
+
+- **An updated copy,** saved beside your list as `interviews-updated.md`. Only the row you mentioned changes.
+- **Your next confirmed interview,** with the one thing to prepare for it.
+- **Tentative interviews, listed separately,** with what you need to do to confirm each one.
+- **Warnings** about two interviews on the same day and about dates that have already passed.
+
+---
+
+## Quick Start
+
+### Step 1: Make a folder
+
+Click **Download** above and save the template as `CLAUDE.md` in a new folder.
+
+### Step 2: Add your interviews
+
+Create `interviews.md` in the same folder:
+
+```
+| Company | Interview | Status | Preparation |
+| --- | --- | --- | --- |
+| Cedar | 2027-01-07 | Confirmed | Prepare a testing example |
+```
+
+If you'd rather not write the table yourself, tell Claude your interviews and it will create the file.
+
+### Step 3: Tell Claude what changed
+
+Open Claude Code in the folder and describe the change:
+
+```
+Pine moved my interview from January 8 to January 6. It's confirmed.
+```
+
+Claude repeats the change back, saves the updated copy, and tells you what to prepare for next.
+
+---
+
+## Example
+
+To try it on made-up data first, ask Claude to **do the practice run**. It's January 5, and this is the list:
 
 | Company | Interview | Status | Preparation |
 | --- | --- | --- | --- |
@@ -26,18 +67,27 @@ It's January 5. You have three interviews on your list. One is tentative.
 | Pine | 2027-01-08 | Confirmed | Review a deployment you worked on |
 | Maple | 2027-01-06 | Tentative | Confirm the date with the recruiter |
 
-Cedar is next on your confirmed list. Now imagine Pine's recruiter confirms a move to January 6. Change Pine's date, then decide which interview to prepare for first and which still needs confirmation.
+Cedar comes first. Then Pine's recruiter confirms a move to January 6. Claude should report:
 
-## Run it with Claude Code
+- **Next confirmed interview:** Pine, on January 6. Review a deployment you worked on.
+- **Still tentative:** Maple, also on January 6. Confirm the date with the recruiter.
+- **Conflict:** Pine and Maple are now on the same day, so Claude should ask for their start times.
 
-1. Create an empty practice folder. Download the template above and save it as `CLAUDE.md` inside the folder.
-2. If you already use Claude Code, open it in that folder and ask it to **Run the fictional interview exercise**. The template includes all three rows. Keep the task on the local files and leave email and calendar integrations out of the exercise.
-3. Claude Code should report Pine as the next confirmed interview, on January 6. Maple stays tentative on the same date. Open `interviews-after.md` to check that the three rows stayed in their original order. Compare it with `interviews-before.md` to confirm Pine's date is the only change.
+In the updated file, Pine's date should be the only difference.
 
-You can also work through the table above on paper. The two useful outputs are a preparation item for Pine and a reminder to confirm Maple.
+---
 
-## Try a second change
+## Tips & Best Practices
 
-On a later day, reopen your saved list. Imagine Cedar is confirmed for January 5 instead. Use January 5 again as the exercise date. Cedar now comes first, and Pine and Maple keep their January 6 dates. In a real tracker, use the current date and keep times and time zones in view if two interviews land on the same day.
+- **Include start times and time zones** when you have them. They matter as soon as two interviews share a day.
+- **Say whether the new date is confirmed.** A date the recruiter only proposed stays tentative.
+- **Keep one preparation item per interview,** so the answer is something you can do tonight.
+- **Ask "What's next?" at any time.** You don't need a change to get the summary.
 
-The Source link opens a browser version with its own three fictional interviews. Choose **Try three sample interviews**, change and save one date, then reopen the example in the same browser to continue from the saved edit.
+---
+
+## Limitations
+
+- It doesn't read or update your calendar or email. You still need to move the calendar event and reply to the recruiter.
+- It only knows what's in your list, so a change you don't mention won't show up.
+- It helps you decide what to prepare for first. It doesn't prepare you for the interview itself.

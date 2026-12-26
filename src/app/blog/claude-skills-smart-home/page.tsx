@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-smart-home',
     type: 'article',
     publishedTime: '2026-07-02T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Smart Home: Automate Your House with AI',
     description: "Four Claude Skills for smart home enthusiasts — Home Assistant YAML generation, platform-agnostic automation translation, Apple Shortcuts for HomeKit, and a home maintenance tracker.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

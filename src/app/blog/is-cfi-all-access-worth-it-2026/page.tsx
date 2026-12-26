@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/is-cfi-all-access-worth-it-2026',
     type: 'article',
     publishedTime: '2026-11-19T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Is the CFI All-Access Bundle Worth It in 2026? An Honest Look',
     description: "What a CFI All-Access membership includes, what it costs and how it renews, who should buy it, who should skip it, and how it compares with Wall Street Prep, Breaking Into Wall Street and DataCamp. Prices come from each provider's own pages.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

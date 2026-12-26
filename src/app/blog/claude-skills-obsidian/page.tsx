@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-obsidian',
     type: 'article',
     publishedTime: '2026-06-28T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Obsidian Users: Auto-Tag and Connect Your Vault',
     description: "How to use four Claude Skills to turn a passive note graveyard into an active knowledge system — retroactive auto-tagging, automated vault workflows, Maps of Content, and ongoing backlink hygiene.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

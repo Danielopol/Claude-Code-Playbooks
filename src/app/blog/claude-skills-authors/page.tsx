@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-authors',
     type: 'article',
     publishedTime: '2026-08-21T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Authors: Plan, Draft, and Edit Your Novel with AI',
     description: "Four Claude Skills that act as a creative collaborator, not a ghostwriter — character and plot planning, ongoing consistency checking while you draft, focused manuscript editing passes, and a final language-only proofread.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

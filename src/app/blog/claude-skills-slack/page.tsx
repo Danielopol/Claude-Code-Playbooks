@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-slack',
     type: 'article',
     publishedTime: '2026-07-22T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Slack Teams: Automate Updates, Summaries, and Standups',
     description: "Four Claude Skills that eliminate repetitive Slack messaging — standup bots and approval flows, a Gmail-to-Slack summary bot, Microsoft Teams automation, and a unified daily briefing.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

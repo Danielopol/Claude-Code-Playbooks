@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-equity-research',
     type: 'article',
     publishedTime: '2026-06-13T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Equity Research Analysts: From Earnings to Initiation',
     description: "Four Claude Skills for equity research — post-earnings updates, morning notes, thesis tracking, and institutional initiation reports — so analysts spend less time on structure and more time on insight.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

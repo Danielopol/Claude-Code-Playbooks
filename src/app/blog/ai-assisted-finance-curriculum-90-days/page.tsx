@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/ai-assisted-finance-curriculum-90-days',
     type: 'article',
     publishedTime: '2026-11-19T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'From Spreadsheet Grunt to Analyst: A 90-Day AI-Assisted Finance Curriculum',
     description: "A 13-week plan for learning financial modeling with Claude Code as a tutor, not a shortcut: Excel and data hygiene, three-statement models, DCF, comps, LBO and audit, with a build-it-yourself, shadow-build, diff method and a tested tie-out check.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

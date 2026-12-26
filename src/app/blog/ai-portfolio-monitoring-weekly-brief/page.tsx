@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/ai-portfolio-monitoring-weekly-brief',
     type: 'article',
     publishedTime: '2026-10-27T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'AI Portfolio Monitoring: From Holdings File to Weekly Brief',
     description: "Turn a holdings file into a weekly exceptions brief with Claude Code. One workflow for two readers: investors tracking stocks against a thesis, and PE teams tracking portfolio companies against budget and covenants, with tested flagging code.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

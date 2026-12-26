@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-podcasters',
     type: 'article',
     publishedTime: '2026-08-01T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Podcasters: Automate Show Notes, Clips, and Promotion',
     description: "Four Claude Skills that eliminate the podcast production tax — automated show notes and clips, full pre-production systems, ongoing social repurposing, and multi-platform flagship episode treatment.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

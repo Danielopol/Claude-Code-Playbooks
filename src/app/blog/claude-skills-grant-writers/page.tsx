@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-grant-writers',
     type: 'article',
     publishedTime: '2026-08-24T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Grant Writers: Win More Funding with AI Drafts',
     description: "Four Claude Skills that strengthen every stage of a grant application — template-exact first drafts, rigorous fact-checking before submission, voice-preserving revision, and the publication record that makes proposals fundable.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/fmp-api-dcf-claude-code',
     type: 'article',
     publishedTime: '2026-10-04T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Build a DCF from Live API Data with Claude Code (Financial Modeling Prep)',
     description: "Pull financial statements from the Financial Modeling Prep API, let Claude Code build a DCF you can audit line by line, and cross-check it against FMP's own valuation. Includes the working DCF code and the free-tier call budget.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/best-financial-data-apis-ai-workflows',
     type: 'article',
     publishedTime: '2026-10-27T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'The Best Financial Data APIs for AI Workflows, Compared',
     description: "Financial Modeling Prep, Fiscal.ai, Alpha Vantage, Finnhub, Polygon/Massive, EODHD and SEC EDGAR compared on what matters when Claude is making the calls: rate-limit shape, standardized fundamentals, MCP access and licensing. Plus a test to run before you commit.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

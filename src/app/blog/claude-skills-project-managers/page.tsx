@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-project-managers',
     type: 'article',
     publishedTime: '2026-07-24T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Project Managers: Plan Sprints and Track Risk with AI',
     description: "Four Claude Skills for the recurring pain points in project management — full project bootstrapping, epic-to-story breakdown, prioritization framework selection, and scored risk mitigation planning.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

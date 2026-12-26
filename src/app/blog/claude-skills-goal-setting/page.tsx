@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-goal-setting',
     type: 'article',
     publishedTime: '2026-06-24T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Goal Setting: Turn Resolutions into Results with AI',
     description: "Four Claude Skills for goal setting — 30-day achievement protocol, quarterly tracking, annual life audit, and personal OS — so resolutions become results instead of December regrets.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-seo-agencies',
     type: 'article',
     publishedTime: '2026-08-17T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for SEO Agencies: Scale Audits, Content, and Rank Tracking',
     description: "Four Claude Skills for scaling SEO work across every client without scaling headcount — deep page audits, quality-gated programmatic SEO, data-driven content gap discovery, and proactive rank drop monitoring.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

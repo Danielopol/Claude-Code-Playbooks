@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-ux-research',
     type: 'article',
     publishedTime: '2026-07-29T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for UX Researchers: Synthesize Interviews into Insights',
     description: "Four Claude Skills that cut the most time-consuming part of UX work down to minutes — call transcript synthesis, mixed-methods thematic analysis, journey mapping workshops, and hypothesis-driven proto-personas.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

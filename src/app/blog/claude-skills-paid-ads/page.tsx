@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-paid-ads',
     type: 'article',
     publishedTime: '2026-08-16T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Paid Ads: Write, Test, and Optimize Campaigns with AI',
     description: "Four Claude Skills covering the full paid media loop — pattern-based ad copy generation, properly structured Google Ads campaigns, Facebook and Meta targeting, and statistically rigorous creative testing.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

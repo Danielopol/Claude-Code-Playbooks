@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/automate-morning-market-note-claude-code',
     type: 'article',
     publishedTime: '2026-10-14T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Automate Your Morning Market Note with Claude Code',
     description: "Set up an automated pre-market note: a weekly catalyst calendar, a daily Claude Code run that reads overnight news and pulls company data over MCP, and a schedule that has the draft waiting before the open. Includes the config, prompts and failure modes.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

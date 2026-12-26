@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/will-ai-replace-financial-analysts',
     type: 'article',
     publishedTime: '2026-11-19T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: "AI Won't Replace the Analyst. It Will Replace the Spreadsheet Grind",
     description: "Will AI replace financial analysts? Our take: it replaces tasks, not accountability, but it squeezes the apprenticeship that builds judgment. What the evidence says, what changes for juniors, what to practice this quarter, and what would change our mind.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

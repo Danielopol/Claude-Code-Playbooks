@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/fiscal-ai-mcp-earnings-note',
     type: 'article',
     publishedTime: '2026-09-22T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Code + Fiscal.ai MCP: Write an Earnings Note in 10 Minutes',
     description: "Connect Claude Code to Fiscal.ai's hosted MCP server for live financials, ratios, and transcripts, then pair it with the Equity Research Skills to draft a complete earnings note in about 10 minutes.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

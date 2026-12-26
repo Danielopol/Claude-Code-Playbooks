@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-meetings',
     type: 'article',
     publishedTime: '2026-06-27T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Meeting Overload: Turn Notes into Action Items Automatically',
     description: "Four Claude Skills for meetings — notes-to-actions extraction, accountability tracking, communication pattern analysis, and cross-channel summaries — so meetings produce outcomes, not just more overhead.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-startups',
     type: 'article',
     publishedTime: '2026-06-18T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Startups: From Idea to MVP to First 100 Customers',
     description: "Four Claude Skills for founders — MVP validation, 48-hour planning, manual customer acquisition, and investor-ready business plans — mapped to the exact sequence of early-stage work.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

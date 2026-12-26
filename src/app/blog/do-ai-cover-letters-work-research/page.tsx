@@ -147,7 +147,8 @@ export default function DoAiCoverLettersWorkResearchPage() {
         Mostly not. Asked to spot the ChatGPT letters, recruiters in the first study were right 49% of the time, which is no better than a coin flip. They already assumed that 61% of applicants use AI.
       </p>
       <p>
-        When they were <em>told</em> which letters were AI-assisted, most ratings didn&apos;t change. What changed was how they treated the best letters: strong ones written without AI earned higher marks and better interview odds. So AI assistance wasn&apos;t punished across the board, but an excellent letter counted for more when recruiters knew a person had written it.
+        When they were <em>told</em> which letters were AI-assisted, most ratings didn&apos;t change. What changed was how they treated the best letters: strong ones written without AI earned higher marks and better interview odds. So AI assistance wasn&apos;t punished across the board, but an excellent letter counted for more when recruiters knew a person had written it. We go through the other tests in{' '}
+        <PlaybookLink href="/blog/can-recruiters-tell-you-used-ai">Can Recruiters Tell You Used AI?</PlaybookLink>
       </p>
 
       <h2 className={H2}>How to Use AI on Your Next Cover Letter</h2>

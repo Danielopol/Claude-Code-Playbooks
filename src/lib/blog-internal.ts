@@ -10,6 +10,21 @@ import { BlogPost } from '@/types/blog';
  */
 export const internalBlogPosts: BlogPost[] = [
   {
+    id: 'can-recruiters-tell-you-used-ai',
+    slug: 'can-recruiters-tell-you-used-ai',
+    title: 'Can Recruiters Tell You Used AI? What the Tests Found',
+    description: 'Most hiring managers say they can spot an AI-written resume. When researchers tested recruiters, they did no better than guessing. Here is who can tell, what gives AI writing away, and what to do about it.',
+    category: 'guide',
+    difficulty: 'basic',
+    readingTime: '9 min read',
+    featured: true,
+    thumbnailType: 'default',
+    thumbnailTitle: 'Spotting AI Resumes',
+    tags: ['can recruiters tell you used ai', 'ai resume detection', 'chatgpt resume', 'ai cover letter', 'do employers check for ai', 'ai job application', 'job search ai'],
+    createdAt: '2026-12-26',
+    author: 'Claude Code Playbooks',
+  },
+  {
     id: 'do-ai-cover-letters-work-research',
     slug: 'do-ai-cover-letters-work-research',
     title: 'Do AI Cover Letters Actually Get You Hired? What the Experiments Found',

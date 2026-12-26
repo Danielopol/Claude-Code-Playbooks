@@ -50,6 +50,7 @@ const BODY =
  */
 const RULES: [RegExp, string][] = [
   [/practice-ai-skills-at-work/, ''], // carries its own call to action
+  [/can-recruiters-tell/, ''], // for job seekers, not the HR audience /recruiters/ matches below
   [/resume-cv|job-seekers/, 'Show employers you can actually use AI'],
   [/recruiters|-hr$/, 'Practice AI on real HR tasks, ten minutes a day'],
   [/consultants/, 'Practice AI on real consulting tasks, ten minutes a day'],

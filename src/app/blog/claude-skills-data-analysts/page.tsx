@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-data-analysts',
     type: 'article',
     publishedTime: '2026-07-08T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Data Analysts: From Raw Tables to Boardroom Charts',
     description: "Four Claude Skills covering the full data workflow — plain-English spreadsheet analysis, natural language SQL, publication-quality visualizations, and shareable interactive dashboards.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

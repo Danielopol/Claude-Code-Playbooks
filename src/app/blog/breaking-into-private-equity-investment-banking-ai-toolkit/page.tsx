@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/breaking-into-private-equity-investment-banking-ai-toolkit',
     type: 'article',
     publishedTime: '2026-11-19T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Breaking Into PE or IB: The AI-Native Analyst Toolkit',
     description: "How to use Claude Code to prepare for private equity and investment banking recruiting without crossing the line: technical drilling with a commit-first rule, paper LBO practice with code-checked answers, a public deal case study, and the rules on AI in tests and interviews.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

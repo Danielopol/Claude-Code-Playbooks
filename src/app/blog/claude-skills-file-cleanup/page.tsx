@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-file-cleanup',
     type: 'article',
     publishedTime: '2026-06-29T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for File Cleanup: Organize Your Digital Mess Automatically',
     description: "How to use four Claude Skills to clear years of digital clutter without the anxiety of deleting the wrong thing — duplicate detection, old file flagging, downloads sorting, and intelligent folder structuring.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

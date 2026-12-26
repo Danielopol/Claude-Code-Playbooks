@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/stock-rover-vs-koyfin-vs-seeking-alpha',
     type: 'article',
     publishedTime: '2026-10-10T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Stock Rover vs Koyfin vs Seeking Alpha for the Retail Investor',
     description: "Three stock research tools at three price points, compared on what they actually do: Stock Rover for screening and portfolios, Koyfin for market data and charts, Seeking Alpha for ideas and quant ratings. Which one to pay for, and how each works with Claude.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

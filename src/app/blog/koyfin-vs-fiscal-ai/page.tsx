@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/koyfin-vs-fiscal-ai',
     type: 'article',
     publishedTime: '2026-09-28T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Koyfin vs Fiscal.ai: Which Data Platform for AI-Assisted Research?',
     description: "A head-to-head on price, coverage, data export, and MCP support — and which one fits a Claude-powered research workflow.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

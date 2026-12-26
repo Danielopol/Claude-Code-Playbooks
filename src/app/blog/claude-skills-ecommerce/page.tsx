@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-ecommerce',
     type: 'article',
     publishedTime: '2026-08-19T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for E-commerce Sellers: Automate Listings, Ads, and Reviews',
     description: "Four Claude Skills for the three biggest recurring e-commerce workloads — Amazon seller operations automation, app store optimization for companion apps, on-brand review responses, and competitor ad pattern extraction.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

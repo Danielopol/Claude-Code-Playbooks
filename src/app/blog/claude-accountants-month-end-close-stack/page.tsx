@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-accountants-month-end-close-stack',
     type: 'article',
     publishedTime: '2026-10-23T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude for Accountants: The Month-End Close Stack',
     description: "How to wire Claude into a month-end close without giving it the keys to the ledger: QuickBooks exports in, drafts out, a tested reconciliation script, the controls to check, and an honest look at what Intuit's Claude connector can and can't do.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

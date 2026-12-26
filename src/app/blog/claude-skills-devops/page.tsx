@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-devops',
     type: 'article',
     publishedTime: '2026-07-04T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for DevOps Engineers: Automate Pipelines and Runbooks',
     description: "Four Claude Skills for DevOps engineers — production-ready CI/CD pipeline generation, optimized Docker containerization, n8n-based incident response automation, and structured operational runbook creation.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

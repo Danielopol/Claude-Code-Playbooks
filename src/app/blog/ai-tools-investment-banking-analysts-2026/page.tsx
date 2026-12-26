@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/ai-tools-investment-banking-analysts-2026',
     type: 'article',
     publishedTime: '2026-10-07T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'AI Tools for Investment Banking Analysts (2026 Edition)',
     description: "A buyer's guide to the AI tools investment banking analysts actually use in 2026: what the bank-bought platforms do, where Claude fits, when Koyfin, Gamma and CFI are worth paying for, and where each one falls short.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-product-discovery',
     type: 'article',
     publishedTime: '2026-07-26T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Product Discovery: From User Research to Roadmap',
     description: "Four Claude Skills that run the full product discovery pipeline — interview prep matched to research goal, Jobs-to-be-Done need mapping, Opportunity Solution Tree experiment design, and an outcome-driven roadmap.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

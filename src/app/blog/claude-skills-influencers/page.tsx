@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-influencers',
     type: 'article',
     publishedTime: '2026-08-14T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Influencers: Grow Your Brand and Land Sponsorships',
     description: "Four Claude Skills that grow a creator brand and turn it into revenue — milestone-based X growth, daily follower relationship briefings, cross-platform content repurposing, and a professional media kit that closes sponsorship deals.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

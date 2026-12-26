@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-calendar',
     type: 'article',
     publishedTime: '2026-06-26T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Calendar Chaos: Reclaim Your Week with AI Scheduling',
     description: "Four Claude Skills for calendar management — automated scheduling, instant availability checking, meeting quality analysis, and a daily briefing — so your week is planned, not survived.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

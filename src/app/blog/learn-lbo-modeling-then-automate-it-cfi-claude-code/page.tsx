@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/learn-lbo-modeling-then-automate-it-cfi-claude-code',
     type: 'article',
     publishedTime: '2026-11-19T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Learn LBO Modeling, Then Automate It: CFI + Claude Code',
     description: "A course teaches you why an LBO works; Claude Code builds the next one faster. How to learn the mechanics first, hand-build a tested LBO engine, have Claude rebuild it from the same inputs, and audit the result before you trust it.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

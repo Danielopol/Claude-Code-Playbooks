@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/ai-equity-research-stack-2026',
     type: 'article',
     publishedTime: '2026-10-01T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'The AI Equity Research Stack for 2026: Data, Model, Note',
     description: "The three-layer stack analysts are converging on — data platforms that feed Claude, Claude Code as the modeling layer, and Skills that turn the work into publishable notes.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-complete-playbook',
     type: 'article',
     publishedTime: '2026-09-13T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'The Complete Claude Skills Playbook: 100 Ways to Automate Your Work in 2026',
     description: "The definitive Claude Skills hub — 100 curated Skills across every category, plus a full directory of role-specific guides for every profession and team function.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-documentation',
     type: 'article',
     publishedTime: '2026-07-05T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Software Documentation: Auto-Generate Docs and Changelogs',
     description: "Four Claude Skills to eliminate the documentation backlog — codebase docs from source code, multi-audience technical docs from engineering artifacts, changelogs from git history, and release notes packages from diffs and PRs.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

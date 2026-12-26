@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-cybersecurity',
     type: 'article',
     publishedTime: '2026-06-12T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Cybersecurity Skills: Map ISO 27001, NIST, and CIS Controls Faster',
     description: "Four Claude Skills for security framework mapping — CIS Controls, NIST CSF 2.0, PCI DSS v4, and FedRAMP — so security teams spend less time on documentation and more time on actual security.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

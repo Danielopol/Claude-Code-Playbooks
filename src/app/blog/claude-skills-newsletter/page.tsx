@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-newsletter',
     type: 'article',
     publishedTime: '2026-07-31T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Newsletter Writers: Build a Publishing Machine',
     description: "Four Claude Skills that form a self-sustaining newsletter flywheel — audience-sourced content ideas, a scored article pipeline, voice-consistent issue drafting, and automatic social repurposing.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

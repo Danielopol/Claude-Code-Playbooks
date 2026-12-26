@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/claude-skills-mcp',
     type: 'article',
     publishedTime: '2026-07-07T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Skills for Building MCP Servers: Extend Claude with Custom Tools',
     description: "Four Claude Skills for going from idea to working MCP integration — production-ready server generation, a hub of 1,200+ pre-built servers, Composio SDK for 250+ APIs, and real actions in Gmail, Slack, and GitHub.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

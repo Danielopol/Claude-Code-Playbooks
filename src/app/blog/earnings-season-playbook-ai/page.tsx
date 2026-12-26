@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     url: 'https://www.claudecodehq.com/blog/earnings-season-playbook-ai',
     type: 'article',
     publishedTime: '2026-10-27T00:00:00Z',
-    images: [{ url: 'https://www.claudecodehq.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.claudecodehq.com/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Earnings Season Playbook: Preview, Transcript, Model Update, Note',
     description: "A repeatable four-stage earnings workflow for Claude Code: preview before the print, transcript analysis with verified quotes, model update, and the note. Built for peak weeks when you cover thirty names and have no time to reinvent the process.",
-    images: ['https://www.claudecodehq.com/og-image.png'],
+    images: ['https://www.claudecodehq.com/og-image.jpg'],
   },
 };
 

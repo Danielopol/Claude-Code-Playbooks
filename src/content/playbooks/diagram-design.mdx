@@ -1,0 +1,121 @@
+---
+title: "Diagram Design: Editorial Diagrams in Your Brand"
+description: "Have Claude Code draw clean, publishable diagrams in your own colours and fonts using the open-source diagram-design skill. Covers 54 diagram types, a strict limit on clutter, automatic layout checks, and redraws of Mermaid, draw.io, Excalidraw and PlantUML files."
+seoHook: "Ask an AI for a diagram and you usually get a grid of identical rounded boxes that looks nothing like the rest of your site. This playbook gives Claude a design system, a limit on how much it may draw, and checks for overlapping boxes and stray arrows, so the result is something you would actually publish."
+targetAudience: "technical writers, bloggers and newsletter authors, developers documenting systems, product managers, consultants preparing slides, founders who need diagrams that match their brand"
+exampleUseCase: "\"Make me an architecture diagram of my app: frontend, backend, database, Redis cache\" → A single HTML file with a four-part architecture diagram in your brand colours, one accent on the part that matters, checked for overlaps and ready to export as SVG or PNG"
+category: "creative-design"
+difficulty: "intermediate"
+timeToSetup: "10 minutes"
+author: "Cathryn Lavery"
+sourceUrl: "https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design"
+tags: ["diagrams", "svg", "architecture-diagram", "flowchart", "brand-design", "mermaid", "drawio", "presentations"]
+createdAt: "2026-12-28"
+---
+
+> **Before you install:** this skill includes Python scripts that run on your computer. A SkillSpector security scan on 28 December 2026 rated it "do not install". The two critical findings are in an optional bug-report script that runs GitHub's command line tool and can post a public issue when told to submit. We read the flagged code and found nothing harmful, but the scan did not fully check every file and we have not run the scripts. Review them yourself first, and read any bug report before you let Claude submit it.
+
+## What This Does
+
+This playbook helps Claude Code use `diagram-design`, a free, open-source skill by Cathryn Lavery. The skill draws diagrams as single HTML files that open in any browser and export to SVG, PNG or PDF.
+
+Its main idea is restraint. A diagram gets at most nine boxes and one or two accented elements, and Claude has to justify everything it keeps. It also refuses to draw when a list or a table would do the job better.
+
+The template is a working guide, not the skill itself. It covers when to use the skill, how to choose a diagram type, what to agree before drawing and which checks a finished diagram must pass. You install the skill separately in Step 2.
+
+---
+
+## Quick Start
+
+### Step 1: Download the Template
+
+Click **Download** above and save the file as `CLAUDE.md` in your project folder. If you already have a `CLAUDE.md`, add this text to the end of it.
+
+### Step 2: Install the Skill
+
+In Claude Code, run:
+
+```text
+/plugin marketplace add cathrynlavery/diagram-design
+/plugin install diagram-design@diagram-design
+```
+
+For Cursor, Codex and other tools that read Agent Skills:
+
+```bash
+npx skills add cathrynlavery/diagram-design
+```
+
+The second method installs the skill without its slash commands. You need Python 3 for the layout checks, and Playwright with Chromium if you want PNG or PDF files.
+
+### Step 3: Ask for a Diagram
+
+Open Claude Code in the folder and describe what you want:
+
+```text
+Make me an architecture diagram of my app: frontend, backend, database, Redis cache.
+```
+
+The first time, Claude asks which style to use. You can give it your website address, paste your colours, or keep the default.
+
+---
+
+## Examples
+
+- "I need a quadrant showing Q2 projects by impact vs effort."
+- "Give me a sequence of a bearer call with token refresh on 401."
+- "Onboard diagram-design to https://yoursite.com"
+- "Redraw this Mermaid block for a 16:9 slide and simplify it for executives."
+
+You can see samples of every type in the [author's gallery](https://cathrynlavery.github.io/diagram-design/).
+
+---
+
+## What It Can Draw
+
+| Group | Types include |
+|---|---|
+| Systems | Architecture, deployment, dependency graph, data flow, database schema |
+| Processes | Flowchart, sequence, swimlane, state machine, steps |
+| Planning | Timeline, Gantt, kanban, story map, quadrant |
+| Strategy | Wardley map, flywheel, user journey, service blueprint, org chart |
+| Charts | Bar, line, scatter, waterfall, Sankey, treemap, heatmap |
+
+The skill lists 54 types in total. It can also redraw draw.io, Mermaid, Excalidraw and PlantUML files. For PlantUML, that means sequence and class diagrams only.
+
+---
+
+## Tips & Best Practices
+
+- **Set up your brand first.** Every later diagram uses the same colours and fonts.
+- **Say where it will go.** A slide needs larger text than a blog post, and the skill has sizes for both.
+- **Say who will read it.** The same system is worded differently for engineers and executives.
+- **Split big systems.** Ask for an overview plus a detail diagram instead of one crowded picture.
+- **Save a profile for each client** if you work with several brands.
+- **Read the list of what was left out** when you redraw an existing diagram, because the skill simplifies on purpose.
+
+---
+
+## Limitations
+
+- Results depend on the model, and the same prompt can produce a different layout each time.
+- The output isn't an editable diagram source. To change it, ask Claude again or edit the SVG. For documentation that changes every week, Mermaid is a better fit.
+- Diagrams load their fonts from Google Fonts when opened. Ask for system fonts if the file must work without any network requests.
+
+---
+
+## Troubleshooting
+
+**PNG export fails.** Playwright or its browser is probably missing. Run `/diagram-design:doctor` for a list of what to fix. It doesn't change anything itself.
+
+**The slash commands don't appear.** They come with the plugin, not with the `npx skills add` install.
+
+**Diagrams use the wrong colours.** Ask Claude which style profile is active, then load the right one or set up your brand again.
+
+---
+
+## Related Playbooks
+
+- [Diagram & Flowchart Creator](/playbooks/diagram-creator) for text-based diagrams you can keep in version control
+- [Excalidraw Diagram Generator](/playbooks/excalidraw-diagram-generator) for hand-drawn diagrams you can edit
+- [Visual Explainer HTML Pages](/playbooks/visual-explainer-html) for full explanation pages, not single diagrams

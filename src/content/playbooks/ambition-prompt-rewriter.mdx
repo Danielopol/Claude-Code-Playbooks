@@ -1,0 +1,73 @@
+---
+title: "Ambition: Rewrite a Prompt Around a Bar, a Method and a Proof"
+description: "Turns a modest request into a prompt of under 100 words that names a far higher bar, the most rigorous method available and the evidence that would prove the result"
+seoHook: "A modest prompt gets a modest result, and a long detailed one mostly gets you a longer version of the same thing. This playbook makes Claude raise the bar until the current design has to be rethought, then say how you'd know it was reached."
+targetAudience: "developers writing prompts for coding agents, tech leads planning large improvements, performance and quality engineers, anyone whose AI results feel too incremental"
+exampleUseCase: "\"/ambition make our search page faster\" → A copy-ready prompt under 100 words: measure the current p99 first, aim for results on screen within one frame, use the named profiling method, prove it with a benchmark that runs before and after, fix what's found, and report the hard limit if the bar can't be reached"
+category: "developer-tools"
+difficulty: "beginner"
+timeToSetup: "2 minutes"
+author: "sorrycc"
+sourceUrl: "https://github.com/sorrycc/skills/tree/main/skills/ambition"
+tags: ["prompts", "prompt-engineering", "planning", "agents", "benchmarks"]
+createdAt: "2026-12-28"
+---
+
+## What This Does
+
+You give Claude a task. Instead of doing it, Claude rewrites your prompt so it asks for something much harder. It's adapted from the `ambition` skill by sorrycc.
+
+Before rewriting, Claude works out three things:
+
+1. **The bar.** Orders of magnitude higher than what you asked for, set against a measured baseline. Where any number would be arbitrary, it uses an absolute bar such as zero.
+2. **The method.** The most rigorous one anyone has for this kind of problem, even from another field. It gets named, not explained.
+3. **The proof.** A checker, benchmark or measurement that shows the result, not the agent's word.
+
+The rewritten prompt has to fit all of that in under 100 words.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Go to the project you want to work on:
+
+```bash
+cd ~/your-project
+```
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in the project folder. If the project already has a `CLAUDE.md`, append it.
+
+### Step 3: Start Working
+
+```bash
+claude
+```
+
+Type "/ambition" followed by your task. Read the rewritten prompt, change anything you disagree with, then paste it into a fresh session or tell Claude to run it.
+
+---
+
+## Tips & Best Practices
+
+- **Name one task.** The rewrite goes deeper on what you asked for. It won't add neighbouring work.
+- **Check the proof first.** If you can't picture running the check, ask for a different one before you start.
+- **Let the agent choose the steps.** The prompt states outcomes on purpose. Adding a checklist usually lowers the bar again.
+- **Keep the hard limit.** An honest "this can't go below 40 ms because of the network" is a useful result.
+
+---
+
+## Limitations
+
+- It rewrites the prompt and stops. It doesn't run it.
+- It's a poor fit for routine edits, where the usual answer is fine.
+- An ambitious prompt can lead to a long and costly run, so watch the first one.
+
+---
+
+## Similar Playbooks
+
+[Be Ambitious](/playbooks/be-ambitious) asks what an expert in the field would do. [Be Delusional](/playbooks/be-delusional) pushes one number by 10x to 100x with a guardrail. This one caps the length of the rewritten prompt.

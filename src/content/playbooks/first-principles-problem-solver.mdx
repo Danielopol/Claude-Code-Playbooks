@@ -1,0 +1,91 @@
+---
+title: "First Principles Problem Solver"
+description: "Works through a stuck or high-stakes problem by separating checked facts from assumptions, breaking the assumptions that matter and building three options from what's left"
+seoHook: "When a problem stays stuck, the cause is often something everyone believes and nobody has checked. This playbook makes Claude list every belief, mark which ones are facts, and test the one your decision depends on most before you commit."
+targetAudience: "founders and executives facing decisions that are hard to undo, engineers stuck on a recurring problem, product managers questioning a long-standing process, consultants, anyone told \"that's just how it's done\""
+exampleUseCase: "\"/first-principles we need to hire two more support agents because tickets keep growing\" → The real goal stated without a solution, a table of beliefs marked fact or assumption with how each was checked, the assumptions that fell, three options with trade-offs, a pick, and the cheapest test to run before hiring"
+category: "executive-strategy"
+difficulty: "beginner"
+timeToSetup: "2 minutes"
+author: "sorrycc"
+sourceUrl: "https://github.com/sorrycc/skills/tree/main/skills/first-principles"
+tags: ["first-principles", "decision-making", "problem-solving", "critical-thinking", "strategy"]
+createdAt: "2026-12-28"
+---
+
+## What This Does
+
+Claude solves the problem from facts it has checked, instead of copying the usual answer. It's adapted from the `first-principles` skill by sorrycc.
+
+First it decides whether the effort is worth it. For an everyday problem it gives you the usual answer and stops. Otherwise it works through six steps:
+
+1. State the real goal without naming a solution ("a hole in the wall", not "a drill").
+2. List every belief about the problem and mark each one fact or assumption.
+3. Put the heaviest assumptions through five questions.
+4. Split the problem into parts and price each one.
+5. Build three different solutions from the facts, before looking at how others do it.
+6. Design the cheapest test that could prove the best option wrong.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Go to the project you want to work on:
+
+```bash
+cd ~/your-project
+```
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in the project folder. If the project already has a `CLAUDE.md`, append it.
+
+### Step 3: Start Working
+
+```bash
+claude
+```
+
+Type "/first-principles" followed by the problem. Claude will ask you about anything only you can confirm, such as your goals, limits and numbers.
+
+---
+
+## The Five Questions
+
+Claude asks these about each assumption that carries weight:
+
+- How do I know it's true?
+- Where did it come from?
+- Who gains if I believe it?
+- What would prove it wrong?
+- What would I do if it weren't true?
+
+---
+
+## What You Get Back
+
+- The goal in one sentence
+- A table of beliefs, each marked fact or assumption, with how it was checked
+- The assumptions that fell, and what replaced them
+- Three options with trade-offs
+- A recommendation and the reason for it
+- The test to run before you commit
+
+---
+
+## Tips & Best Practices
+
+- **Bring your real numbers.** A cost or a deadline you can confirm turns an assumption into a fact.
+- **Put useful files in the folder.** Contracts, reports, logs or code give Claude something to check against.
+- **Read the table first.** If a belief is marked as a fact and you don't agree, say so before reading the options.
+- **Run the test.** It's there because one belief is still holding up the whole recommendation.
+
+---
+
+## Limitations
+
+- It's slower than asking for advice. Use it for decisions that are costly to get wrong.
+- A fact is only as good as the check behind it. Claude can only check what it can read, run or look up.
+- For engineering and manufacturing questions, [Elon Musk Engineering & First-Principles Thinking Partner](/playbooks/elon-musk-first-principles-thinking) applies a fixed five-step process instead.

@@ -1,0 +1,75 @@
+---
+title: "Prune Complexity: Shrink a Codebase Without Changing What It Does"
+description: "Removes needless layers, options and helpers from a codebase, tightens its types and proves with tests and measurements that behaviour stayed the same"
+seoHook: "AI-written code tends to grow wrappers, options and defensive checks that nobody asked for. This playbook has Claude pin down what the code does today, cut everything that doesn't earn its place, and show you the numbers for each area."
+targetAudience: "developers cleaning up AI-generated code, tech leads dealing with an over-engineered codebase, engineers inheriting a project, TypeScript teams moving to strict mode"
+exampleUseCase: "\"/prune-complexity src/billing\" → Tests that lock in current behaviour, a baseline of lines and cyclomatic complexity, wrapper layers inlined and unused options removed, loose types replaced with exhaustive unions, and a before-and-after table with whatever blocked a bigger cut"
+category: "developer-tools"
+difficulty: "advanced"
+timeToSetup: "5 minutes"
+author: "sorrycc"
+sourceUrl: "https://github.com/sorrycc/skills/tree/main/skills/prune-complexity"
+tags: ["refactoring", "code-quality", "complexity", "typescript", "linting", "technical-debt"]
+createdAt: "2026-12-28"
+---
+
+## What This Does
+
+Claude removes accidental complexity: the parts that exist because of how the code was written, not because the problem needs them. It's adapted from the `prune-complexity` skill by sorrycc.
+
+The target is 10x fewer lines and 10x lower cyclomatic complexity (a count of the paths through the code), with 3x as the floor. Claude gets there in three ways:
+
+- **Cut.** Inline layers that hide nothing, and delete code built for a need that never came.
+- **Tighten the types.** Model state so that invalid combinations can't be written, and parse input once at the edge.
+- **Use a strict linter.** Fix what it flags instead of suppressing it.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Use a project under git, with a clean working tree:
+
+```bash
+cd ~/your-project
+git status
+```
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in the project folder. If the project already has a `CLAUDE.md`, append it.
+
+### Step 3: Start Working
+
+```bash
+claude
+```
+
+Type "/prune-complexity" followed by a folder. Starting with one folder keeps the change small enough to review.
+
+---
+
+## When It's Done
+
+- The tests that lock in current behaviour pass
+- The type checker passes in strict mode
+- The linter reports zero warnings
+- You have before and after numbers for each area
+
+---
+
+## Tips & Best Practices
+
+- **Read the new tests first.** They define what "unchanged" means. If one is missing, say so before the cutting starts.
+- **Commit in small steps.** One area per commit makes it easy to undo a cut you disagree with.
+- **List your public APIs.** Tell Claude what outside callers depend on so it stays put.
+- **Run [Prune Dead Code](/playbooks/prune-dead-code) first.** There's no point simplifying code that nothing uses.
+
+---
+
+## Limitations
+
+- 3x isn't always possible. Where the problem itself is complex, Claude names the blocker and shows the smallest version left.
+- Fewer lines isn't always clearer. Reject any cut that makes the code harder to read.
+- The type advice fits languages with strong type systems best, such as TypeScript, Rust, Kotlin and Swift.

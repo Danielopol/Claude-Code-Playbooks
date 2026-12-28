@@ -1,0 +1,84 @@
+---
+title: "Go Faster: Make an App 10-100x Faster Where Users Wait"
+description: "Sets hard speed targets for every path users wait on, fixes the biggest cost first and proves each gain with a benchmark and a regression check"
+seoHook: "Average speed on a fast laptop hides what your slowest users go through. This playbook has Claude measure the worst cases on realistic devices, redesign what tuning can't fix, and prove every gain with before-and-after numbers."
+targetAudience: "frontend and full-stack engineers, mobile and desktop app developers, performance engineers, technical founders with a slow product, tech leads setting speed budgets"
+exampleUseCase: "\"/go-faster our dashboard is slow with large accounts\" → Baseline p99 for each path, flame graphs that show the biggest cost, a redesigned list that renders only visible rows, benchmarks run before and after, a check that fails if a number gets worse, and the hard limit for anything still short of target"
+category: "developer-tools"
+difficulty: "advanced"
+timeToSetup: "5 minutes"
+author: "sorrycc"
+sourceUrl: "https://github.com/sorrycc/skills/tree/main/skills/go-faster"
+tags: ["performance", "optimization", "benchmarks", "profiling", "frontend", "latency"]
+createdAt: "2026-12-28"
+---
+
+## What This Does
+
+Claude treats speed as something users feel, and works on every path where they wait: first load, clicks, navigation, data loading, search, large inputs and idle use. It's adapted from the `go-faster` skill by sorrycc.
+
+It aims for 10-100x, not a few percent. If tuning can't get there, it changes the design. It judges results at p99 (the slowest 1% of cases) and the worst case, not the average.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Use a project under git, with a clean working tree:
+
+```bash
+cd ~/your-project
+git status
+```
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in the project folder. If the project already has a `CLAUDE.md`, append it.
+
+### Step 3: Start Working
+
+```bash
+claude
+```
+
+Type "/go-faster", with a screen or path if you want to start somewhere specific.
+
+---
+
+## The Targets
+
+| Area | Target |
+|---|---|
+| Response to input | Visible change within 100 ms |
+| Work over 1 second | Shows progress |
+| Work over 10 seconds | Shows progress and a way to cancel |
+| Scrolling, typing, animation | 16.7 ms per frame at 60 Hz, 8.33 ms at 120 Hz |
+| Layout shift on the web | CLS below 0.1 |
+| Idle | No CPU work, redraws or polling |
+
+---
+
+## What Counts as Proof
+
+- A benchmark or scripted trace for each path that changed
+- Enough runs before and after to compare them statistically
+- A check that fails when a number gets worse
+- The same behaviour as before, with nearby tests still passing
+
+---
+
+## Tips & Best Practices
+
+- **Describe your worst case.** The largest account, the oldest phone, the slowest network. That's where the work starts.
+- **Work on a branch.** Redesigns touch a lot of code, so review them in pieces.
+- **Take one path at a time in a large app.** Ask for a baseline of everything first, then choose.
+- **Keep the regression checks.** They're what stops the gain from fading.
+
+---
+
+## Limitations
+
+- 10-100x isn't always possible. For those paths you get the current p99 and the limit that blocks it, such as a network round trip or a third-party service.
+- Claude needs to run the app and its profiling tools. Without that, it can only suggest changes.
+- Numbers from a development machine don't replace measurements from real users.

@@ -1,0 +1,81 @@
+---
+title: "Verified Agent Swarm: Parallel Workers, Independent Checks"
+description: "Splits a large task across parallel subagents that own different files, has a separate verifier check each commit against its done criteria, and merges only what passes"
+seoHook: "Running several coding agents at once is easy. Trusting what comes back is the hard part. This playbook puts an independent verifier between the workers and your branch, and a commit only merges with commands and results that show it works."
+targetAudience: "senior developers running several agents at once, tech leads with large refactors or migrations, platform engineers, teams that want evidence before agent code is merged"
+exampleUseCase: "\"/swarm add input validation to all 12 API routes workers=3\" → A table of workers with their files and done criteria, parallel commits on separate branches, a PASS, FAIL or UNVERIFIED verdict with evidence for each one, failed work sent back for rework, and a full test run on the merged result"
+category: "developer-tools"
+difficulty: "advanced"
+timeToSetup: "5 minutes"
+author: "sorrycc"
+sourceUrl: "https://github.com/sorrycc/skills/tree/main/skills/ikaga-swarm"
+tags: ["subagents", "orchestration", "verification", "worktrees", "code-review", "agents"]
+createdAt: "2026-12-28"
+---
+
+## What This Does
+
+Claude acts as coordinator. It splits the work, but doesn't write feature code itself.
+
+1. **Split.** Each worker owns its own files and gets done criteria that a command can settle.
+2. **Send.** Workers run at the same time, each in its own git worktree and branch.
+3. **Verify.** A separate agent checks each commit. It treats the worker's report as a claim, not evidence.
+4. **Merge.** Only commits with a `PASS` go in, one at a time.
+5. **Test.** Claude runs the full build and tests on the merged result.
+
+It's adapted from the `ikaga-swarm` skill by sorrycc. The original sends its workers through a separate Mac app called Ikaga. This version follows the same process with Claude Code's own subagents, so you don't need that app.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Use a project under git, with a clean working tree:
+
+```bash
+cd ~/your-project
+git status
+```
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in the project folder. If the project already has a `CLAUDE.md`, append it.
+
+### Step 3: Start Working
+
+```bash
+claude
+```
+
+Type "/swarm" followed by the task. Add `workers=2` to change how many run at once; the default is 4.
+
+---
+
+## The Three Verdicts
+
+| Verdict | Meaning | What happens |
+|---|---|---|
+| `PASS` | The verifier ran it and it holds | Merged |
+| `FAIL` | Something is wrong, with steps to reproduce it | Sent back, up to 2 times |
+| `UNVERIFIED` | It couldn't be checked | Not merged, and you're told what's missing |
+
+For a bug fix, the verifier also undoes the fix to confirm that the new tests fail without it.
+
+---
+
+## Tips & Best Practices
+
+- **Give clear done criteria.** "Every route rejects an empty body with a 400" can be checked. "Better validation" can't.
+- **Choose work that splits by file.** If every part touches the same file, a swarm won't help, and the template tells Claude to say so.
+- **It works for research too.** Workers split by question, and the verifier checks claims against their sources.
+- **Pushing is up to you.** The template never pushes. Look at the merged result first.
+
+---
+
+## Limitations
+
+- **It uses many more tokens than one session,** because every part is written once and checked again.
+- **It needs git and a clean working tree.**
+- **The verifier is also an AI model.** It doesn't replace your own review of important changes.
+- **This is an adaptation.** The original's script for tracking workers across sessions isn't included.

@@ -1,0 +1,81 @@
+---
+title: "Create a Claude Code Skill: Quick Scaffold"
+description: "Drafts a complete SKILL.md with the right frontmatter, save location and trigger wording, and writes the files only after you confirm"
+seoHook: "A Claude Code skill that never loads, or loads at the wrong moment, usually has a frontmatter problem. This playbook has Claude pick the right type of skill, write a description that triggers when it should, and show you the full draft before saving anything."
+targetAudience: "developers building their first Claude Code skill, teams turning repeated prompts into commands, technical leads sharing conventions through a repository, power users tidying up a folder of old prompts"
+exampleUseCase: "\"/create-skill a command that writes our release notes from merged PRs\" → A proposed save path (.claude/skills/release-notes/SKILL.md), a full draft set to run only as /release-notes, the few tools it needs pre-approved, and two tests to try once you confirm"
+category: "developer-tools"
+difficulty: "beginner"
+timeToSetup: "2 minutes"
+author: "sorrycc"
+sourceUrl: "https://github.com/sorrycc/skills/tree/main/skills/create-skill"
+tags: ["skills", "claude-code", "frontmatter", "automation", "scaffolding"]
+createdAt: "2026-12-28"
+---
+
+## What This Does
+
+Claude turns a short description into a working skill folder. It's adapted from the `create-skill` skill by sorrycc, with the field list checked against the Claude Code documentation on 28 December 2026.
+
+It makes four decisions with you:
+
+1. **Where it lives.** In the project by default, or in your home folder if you say "global".
+2. **What type it is.** Reference skills load by themselves. Task skills only run when you type their name.
+3. **What the description says.** This text decides whether Claude loads the skill, so the main use case goes first.
+4. **Which optional fields it needs.** Usually very few.
+
+You see the full draft and the save path first. Nothing is written until you confirm.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Go to the project you want to work on:
+
+```bash
+cd ~/your-project
+```
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in the project folder. If the project already has a `CLAUDE.md`, append it.
+
+### Step 3: Start Working
+
+```bash
+claude
+```
+
+Type "/create-skill" followed by what the skill should do. Add "global" to make it available in all your projects.
+
+---
+
+## Reference Skill or Task Skill?
+
+| | Reference skill | Task skill |
+|---|---|---|
+| Examples | Style guide, naming rules, domain knowledge | Deploy, commit, generate a report |
+| Who starts it | Claude, when it's relevant | You, by typing `/name` |
+| Key setting | None needed | `disable-model-invocation: true` |
+
+Use a task skill for anything with side effects.
+
+---
+
+## Tips & Best Practices
+
+- **Write the description in your users' words.** Include the phrases someone would really type.
+- **Put the main use first.** The description and `when_to_use` are cut at 1,536 characters in the skill listing.
+- **Say what to do, not why.** The instructions stay in context once the skill loads.
+- **Move long material out.** Put references and scripts in separate files that Claude reads only when needed.
+- **Test both ways.** Try the natural phrasing and the `/name` command, then compare a session with the skill to one without it.
+
+---
+
+## Limitations
+
+- It creates a first draft. It doesn't measure whether the skill improves results; [Evaluate a Skill With Blind Tests](/playbooks/skill-eval-blind-testing) does that.
+- Many of the optional fields work only in Claude Code. A skill you upload to claude.ai can use fewer of them.
+- For a longer guided process that starts from domain research, use [Vibe Skill Creator](/playbooks/vibe-skill-creator).

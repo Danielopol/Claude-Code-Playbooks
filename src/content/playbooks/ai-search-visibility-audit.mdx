@@ -1,0 +1,99 @@
+---
+title: "AI Search Visibility Audit: Who Does AI Recommend Instead of You?"
+description: "Asks AI engines the questions your buyers ask, scores who gets recommended, works out why you lost each question and ends with a ranked list of fixes"
+seoHook: "Being mentioned by ChatGPT isn't the same as being recommended, and most visibility scores mix the two up. This playbook asks the questions your buyers really type, counts who gets picked, and gives every question you lost a reason you can act on."
+targetAudience: "founders checking how AI describes their product, marketing managers, SEO specialists moving into AI search, developer tool companies, agencies running audits for clients"
+exampleUseCase: "\"Run an AI visibility audit for example.com\" → 24 buyer questions to approve, answers from Claude plus a paste pack for ChatGPT and Gemini, a scoreboard against each competitor, a reason for every lost question, wrong facts traced to the page they came from, and 5 to 15 ranked fixes with the top 3 drafted"
+category: "marketing-content"
+difficulty: "intermediate"
+timeToSetup: "5 minutes"
+author: "Jam (OpenAEO)"
+sourceUrl: "https://github.com/wespreadjam/openaeo/tree/main/skills/openaeo"
+tags: ["aeo", "geo", "ai-search", "chatgpt", "brand-visibility", "competitor-analysis", "seo"]
+createdAt: "2026-12-28"
+---
+
+> **Disclosure:** this playbook is adapted from OpenAEO, a free skill made by Jam, which sells a paid AI visibility tool. We removed Jam's ad and sign-up steps. You don't need Jam to use it, and we haven't tested their product.
+
+## What This Does
+
+Claude runs one careful audit of how AI engines answer your buyers' questions. AEO (answer engine optimization) and GEO (generative engine optimization) are two names for this kind of work.
+
+1. **Write the questions.** 24 that never name your brand, in your industry's words and in your buyers' own words.
+2. **Collect the answers.** Claude asks itself in clean sessions. You paste the questions into ChatGPT, Gemini, Perplexity, Google AI Mode or Copilot.
+3. **Score them.** Mentions, recommendations and citations are counted separately, for you and each competitor.
+4. **Find out why.** Claude compares the pages AI cites with yours, checks your site, and traces wrong facts to their source.
+5. **Rank the fixes.** Every fix points to the evidence behind it. Claude drafts the ones you choose.
+
+---
+
+## Quick Start
+
+### Step 1: Create a Project Folder
+
+```bash
+mkdir -p ~/Documents/ai-visibility-audit
+```
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in that folder.
+
+### Step 3: Start the Audit
+
+```bash
+cd ~/Documents/ai-visibility-audit
+claude
+```
+
+Say "Run an AI visibility audit for example.com", with your own domain. Check the list of questions carefully before you approve it, because every later step depends on it.
+
+---
+
+## Mentioned, Recommended or Cited?
+
+| Term | What it means |
+|---|---|
+| Mentioned | The answer names your brand, perhaps only in passing |
+| Recommended | The answer presents you as a good choice for this buyer |
+| Cited | The answer links to your site as a source |
+
+An answer can cite your blog and still recommend three competitors.
+
+---
+
+## The Five Reasons You Lose a Question
+
+| Reason | What to do |
+|---|---|
+| **Open ground:** no vendor is recommended | Publish the clearest answer to that question |
+| **Not in the running:** you aren't named or cited | Get onto the pages the answer cites |
+| **Cited, not picked:** your page is only a source | Add who it's for, prices and a comparison |
+| **Named, not picked:** others are preferred | Answer the reason the AI gives |
+| **Wrong facts:** you're described incorrectly | Fix the page the claim came from |
+
+---
+
+## Tips & Best Practices
+
+- **Use your buyers' words.** Paste in sales notes or support tickets if you have them. "My password reset emails go to spam" can give very different results from "best transactional email API".
+- **Use a temporary chat in each app.** Your own history can change the answer.
+- **Ask the important questions three times.** Answers change from run to run, and a single difference may be chance.
+- **Look at YouTube and Reddit early.** In 267 answers that Jam says it collected in November 2026, those were the two most cited sources. That's the vendor's own data, and we haven't checked it.
+- **Keep the `aeo` folder.** Ask the same questions again two to four weeks after your fixes go live.
+
+---
+
+## Limitations
+
+- **Part of it is manual.** Pasting 24 questions into two apps takes about an hour.
+- **It's a snapshot.** It shows what AI said on one day, in one country, and can't promise a ranking.
+- **The Claude runs use your plan's limits.** 24 questions means at least 24 separate sessions.
+- **Claude scores the answers by reading them.** Spot-check a few against the saved files.
+- **The original's scripts aren't included.** OpenAEO comes with Python helpers for scoring and site checks. This version does those steps without them.
+
+---
+
+## Similar Playbooks
+
+[Evidence-Based GEO Audit](/playbooks/evidence-based-geo-audit) scores how easy a page is for AI to quote. This one starts from the answers and works back to the reasons.

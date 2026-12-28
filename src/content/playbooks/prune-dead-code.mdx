@@ -1,0 +1,78 @@
+---
+title: "Prune Dead Code: Delete What Nothing Uses"
+description: "Finds code, dependencies, flags and assets with no live path from a real entry point, deletes them and checks after each deletion that nothing changed"
+seoHook: "Every codebase carries functions nobody calls and packages nobody imports, and everyone is afraid to delete them. This playbook traces what your entry points really reach, removes the rest, and checks the results after every deletion."
+targetAudience: "developers maintaining older codebases, tech leads planning a cleanup, engineers taking over a project, teams with slow builds or large bundles"
+exampleUseCase: "\"/prune-dead\" → A map of what the real entry points reach, unused functions, packages, flags and assets deleted step by step with tests compared after each one, a before-and-after table of lines, files, dependencies and build size, and a list of what looks dead but has to stay"
+category: "developer-tools"
+difficulty: "intermediate"
+timeToSetup: "5 minutes"
+author: "sorrycc"
+sourceUrl: "https://github.com/sorrycc/skills/tree/main/skills/prune-dead"
+tags: ["dead-code", "cleanup", "dependencies", "refactoring", "bundle-size"]
+createdAt: "2026-12-28"
+---
+
+## What This Does
+
+Claude works the way a linker does: start from the real entry points, follow everything they reach, and treat the rest as a candidate for deletion. It's adapted from the `prune-dead` skill by sorrycc.
+
+It looks for:
+
+- Dead code and duplicate helpers
+- Unused dependencies
+- Feature flags that never change
+- Unused config, assets and strings
+
+The aim is to cut at least 15% of the code. If that isn't possible, you get the real number and the reason.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Use a project under git, with a clean working tree:
+
+```bash
+cd ~/your-project
+git status
+```
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in the project folder. If the project already has a `CLAUDE.md`, append it.
+
+### Step 3: Start Working
+
+```bash
+claude
+```
+
+Type "/prune-dead". If your project has unusual entry points, such as scheduled jobs or plugins, name them in the same message.
+
+---
+
+## What You Get Back
+
+- A table of lines, files, dependencies and build size, before and after
+- A list of things that look dead but have to stay, with the reason for each
+
+This template adds one step to the original. Before deleting anything, Claude checks for uses a search can miss, such as names built at runtime, framework conventions and build scripts.
+
+---
+
+## Tips & Best Practices
+
+- **Work on a branch,** and read the "has to stay" list before you merge.
+- **Name outside callers.** If another project imports from this one, Claude can't see that.
+- **Run the real build, not only the tests.** Some missing files only show up there.
+- **Follow up with [Prune Redundant Tests](/playbooks/prune-tests).** Tests for deleted code often go too.
+
+---
+
+## Limitations
+
+- Static analysis can't see every use. Languages with a lot of runtime lookup, such as Python, Ruby and PHP, need more care.
+- The check compares test and output results, so untested behaviour can change without anyone noticing.
+- A small or well-kept project may have little to remove.

@@ -1,0 +1,81 @@
+---
+title: "Go Better: One Round of Product Polish With Parallel Agents"
+description: "Walks your product, logs the friction it finds, fixes the worst points with parallel subagents in separate worktrees, then merges and logs the round"
+seoHook: "Small annoyances pile up because none of them is worth a ticket. This playbook has Claude walk your product as a new user and as a daily one, write down what gets in the way, and fix the worst few in one round with before-and-after proof."
+targetAudience: "solo developers and small teams polishing a product, frontend engineers, indie makers before a launch, technical founders with a long list of small fixes"
+exampleUseCase: "\"/go-better 3\" → A friction log of the main screens, three separate targets fixed at once by subagents on their own branches, tests rerun before each merge, and a summary with commits, before-and-after numbers, screenshots and what's left in the backlog"
+category: "developer-tools"
+difficulty: "advanced"
+timeToSetup: "10 minutes"
+author: "sorrycc"
+sourceUrl: "https://github.com/sorrycc/skills/tree/main/skills/go-better"
+tags: ["subagents", "ux", "polish", "worktrees", "frontend", "automation"]
+createdAt: "2026-12-28"
+---
+
+## What This Does
+
+Each run is one round of polish. It's adapted from the `go-better` skill by sorrycc.
+
+1. **Learn the project.** On the first run, Claude notes how to build and test it, its design rules, and a backlog of friction points.
+2. **Pick targets.** Up to three by default, worst first, with no two touching the same files.
+3. **Fix them in parallel.** One subagent per target, each in its own git worktree and branch.
+4. **Merge one at a time.** Tests rerun before each merge. A merge that breaks the build is reverted.
+5. **Log the round.** The backlog carries over, so the next run starts where this one stopped.
+
+One change from the original, which pushes to your remote by default: this version merges locally and pushes only if you ask.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Use a project under git, with a clean working tree:
+
+```bash
+cd ~/your-project
+git status
+```
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in the project folder. If the project already has a `CLAUDE.md`, append it.
+
+### Step 3: Start Working
+
+```bash
+claude
+```
+
+Type "/go-better", or "/go-better 2" to use two subagents. Run it again whenever you want another round.
+
+---
+
+## The Standards It Applies
+
+Your project's own rules come first. Where they say nothing, the subagents aim for these:
+
+- Every click or key shows a change within 100 ms.
+- Hovering, loading and state changes never move other elements.
+- Things used many times a day don't animate.
+- Empty, loading, error and offline states all look finished.
+- Nothing gets slower, with numbers from before and after.
+
+---
+
+## Tips & Best Practices
+
+- **Start on a separate branch.** Everything merges into the branch you're on, so you can review the round before it reaches your main branch.
+- **Read the backlog after the first run.** It's in `.go-better/log.md`. Reorder it or delete what you don't care about.
+- **Start with one or two subagents.** Raise the number once you trust the results.
+- **It works without a screen too.** For a command-line tool or library, it polishes output and commands.
+
+---
+
+## Limitations
+
+- **Claude picks the targets and details itself.** It writes down why, so review the commits before you push.
+- **It needs git and a clean working tree.** If there are uncommitted changes, it stops.
+- **Parallel subagents use a lot of tokens.** A round costs far more than a single session.
+- **Weak tests mean weak protection.** The merge check is only as good as your test suite.

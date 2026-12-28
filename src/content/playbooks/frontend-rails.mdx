@@ -1,0 +1,101 @@
+---
+title: "Frontend Rails: Themed Pages Checked in a Real Browser"
+description: "A working guide to sorrycc's frontend skill: eight ready-made themes, a component set and a browser check that opens the page, uses it and reports what's wrong"
+seoHook: "AI-built pages often look fine in a screenshot, then fall apart on a phone, with a long name, or when you press Tab. This playbook starts from a finished theme and has a browser check try the page before you do."
+targetAudience: "developers without a design background, indie makers building landing pages, teams building dashboards and admin screens, frontend engineers polishing an existing app"
+exampleUseCase: "\"Build a settings page for our API tool\" → A page built on the cold-tool theme with loading, empty and error states, opened at three screen widths, clicked and tabbed through by the browser check, reviewed by a fresh agent as a first-time user, with a Before, After, Why table of the fixes"
+category: "creative-design"
+difficulty: "intermediate"
+timeToSetup: "10 minutes"
+author: "sorrycc"
+sourceUrl: "https://github.com/sorrycc/skills/tree/main/skills/frontend-rails"
+tags: ["frontend", "ui-design", "css", "accessibility", "playwright", "design-system"]
+createdAt: "2026-12-28"
+---
+
+## What This Does
+
+This is a guide to installing and using the `frontend-rails` skill by sorrycc. The skill gives Claude finished themes and components, then checks the result in a browser.
+
+It does two jobs:
+
+- **Build** a new landing page, app screen or report.
+- **Audit or polish** a page you already have, in any framework, without moving it to a new theme.
+
+You can see sample pages in the [author's demo](https://sorrycc.github.io/frontend-rails/examples/).
+
+---
+
+## Quick Start
+
+### Step 1: Install the Skill
+
+You need Node.js and git.
+
+```bash
+git clone --depth 1 https://github.com/sorrycc/skills /tmp/sorrycc-skills
+mkdir -p ~/.claude/skills
+cp -r /tmp/sorrycc-skills/skills/frontend-rails ~/.claude/skills/
+cd ~/.claude/skills/frontend-rails/gate && npm install
+```
+
+If the check can't find a browser, run `npx playwright install chromium` in the same folder.
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in your project folder. It tells Claude when and how to use the skill.
+
+### Step 3: Start Working
+
+```bash
+cd ~/your-project
+claude
+```
+
+Type "/frontend-rails" followed by what you want, such as "build a landing page for my bakery" or "polish the projects page at localhost:3000".
+
+---
+
+## The Themes
+
+| Theme | Good for |
+|---|---|
+| `editorial-ink` | Essays, reports, publications |
+| `warm-craft` | Cafés, shops, small businesses |
+| `cold-tool` | Developer tools, SaaS, settings |
+| `dense-ledger` | Tables, finance, dashboards |
+| `mono-print` | Portfolios, agencies, events |
+| `soft-consumer` | Consumer apps, onboarding, booking |
+| `tech-docs` | Documentation, changelogs |
+| `bold-brand` | Launches and campaigns |
+
+Each one has light and dark modes, and you can swap in your brand colour.
+
+---
+
+## What the Browser Check Looks At
+
+- Contrast, tap targets and overflow at 1440, 768 and 390 pixels wide
+- Animation length and type, and the page with reduced motion on
+- Every state: loading, empty, error and filled
+- What happens with long labels and long data
+- Hover, press, Escape and Tab on every control
+- Button wording, plurals and missing labels
+
+---
+
+## Tips & Best Practices
+
+- **Name the main task.** "Start a deploy" gives the first-time-user test something to try.
+- **Say what you don't like.** Rejections go into `DESIGN.md`, and the check fails any later page that repeats them.
+- **Ask for three versions when you're stuck.** The skill can show them side by side so you can choose.
+- **For an audit only, say so.** Claude then reports without changing anything.
+
+---
+
+## Limitations
+
+- **It runs code on your machine.** The check is a set of Node.js scripts that open pages in a browser through Playwright. Read them before installing.
+- **The template needs the skill.** On its own it's only a guide.
+- **It doesn't replace real users.** The first-time-user test is another AI agent.
+- **Themes have a recognisable look.** Change the colours and fonts if you need something distinctive.

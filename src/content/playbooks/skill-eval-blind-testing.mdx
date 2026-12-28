@@ -1,0 +1,81 @@
+---
+title: "Evaluate a Skill With Blind Tests"
+description: "Tests a Claude skill, or a change to it, against a control and a no-skill placebo with blind graders, then recommends promote, trim or reject"
+seoHook: "Most skills are kept because they feel helpful, and nobody checks whether Claude does just as well without them. This playbook runs the comparison properly, with a control, a placebo and graders that don't know which version they're reading."
+targetAudience: "developers maintaining Claude Code skills, prompt engineers comparing versions, teams deciding which shared skills to keep, skill authors preparing a release"
+exampleUseCase: "\"/eval-skill release-notes, does the shorter version work as well?\" → A test plan to approve, then blind runs of the current, shorter and no-skill versions on real past tasks, ending with the difference from the control, its confidence interval, tokens used, and a recommendation to promote, trim or reject"
+category: "developer-tools"
+difficulty: "advanced"
+timeToSetup: "10 minutes"
+author: "sorrycc"
+sourceUrl: "https://github.com/sorrycc/skills/tree/main/skills/eval-skill"
+tags: ["skills", "evaluation", "testing", "prompt-engineering", "ab-testing", "agents"]
+createdAt: "2026-12-28"
+---
+
+## What This Does
+
+Claude designs and runs a controlled test of a skill. It's adapted from the `eval-skill` skill by sorrycc.
+
+The versions being compared are called arms:
+
+| Arm | Why it's there |
+|---|---|
+| Control | The skill as it is today |
+| The change | The version you want to test |
+| Leave-one-out | The skill with one part removed, to see which parts matter |
+| No skill | Shows whether the skill helps at all |
+| A/A | The control against itself, to show how much results vary by chance |
+
+Each arm runs on the same tasks at least twice. Graders see the results without knowing which arm produced them.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Go to the project you want to work on:
+
+```bash
+cd ~/your-project
+```
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in the project folder. If the project already has a `CLAUDE.md`, append it.
+
+### Step 3: Start Working
+
+```bash
+claude
+```
+
+Type "/eval-skill" followed by the skill's name and, if you have one, the change to test. Claude shows you the plan first. Check the tasks and the number of runs, then approve it.
+
+---
+
+## How the Verdict Works
+
+- **Promote** when the gain over the control holds up on tasks that weren't used for tuning, and is larger than the A/A difference.
+- **Trim** when removing a part changes nothing.
+- **Reject** when the change doesn't beat the control.
+- **Delete the skill** when having no skill does just as well.
+
+---
+
+## Tips & Best Practices
+
+- **Use real past requests.** Invented tasks tend to favour whatever the skill already does.
+- **Include a task where the skill should stay out of the way.** Overreach is easy to miss.
+- **Label a few results yourself.** The graders are calibrated against your judgement.
+- **Read the before-and-after pairs.** Numbers can hide a change in tone you'd notice straight away.
+
+---
+
+## Limitations
+
+- **It costs tokens.** Five arms, six tasks and two trials is already 60 runs before grading. Ask for a smaller plan if that's too much.
+- **Two model families work best for grading.** If you only have Claude, the report should say so.
+- **Small tests give wide intervals.** A tie can mean there wasn't enough data.
+- **The original includes scripts that this template doesn't.** The [source folder](https://github.com/sorrycc/skills/tree/main/skills/eval-skill) has a harness for skills that output text. Read its scripts before you run them.

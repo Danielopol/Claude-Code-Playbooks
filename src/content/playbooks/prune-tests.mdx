@@ -1,0 +1,75 @@
+---
+title: "Prune Redundant Tests Without Losing Coverage"
+description: "Uses mutation testing to find tests that catch nothing the others miss, then cuts the suite to the smallest set with the same bug-catching power"
+seoHook: "A slow test suite is often full of tests that check the same thing twice, but guessing which ones to delete is risky. This playbook plants small bugs, records which tests catch each one, and keeps only the tests you need to catch them all."
+targetAudience: "engineers with slow CI pipelines, tech leads maintaining large test suites, teams with a lot of AI-generated tests, quality engineers"
+exampleUseCase: "\"/prune-tests packages/api\" → A matrix of planted bugs against every test that catches them, a list of essential tests with the bug only they catch, redundant tests and their fixtures deleted, and a table showing fewer tests, less runtime and an equal or higher mutation score"
+category: "developer-tools"
+difficulty: "advanced"
+timeToSetup: "10 minutes"
+author: "sorrycc"
+sourceUrl: "https://github.com/sorrycc/skills/tree/main/skills/prune-tests"
+tags: ["testing", "mutation-testing", "ci", "test-suite", "code-quality"]
+createdAt: "2026-12-28"
+---
+
+## What This Does
+
+Claude measures what each test really catches, then deletes the ones that add nothing. It's adapted from the `prune-tests` skill by sorrycc.
+
+It relies on mutation testing. A mutant is a small deliberate bug, such as a flipped condition. A test "kills" a mutant when it fails because of it.
+
+1. **Build a full kill matrix.** Every mutant against every test that reaches it, recording all the tests that kill it.
+2. **Keep the essential tests.** The ones that are the only killer of some mutant.
+3. **Cover the rest cheaply.** Choose the fastest tests that kill the remaining mutants.
+4. **Delete the others,** with the fixtures and mocks only they used.
+
+The aim is a suite 10x smaller and faster that misses no planted bug it catches today.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Use a project under git, with a clean working tree:
+
+```bash
+cd ~/your-project
+git status
+```
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in the project folder. If the project already has a `CLAUDE.md`, append it.
+
+### Step 3: Start Working
+
+```bash
+claude
+```
+
+Type "/prune-tests" with a folder or package. Start small, because the matrix takes time to build.
+
+---
+
+## Why the Full Matrix Matters
+
+Most mutation tools stop at the first test that kills a mutant. That tells you the bug was caught, but not which other tests would have caught it, so you can't tell which ones are redundant. In PIT, the Java tool, the setting is `fullMutationMatrix`. Where a language has no tool, Claude plants the bugs by hand.
+
+---
+
+## Tips & Best Practices
+
+- **Fix flaky tests first.** The matrix is built twice and results that differ are dropped, so flaky tests cost you accuracy.
+- **Read the "out of scope" list.** Tests for config, SQL, templates and performance kill no mutants but may still matter. They're kept.
+- **Use the gaps list.** Mutants that no test catches show you where a new test would help.
+- **Run the kept suite in random order.** This finds tests that only passed because a deleted one set something up.
+
+---
+
+## Limitations
+
+- **It's slow.** Running every mutant against every test can take hours on a large project.
+- **Mutants aren't real bugs.** Two tests that kill the same mutants may still describe different requirements. Keep any test that documents a rule you care about.
+- **10x isn't guaranteed.** Claude names the slow tests that are the only ones to catch their bug.

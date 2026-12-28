@@ -10,6 +10,21 @@ import { BlogPost } from '@/types/blog';
  */
 export const internalBlogPosts: BlogPost[] = [
   {
+    id: 'ai-job-interview-what-to-expect',
+    slug: 'ai-job-interview-what-to-expect',
+    title: 'Your Next Interview May Be With an AI: What 70,000 Real Applications Showed',
+    description: 'In a hiring experiment with 70,000 applications, people interviewed by an AI got slightly more job offers than people interviewed by a recruiter. Here is why, where AI interviews still go wrong, and how to prepare for one.',
+    category: 'guide',
+    difficulty: 'basic',
+    readingTime: '9 min read',
+    featured: true,
+    thumbnailType: 'default',
+    thumbnailTitle: 'AI Job Interviews',
+    tags: ['ai job interview', 'ai interviewer', 'how to prepare for an ai interview', 'one-way video interview', 'ai voice interview', 'interview preparation', 'job search ai'],
+    createdAt: '2026-12-28',
+    author: 'Claude Code Playbooks',
+  },
+  {
     id: 'can-recruiters-tell-you-used-ai',
     slug: 'can-recruiters-tell-you-used-ai',
     title: 'Can Recruiters Tell You Used AI? What the Tests Found',

@@ -232,7 +232,7 @@ export default function CanRecruitersTellYouUsedAiPage() {
         Here is the resume I&apos;m about to send. Act as a skeptical interviewer. Pick the five claims you would doubt most and ask me about them one at a time. After each answer, tell me whether it would convince you, and whether I should reword or remove the line. [paste your resume]
       </Prompt>
       <p>
-        For more practice, the <PlaybookLink href="/playbooks/interview-prep">Interview Prep System</PlaybookLink> builds mock questions and stories from your own experience.
+        For more practice, the <PlaybookLink href="/playbooks/interview-prep">Interview Prep System</PlaybookLink> builds mock questions and stories from your own experience. If the interviewer turns out to be a machine, read <PlaybookLink href="/blog/ai-job-interview-what-to-expect">what to expect from an AI interview</PlaybookLink>.
       </p>
 
       <h2 className={H2}>What These Studies Can&apos;t Tell You</h2>

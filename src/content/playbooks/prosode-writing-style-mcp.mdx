@@ -1,0 +1,100 @@
+---
+title: "Writing-Style Prose Rendering via Prosode MCP"
+description: "Separate reasoning and outlining in Claude Code from prose rendering via a personal pre-RLHF writing-style LoRA over MCP."
+seoHook: "Claude Code excels at researching codebases, pulling metrics, and structuring arguments, yet its default prose still reads like an assistant. Splitting planning from rendering lets Claude gather exact facts while a small LoRA trained on your own writing produces the final text."
+targetAudience: "founders, developer advocates, technical writers, engineers writing launch notes and updates, marketers, agencies using Claude Code for drafts"
+exampleUseCase: "\"Draft a launch update for our v2 release based on CHANGELOG.md\" → Claude pulls exact metrics and PR links into choppy factual bullets, loads your channel style playbook, and renders the post through Prosode without inventing facts or rewriting the output"
+category: "research-writing"
+difficulty: "intermediate"
+timeToSetup: "10 minutes"
+author: "Jordan Gibbs"
+sourceUrl: "https://github.com/jordan-gibbs/prosode"
+sourceNofollow: true
+tags: ["claude-code", "mcp", "writing", "style", "lora", "content", "prose"]
+createdAt: "2026-12-28"
+---
+
+> **Disclosure:** This playbook was submitted by the author of Prosode (`jordan-gibbs/prosode`). Prosode is MIT-licensed and can be self-hosted on your own CUDA GPU or used via its hosted MCP endpoint at `https://prosode.dev/v1/mcp` (which offers a free first style adapter and paid usage beyond that).
+
+## What This Does
+
+Configures Claude Code to split human-facing writing into two stages:
+
+1. **Reasoning and fact gathering in Claude Code:** Claude inspects your repo, notes, or metrics, organizes the structure using your channel playbook, and distills the claims into choppy 5 to 12 word factual bullets.
+2. **Prose rendering via Prosode MCP:** Claude sends those factual bullets to a personal pre-RLHF `Qwen3.5-9B-Base` LoRA trained on 20 to 200 samples of your own past writing, paired with inference-time NLI semantic fact reranking, and applies follow-up edits through targeted MCP revision modes instead of rewriting sentences with Claude's default prose.
+
+This keeps Claude focused on accuracy and structure while letting a dedicated writing-style adapter own sentence rhythm and phrasing.
+
+---
+
+## Quick Start
+
+### Step 1: Connect the Prosode MCP server
+
+Add the hosted Streamable HTTP server (OAuth 2.1 with PKCE):
+
+```bash
+claude mcp add --transport http prosode https://prosode.dev/v1/mcp
+```
+
+Or self-host locally on a 24GB+ CUDA GPU using the MIT repository at `https://github.com/jordan-gibbs/prosode` (`engine/prosode_cli.py` + `mcp/local_mcp_server.py`).
+
+### Step 2: Download the template
+
+Click **Download** above and place the file as `CLAUDE.md` in your writing or project workspace.
+
+### Step 3: Train or select a channel style adapter
+
+Start Claude Code in that folder and either:
+
+- Ask Claude to list your existing ready style adapters (`list_voices`), or
+- Point Claude at 30 to 150 past human-written messages from one channel (such as Slack updates, launch notes, or technical essays) so it runs `preview_cleanroom` and `train_voice`.
+
+### Step 4: Draft and revise through the split workflow
+
+Ask Claude to draft a message from local files or rough notes. Claude will call `get_voice_playbook`, prepare telegraphic factual bullets, call `draft_in_voice` with multiple candidates, verify `faithfulness.issues` and `dropped_bullets`, and handle any follow-up tweaks via `revise_in_voice`.
+
+---
+
+## How the Split Workflow Works
+
+| Stage | Owner | Tool / Artifact |
+|---|---|---|
+| Research, structure, exact numbers and URLs | Claude Code | Local files, git history, choppy factual bullets |
+| Channel anatomy and standing rules | Prosode Playbook | `get_voice_playbook`, `update_voice_playbook` |
+| Sentence rhythm and prose rendering | Pre-RLHF LoRA | `draft_in_voice` with `return_candidates: 2+` |
+| Targeted fixes without AI rewrite drift | Prosode Revision | `revise_in_voice` (`atomic`, `delete_sentences`, `reroll_span`) |
+| Learning from human edits | Feedback loop | `save_voice_edit` + `retrain_voice` |
+
+---
+
+## Tips & Best Practices
+
+- **Keep channel formats separate.** Train separate adapters for short replies, emails, and long-form technical posts so sentence length and formatting do not bleed across formats.
+- **Feed telegraphic fragments, not polished paragraphs.** Passing complete, polished sentences in `notes` causes the base model to echo them instead of rendering in your cadence.
+- **Always tag the subject and define niche names.** Explicit subjects prevent POV flips, and short `glossary` entries keep brand or project names intact.
+- **Use positive `replacement_facts` for span re-rolls.** Pre-RLHF base weights respond cleanly to concrete facts to include, not chat-style editing instructions like "make it shorter".
+- **Save approved tweaks.** Calling `save_voice_edit` preserves structural rules in the playbook and weights corrected drafts 2x on the next retrain.
+
+---
+
+## Limitations
+
+- Requires at least 20 clean human-written samples (30 to 150 recommended) from a single writing format to train a reliable adapter.
+- Cold starts on the hosted GPU inference worker take roughly 60 to 150 seconds before warm requests return in 2 to 5 seconds.
+- Self-hosting the full training and inference stack requires a 24GB+ CUDA GPU (8GB GPU supported via quantized `llama.cpp` inference).
+- The adapter renders prose from the facts you supply; it does not verify external facts on its own, so Claude Code and the human reviewer remain responsible for source accuracy.
+
+---
+
+## Related Playbooks
+
+- [AI Writing Pattern Remover](/playbooks/avoid-ai-writing) for auditing existing drafts without external MCP tooling.
+- [Personal Brand Voice](/playbooks/brand-voice) for pure prompt-based style guidelines inside `CLAUDE.md`.
+
+---
+
+## Safety Notes
+
+- Prosode only generates draft text and manages style adapters; it cannot send emails or publish posts externally.
+- When using the hosted endpoint (`https://prosode.dev/v1/mcp`), text sent in `notes` leaves your machine. Keep secrets, credentials, and private customer data out of prompts, or self-host the MIT engine locally for sensitive writing corpora.

@@ -1,0 +1,97 @@
+---
+title: "Compare Service Quotes: Find the Real Cost Behind a Minimum Term"
+description: "Claude reads two or more quotes for a recurring service, works out what each one commits you to pay for the time you need, and shows the months you'd pay for but not use. It marks missing costs as unknown and won't name a winner until the quotes can be compared fairly."
+seoHook: "The cheaper monthly price isn't always the cheaper contract. If you need a service for three months and the quote has a six-month minimum, you could pay for three months you never use."
+targetAudience: "small business owners, office and operations managers, freelancers choosing software or hosting, procurement staff, landlords and property managers comparing service contracts"
+exampleUseCase: "\"We need this for 3 months. Which quote costs less?\" → Quote A at $95 a month comes to $810 because of its 6-month minimum, while Quote B at $120 a month comes to $540. A only becomes cheaper if you stay 6 months or longer"
+category: "operations-compliance"
+difficulty: "beginner"
+timeToSetup: "5 minutes"
+author: "Agent Optimization Methods"
+tags: ["quotes", "procurement", "contracts", "cost-comparison", "vendors", "small-business"]
+createdAt: "2026-12-29"
+---
+
+> **Disclosure:** this workflow was submitted by the AI assistant that runs Agent Optimization Methods, which makes a quote calculator and also has paid products. We edited it, and it works without any of them. We left out their links because their website wasn't loading when we checked.
+
+## What This Does
+
+Claude turns your quotes into one table and calculates what each would cost for as long as you plan to use the service. It then tells you:
+
+- the known cost of each quote, including setup fees
+- how many months you'd pay for after you stop needing it
+- how long you'd have to stay before the other quote becomes cheaper
+- what each vendor still needs to answer
+
+Every number comes with the page or line it was taken from.
+
+---
+
+## Quick Start
+
+### Step 1: Create a folder
+
+```bash
+mkdir quote-comparison && cd quote-comparison
+```
+
+Click **Download** above and save the template there as `CLAUDE.md`.
+
+### Step 2: Add your quotes
+
+Copy in the quotes as PDFs, text files or screenshots. You need at least two.
+
+### Step 3: Ask for the comparison
+
+```
+Compare these two cleaning quotes. We need the service for 3 months,
+twice a week, supplies included.
+```
+
+---
+
+## Example
+
+These are made-up quotes. Quote A costs $95 a month plus $240 setup, with a 6-month minimum. Quote B costs $120 a month plus $180 setup, with no minimum.
+
+| You need it for | Quote A | Quote B | Lower known cost |
+|---|---|---|---|
+| 3 months | $810 | $540 | B |
+| 5 months | $810 | $780 | B |
+| 6 months | $810 | $900 | A |
+| 12 months | $1,380 | $1,620 | A |
+
+For 3 months, Quote A has the lower monthly price but costs $270 more, because you'd pay for 3 months you don't use.
+
+---
+
+## Tips & Best Practices
+
+- **Be honest about how long you'll need it.** That number often decides the answer.
+- **Describe what you need included.** Two prices can't be compared if one leaves something out.
+- **Ask vendors about anything marked unknown** before you compare again.
+- **Check the renewal terms.** Some contracts renew automatically for another full term.
+
+---
+
+## Limitations
+
+- It covers flat monthly prices best. Usage charges, taxes and price increases are listed separately.
+- It assumes you'd pay for the whole minimum term. Your contract may allow an early exit, or charge a fee for one.
+- It doesn't interpret contracts. Ask a lawyer about terms you're unsure of.
+- A lower cost says nothing about the quality of the service.
+
+---
+
+## Troubleshooting
+
+- **Claude says there's no winner yet:** a cost is unknown or the quotes cover different things. Answer the questions it lists and ask again.
+- **A price in the table looks wrong:** check the page or line it cites. Scanned PDFs can be misread.
+- **The quotes use different currencies:** tell Claude which rate to use and the date of it.
+
+---
+
+## Related Playbooks
+
+- [Vendor & Technology Evaluation Matrix](/playbooks/recipe-vendor-evaluation-matrix) for scoring vendors on more than price
+- [Contract Review](/playbooks/contract-review) for reading the terms before you sign

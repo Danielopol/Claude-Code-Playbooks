@@ -1,0 +1,111 @@
+---
+title: "Why Did Claude Code Cache Writes Go Up? A Controlled Comparison"
+description: "Claude compares two small groups of matched Claude Code sessions to find out why a repeated task now writes more tokens to the prompt cache. It checks tool calls, response counts and Bash output length, drops runs that don't match, and suggests one change to test next."
+seoHook: "The same task suddenly uses far more cache tokens, and it's tempting to blame the latest update. A comparison of six short runs can show whether the real cause is a noisy test command, extra steps or a bigger starting context."
+targetAudience: "developers who track Claude Code usage, teams paying for Claude Code through the API, tech leads comparing setups or versions, people who maintain CLAUDE.md files, hooks and MCP servers"
+exampleUseCase: "\"Our test task writes twice as many cache tokens as last month. Find out why\" → Three normal runs and three with a short test reporter: the tool calls match, but the longest Bash result is three times bigger in the normal runs, so test output is the first thing to cut"
+category: "developer-tools"
+difficulty: "advanced"
+timeToSetup: "30 minutes"
+author: "community"
+sourceUrl: "https://tracepair.nearbard17.chatgpt.site/claude-code-cache-writes"
+sourceNofollow: true
+tags: ["claude-code", "prompt-caching", "token-usage", "debugging", "cost-optimization", "benchmarking"]
+createdAt: "2026-12-29"
+---
+
+> **Disclosure:** this workflow was sent in without a name and links to TracePair, a log viewer for Claude Code sessions, so it may come from its makers. We edited it so that Claude reads the logs directly, and you don't need TracePair. We haven't tested their tool or run the full comparison.
+
+## What This Does
+
+When Claude Code sends a long conversation, it stores part of it in a prompt cache. New text has to be written to that cache, and on the API those writes cost more than ordinary input.
+
+This playbook helps you find out why the writes grew on a task you repeat:
+
+1. You choose one thing to test, such as shorter test output.
+2. You run the same prompt at least three times with it and three times without.
+3. Claude reads the six session logs, drops any that don't match and compares the rest.
+4. You get a likely cause, the evidence and one change to try.
+
+---
+
+## Quick Start
+
+### Step 1: Set up a separate folder
+
+Create a folder outside your project, such as `cache-check/`. Click **Download** above and save the template there as `CLAUDE.md`. This keeps the instructions out of the sessions you are measuring.
+
+### Step 2: Plan the test
+
+Open Claude Code in that folder and ask:
+
+```
+My test task in ~/projects/shop now writes more cache tokens than before.
+Help me plan a comparison of normal test output and a short reporter.
+```
+
+### Step 3: Run the sessions yourself
+
+Run each prompt in a new session in your project, switching between the two setups. Write down each session ID.
+
+### Step 4: Ask for the comparison
+
+```
+Group A sessions: <id>, <id>, <id>
+Group B sessions: <id>, <id>, <id>
+Compare them and tell me what changed.
+```
+
+---
+
+## Example: What the Patterns Mean
+
+| What you see | Where to look first |
+|---|---|
+| Same number of tool calls, longer Bash results | Noisy command output |
+| More tool calls | Extra steps, such as retries or more file reads |
+| The first response writes much more | A bigger CLAUDE.md, more MCP tools or more skills |
+| The two groups overlap | Nothing proven yet. Run more sessions |
+
+TracePair publishes [two made-up logs](https://tracepair.nearbard17.chatgpt.site/claude-code-cache-writes) with a worked example of the first pattern. Both have 27 tool calls, but cache writes rise from 3,240 to 8,370 tokens.
+
+---
+
+## Tips & Best Practices
+
+- **Change one thing at a time.** Two changes at once can't be told apart.
+- **Alternate the two setups.** A new session can reuse the cache from a recent one, which makes later runs look cheaper.
+- **Keep the exit status.** A pipe can make a failing test command look like it passed.
+- **Save the full output to a file.** Claude can then read only the part it needs when a test fails.
+
+---
+
+## Limitations
+
+- Three runs per group can show a large difference, but not a small one.
+- The log format is internal to Claude Code and can change between versions.
+- The numbers don't tell you how much of a subscription limit was used.
+- It explains one repeated task, not your whole bill.
+- The runs themselves use your plan or API credit.
+
+---
+
+## Troubleshooting
+
+- **The totals look too high:** one response can appear on several lines of the log. Ask Claude to count each message ID once.
+- **You can't find the logs:** look in `~/.claude/projects/`, in the folder named after your project's path.
+- **The results vary a lot:** use a smaller, more predictable test suite.
+
+---
+
+## Safety Notes
+
+- **Session logs can contain code and secrets.** Check them before you upload them to any website or share them.
+- **Use a project you trust.** The task runs its test suite on your computer.
+
+---
+
+## Related Playbooks
+
+- [Claude Code Cost Optimizer](/playbooks/claude-code-cost-optimizer) checks your setup for common causes of high token use
+- [Earn Your Tokens](/playbooks/earn-your-tokens) removes agent instructions that don't help

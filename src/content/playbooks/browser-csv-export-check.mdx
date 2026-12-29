@@ -1,0 +1,100 @@
+---
+title: "Browser CSV Export Check: Prove the Agent Downloaded the Right Report"
+description: "Claude exports a CSV report through your browser, then opens the file and checks the report ID, headers and row count before calling the job done. You get a short receipt marked PASS, FAIL or REVIEW instead of a message that the export worked."
+seoHook: "The portal says \"Export ready\", the agent says \"Done\", and the file is last week's report. This playbook makes Claude check what is inside the CSV before it reports success."
+targetAudience: "operations analysts who export the same reports every week, engineers building browser agents, finance and inventory teams using web portals, anyone automating downloads from a site with no API"
+exampleUseCase: "\"Export inventory report INV-204 and check it\" → FAIL: the file is named inventory.csv, but its two rows belong to INV-203, the previous report. The file is kept for you to inspect, and Claude asks before trying again"
+category: "data-reporting"
+difficulty: "intermediate"
+timeToSetup: "15 minutes"
+author: "Cloudbrowser"
+sourceUrl: "https://cloudbrowser.tv/docs/connections"
+sourceNofollow: true
+tags: ["csv", "browser-automation", "playwright", "data-quality", "verification", "reporting"]
+createdAt: "2026-12-29"
+---
+
+> **Disclosure:** this workflow was submitted by someone who works on Cloudbrowser, a hosted Chrome service. We edited it to work with any browser connection, so you don't need Cloudbrowser. They tested the original with Codex and Playwright on a made-up inventory portal. We haven't tested it or their service.
+
+## What This Does
+
+Claude opens your report page, exports the CSV once and then checks the file itself:
+
+1. Is it really a CSV, and not a sign-in page saved as one?
+2. Does it contain the report you asked for?
+3. Are the headers and row count what you expected?
+4. Is it different from the last file you exported?
+
+You get a receipt with the evidence and a verdict of **PASS**, **FAIL** or **REVIEW**.
+
+---
+
+## Quick Start
+
+### Step 1: Create a project folder
+
+```bash
+mkdir csv-exports && cd csv-exports
+```
+
+Click **Download** above and save the template in that folder as `CLAUDE.md`.
+
+### Step 2: Connect a browser
+
+Claude Code needs a way to control a browser, such as Claude in Chrome or a Playwright MCP server. Check that it can save downloads to your folder. Sign in to the portal yourself.
+
+### Step 3: Ask for the report
+
+```
+Export inventory report INV-204 from https://portal.example/reports.
+The report_id column should say INV-204. Expect 3 rows.
+Save it in ./exports and check it before you tell me it's done.
+```
+
+---
+
+## Example: Same Banner, Same Filename, Different Report
+
+In the submitter's test portal, both exports showed the same "Export ready" message and were named `inventory.csv`.
+
+| | First export | Second export |
+|---|---|---|
+| **Requested** | INV-204 | INV-204 |
+| **Found in the file** | INV-203 | INV-204 |
+| **Rows** | 2 | 3 |
+| **Verdict** | FAIL | PASS |
+
+Only opening the file showed the difference.
+
+---
+
+## Tips & Best Practices
+
+- **Give an identifier that appears in the file.** A report ID, account number or date range is much stronger evidence than a filename.
+- **Give a row count when you can.** Many portals show the total on screen.
+- **Try it once on a report you know well** before you rely on it.
+- **Keep earlier exports.** Claude compares the new file with them to spot a stale copy.
+
+---
+
+## Limitations
+
+- It proves that the file matches your request, not that the portal's data is correct.
+- Without an identifier inside the file, the best verdict you can get is REVIEW.
+- It covers CSV files. Excel and PDF exports need different checks.
+- Some sites don't allow automated access. Check the terms of any portal you don't own.
+
+---
+
+## Troubleshooting
+
+- **No download was detected:** the portal may email the file or open it in a new tab. Tell Claude how it normally arrives.
+- **The file contains HTML:** your session probably expired. Sign in again and ask for one new export.
+- **The row count is off by one:** check whether the expected number included the header or a totals row.
+
+---
+
+## Safety Notes
+
+- **Exports can hold private data.** Claude reads the file to check it, so follow your company's rules on what an AI tool may see.
+- **Use an account with only the access it needs.** Read-only access is enough for most exports.

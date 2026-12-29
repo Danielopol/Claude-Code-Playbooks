@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { createSubmissionId, publishUrl } from '@/lib/submission-review';
 
 // Created per request, not at import: on Cloudflare the key is only in process.env
 // once a request is being handled, and a missing key must not fail the build.
@@ -19,32 +20,38 @@ export async function POST(request: NextRequest) {
   try {
     const data: PlaybookSubmission = await request.json();
 
+    // In the subject so the review task can find this exact email.
+    const id = createSubmissionId();
+    const publishButton = renderPublishButton(id);
+
     let subject: string;
     let htmlContent: string;
 
     if (data.type === 'files') {
-      subject = `New Playbook Submission: ${data.claudeFileName || 'CLAUDE.md'}`;
+      subject = `New Playbook Submission: ${data.claudeFileName || 'CLAUDE.md'} [${id}]`;
       htmlContent = `
         <h2>New Playbook Submission (Files)</h2>
-        <p><strong>Submitter Email:</strong> ${data.email || 'Not provided'}</p>
+        <p><strong>Submitter Email:</strong> ${escapeHtml(data.email || 'Not provided')}</p>
+        ${publishButton}
 
         <hr />
 
         <h3>CLAUDE.md Template</h3>
-        <p><strong>Filename:</strong> ${data.claudeFileName || 'CLAUDE.md'}</p>
+        <p><strong>Filename:</strong> ${escapeHtml(data.claudeFileName || 'CLAUDE.md')}</p>
         <pre style="background: #1a1a1a; color: #e6edf3; padding: 16px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap;">${escapeHtml(data.claudeTemplate || '')}</pre>
 
         <hr />
 
         <h3>README.md Setup Guide</h3>
-        <p><strong>Filename:</strong> ${data.readmeFileName || 'README.md'}</p>
+        <p><strong>Filename:</strong> ${escapeHtml(data.readmeFileName || 'README.md')}</p>
         <pre style="background: #1a1a1a; color: #e6edf3; padding: 16px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap;">${escapeHtml(data.readmeContent || '')}</pre>
       `;
     } else {
-      subject = 'New Playbook Submission: Description';
+      subject = `New Playbook Submission: Description [${id}]`;
       htmlContent = `
         <h2>New Playbook Submission (Description)</h2>
-        <p><strong>Submitter Email:</strong> ${data.email || 'Not provided'}</p>
+        <p><strong>Submitter Email:</strong> ${escapeHtml(data.email || 'Not provided')}</p>
+        ${publishButton}
 
         <hr />
 
@@ -83,6 +90,13 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
+}
+
+function renderPublishButton(id: string): string {
+  const url = publishUrl(id);
+  if (!url) return '';
+  return `<p><a href="${escapeHtml(url)}" style="display: inline-block; padding: 12px 20px; border-radius: 6px; background: #22c55e; color: #0d1117; font-weight: 600; text-decoration: none;">Publish</a></p>
+        <p>Claude assesses the submission and asks you before converting it.</p>`;
 }
 
 function escapeHtml(text: string): string {

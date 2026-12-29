@@ -60,6 +60,11 @@
 		// variants stays well inside the free monthly allowance.
 		"binding": "IMAGES"
 	},
+	"vars": {
+		// Claude scheduled task behind the "Publish" button in submission emails
+		// (src/lib/submission-review.ts). Its token is the PLAYBOOK_REVIEW_TOKEN secret.
+		"PLAYBOOK_REVIEW_FIRE_URL": "https://api.anthropic.com/v1/claude_code/routines/trig_014yr178UefhhjUa8u2fBzfD/fire"
+	},
 	"observability": {
 		"enabled": true
 	}

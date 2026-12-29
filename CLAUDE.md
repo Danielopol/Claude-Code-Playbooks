@@ -25,7 +25,7 @@ npm run deploy     # Manual cf:build + deploy (needs `npx wrangler login`); norm
 - Analytics: PostHog (`src/components/PostHogInit.tsx`, `track` from `src/lib/analytics.ts`, `trackServer` for server events). Needs `NEXT_PUBLIC_POSTHOG_KEY` at build time. Production builds send browser events through `/ingest` (reverse proxy to PostHog EU in `cloudflare-worker.ts`, the Worker entry that wraps OpenNext) so ad blockers don't drop them
 - Deploys: `.github/workflows/deploy-cloudflare.yml` builds on Linux and deploys on every push to `master` / `cloudflare-migration` (repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). Vercel no longer serves the site
 - Routes for `www.claudecodehq.com/*` and `claudecodehq.com/*` are declared in `wrangler.jsonc`; both DNS records must stay proxied (orange cloud). Rollback to Vercel = grey-cloud them
-- Server secrets (`RESEND_API_KEY`, `RESEND_AUDIENCE_ID`, `OPENAI_APPS_CHALLENGE_TOKEN`) are Worker secrets. Never put private values in `.env.local` before a local `cf:build`: OpenNext bundles `.env*` files into the Worker
+- Server secrets (`RESEND_API_KEY`, `RESEND_AUDIENCE_ID`, `OPENAI_APPS_CHALLENGE_TOKEN`, `PLAYBOOK_REVIEW_TOKEN`) are Worker secrets. Never put private values in `.env.local` before a local `cf:build`: OpenNext bundles `.env*` files into the Worker
 - OpenNext doesn't fully support Windows builds; prefer the GitHub Actions deploy
 
 ## Architecture
@@ -46,6 +46,7 @@ npm run deploy     # Manual cf:build + deploy (needs `npx wrangler login`); norm
 - `/playbooks/[slug]` - Individual playbook page (static generation via `generateStaticParams`)
 - `/categories/[category]` - Filtered playbooks by category
 - `/api/subscribe` - Newsletter subscription endpoint
+- `/api/submissions/publish` - Opened by the "Publish" button in submission emails. Confirms, then starts the Claude scheduled task "Review playbook submission" (`src/lib/submission-review.ts`), which assesses the submission and asks the owner before converting. The button only appears when `PLAYBOOK_REVIEW_TOKEN` is set; that token also signs the links
 - `/api/v1/*` - Public read-only JSON API for the CLI and other tools (shared helpers in `src/lib/api.ts`):
   - `/api/v1` - Discovery document listing the endpoints
   - `/api/v1/playbooks?q=&category=&difficulty=&tag=&limit=&offset=` - Search/list (the only dynamic route; CDN-cached per query)

@@ -1,0 +1,95 @@
+---
+title: "Improve Animations: Review, Audit and Fix Existing Motion"
+description: "Six ways to work on the animations you already have: review, audit, find, remove, fix interruptions and fix dropped frames"
+seoHook: "Animations pile up. One stutters, one restarts when you click twice, and three shouldn't exist. This playbook sorts them out one question at a time."
+targetAudience: "frontend engineers, design engineers, code reviewers, React developers, product teams"
+exampleUseCase: "\"The app feels slow, there's too much moving\" → Each animation checked for how often it's seen and what it's for, the needless ones removed, the leftover styles cleaned up, and a list of what was kept and why"
+category: "creative-design"
+difficulty: "advanced"
+timeToSetup: "5 minutes"
+author: "emilkowalski"
+sourceUrl: "https://github.com/emilkowalski/skills/tree/main/skills/improve-animations"
+tags: ["animation", "code-review", "performance", "motion", "frontend", "ui-design", "audit"]
+createdAt: "2026-12-30"
+---
+
+> **Before you install:** an automated security scan rated the original skill "do not install", and the scan was only partial. We read each high-severity finding. One is the skill's own rule telling the agent to ignore instructions hidden in files. The others say that a rules file wasn't fully scanned. We think these are false alarms, but a scan or a quick read can't prove a file is safe. The skill is text only, with no scripts. Read it before you use it.
+
+## What This Does
+
+One playbook with six ways to work on motion that's already in your code:
+
+| Way | The question it answers | Changes code? |
+| --- | --- | --- |
+| **Review** | Is the motion in this change right? | No |
+| **Audit** | What matters most across the app? | Only writes plans |
+| **Find** | What should animate and doesn't? | No |
+| **Remove** | What animates and shouldn't? | Yes, only to take away |
+| **Interrupt** | What jumps or ignores clicks halfway through? | Yes |
+| **Performance** | Why does it drop frames? | Only if you ask |
+
+You can name one, or describe the problem and let Claude choose.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Work in the repo of your app. Commit your changes first, because two of the six ways edit code.
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in that folder. If you already have a `CLAUDE.md`, add the text to it instead of replacing it.
+
+### Step 3: Start Working
+
+Start Claude Code with `claude`, then ask:
+
+```
+Review the animations in the settings drawer.
+```
+
+### Optional: Install the Original Skill
+
+It's part of a free collection (MIT licence). This command lets you choose which skills to add:
+
+```bash
+npx skills@latest add emilkowalski/skills
+```
+
+It fetches the newest version each time, so read a skill before you install it.
+
+---
+
+## Examples of What to Ask
+
+- "Audit the motion in this app. Quick version."
+- "What could we animate on the onboarding screens?"
+- "The menu jumps when I close it while it's opening."
+- "This list stutters when I scroll. Should I add `will-change`?"
+
+---
+
+## Tips & Best Practices
+
+- **For a full clean-up, start with Remove.** There's no point fixing an animation you're about to delete.
+- **Pick from the audit.** Claude waits for you to choose which findings become plans.
+- **Test interruptions by hand.** Close things while they open, and click fast.
+
+---
+
+## Limitations
+
+- The template is long (about 70 KB) because it holds all six ways. If animation is a small part of your project, install the original skill instead, so it loads only when needed.
+- It improves existing motion. To build something new, use the UI motion playbook.
+- The `execute` option in Audit starts a subagent, which uses more of your plan.
+
+---
+
+## Related Playbooks
+
+- [UI Motion and Polish](/playbooks/ui-motion-design-engineering)
+- [Choreograph Animations](/playbooks/choreograph-animations)
+- [Web Animation Design](/playbooks/web-animation-design)
+- [Design Engineering Skills (overview)](/playbooks/emil-design-engineering-skills)

@@ -1,0 +1,83 @@
+---
+title: "Prototype UI Variants and Pick the Best One"
+description: "Get three or more different working versions of one UI piece, flip between them live, then move the winner into your app"
+seoHook: "Ask for \"a few options\" and you usually get the same card in three colours. This playbook makes each version a real alternative that you can click."
+targetAudience: "product designers, frontend engineers, founders, design engineers, product managers"
+exampleUseCase: "\"Prototype the pricing card\" → Three working versions with different layouts and personalities behind a small switcher, a table of when each one wins and what it costs, and your pick moved into the real code"
+category: "creative-design"
+difficulty: "beginner"
+timeToSetup: "5 minutes"
+author: "emilkowalski"
+sourceUrl: "https://github.com/emilkowalski/skills/tree/main/skills/prototype"
+tags: ["prototyping", "ui-design", "design-exploration", "frontend", "variants"]
+createdAt: "2026-12-30"
+---
+
+## What This Does
+
+You describe one piece of interface, such as a toast, a pricing card or a delete button. Claude builds three working versions (up to five if you ask) that differ in a way it can name, such as layout, density or motion.
+
+You flip between them with a small switcher, at full size and in a realistic page. When you choose one, Claude moves it into your app and deletes the prototype. Your real code isn't touched before that.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Use your app's repo so the versions match your colours and fonts. In an empty folder, Claude makes one HTML file you can open in a browser.
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in that folder. If you already have a `CLAUDE.md`, add the text to it instead of replacing it.
+
+### Step 3: Start Working
+
+Start Claude Code with `claude`, then ask:
+
+```
+Prototype three versions of the pricing card.
+```
+
+### Optional: Install the Original Skill
+
+It's part of a free collection (MIT licence). This command lets you choose which skills to add:
+
+```bash
+npx skills@latest add emilkowalski/skills
+```
+
+It fetches the newest version each time, so read a skill before you install it.
+
+---
+
+## Examples of What to Ask
+
+- "Prototype the empty state, five versions."
+- "Riff on the quiet one."
+- "Keep the editorial one."
+- "Keep the dense one, but leave the switcher in place."
+
+---
+
+## Tips & Best Practices
+
+- **Pick one piece at a time.** A whole dashboard is too much for one round.
+- **Use each version, don't only look.** They all work, so click them.
+- **Ask for another round** around the version you like most.
+
+---
+
+## Limitations
+
+- Claude shows what each version costs, but the choice is yours.
+- It isn't meant for reviewing a design you already have.
+
+---
+
+## Related Playbooks
+
+- [UI Research](/playbooks/ui-research)
+- [Design Taste Frontend](/playbooks/design-taste-frontend)
+- [Break Your UI](/playbooks/break-ui-worst-case-data)
+- [Design Engineering Skills (overview)](/playbooks/emil-design-engineering-skills)

@@ -1,0 +1,92 @@
+---
+title: "Make Your Web App Feel Native on Mobile"
+description: "Small CSS and meta-tag fixes for stuck hover states, tap flashes, wrong heights, zooming inputs, slow taps and content under the notch"
+seoHook: "Your web app works in Chrome's phone preview, then feels like a website on a real phone. Often the difference is a dozen missing lines of CSS."
+targetAudience: "frontend engineers, web app developers, PWA developers, indie hackers, design engineers"
+exampleUseCase: "\"The page zooms when I tap the search box on my iPhone\" → Input text set to at least 16 px, the reason iOS zooms, the right mobile keyboard for the field, and a note on what to check on a real device"
+category: "developer-tools"
+difficulty: "intermediate"
+timeToSetup: "5 minutes"
+author: "emilkowalski"
+sourceUrl: "https://github.com/emilkowalski/skills/tree/main/skills/mobile-native"
+tags: ["mobile-web", "css", "pwa", "ios", "android", "frontend", "touch"]
+createdAt: "2026-12-30"
+---
+
+## What This Does
+
+This playbook finds the small things that give a website away on a phone and removes them one by one. Each fix comes with its reason and, in most cases, takes one line.
+
+| What you notice | The fix |
+| --- | --- |
+| Hover style stuck after a tap | Only apply hover where a mouse exists |
+| Grey or blue flash on tap | Turn off the tap highlight and add a pressed style |
+| Bottom button hidden by the address bar | Use the dynamic viewport height |
+| Page zooms into an input | Text of at least 16 px |
+| Taps feel slow | Give feedback when the finger lands |
+| Content stops at the notch | Draw to the edges and pad with safe areas |
+
+It also has a baseline to copy into a new mobile web app.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Work in the repo of your web app.
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in that folder. If you already have a `CLAUDE.md`, add the text to it instead of replacing it.
+
+### Step 3: Start Working
+
+Start Claude Code with `claude`, then ask:
+
+```
+Make this app feel native on a phone. Tell me what I need to check on a real device.
+```
+
+### Optional: Install the Original Skill
+
+It's part of a free collection (MIT licence). This command lets you choose which skills to add:
+
+```bash
+npx skills@latest add emilkowalski/skills
+```
+
+It fetches the newest version each time, so read a skill before you install it.
+
+---
+
+## Examples of What to Ask
+
+- "The button stays highlighted after I tap it."
+- "Pulling down refreshes the page while I'm dragging the sheet."
+- "The status bar is the wrong colour in dark mode."
+- "Long-pressing the button selects its text."
+
+---
+
+## Tips & Best Practices
+
+- **Test on a real phone.** These problems don't show in a desktop browser's phone preview.
+- **Never turn off zoom.** People need it to read. Fix the input text size instead.
+- **Apply fixes where they belong.** Blocking text selection is right on a button and wrong on a paragraph.
+
+---
+
+## Limitations
+
+- It covers the browser side: touch, scroll, height and safe areas. It doesn't design animations.
+- For React Native, use the Expo playbook.
+
+---
+
+## Related Playbooks
+
+- [Gesture-Driven UI](/playbooks/gesture-driven-ui)
+- [Fix Layout Shift](/playbooks/fix-layout-shift)
+- [Expo and React Native Animation](/playbooks/expo-react-native-animation)
+- [Design Engineering Skills (overview)](/playbooks/emil-design-engineering-skills)

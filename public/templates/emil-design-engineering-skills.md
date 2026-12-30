@@ -2,7 +2,7 @@
 
 Use this when someone is building or reviewing a web interface and wants it to feel right: choosing whether and how to animate, coordinating several moving parts, building drag and sheet gestures, removing motion that slows the app down, fixing jank, making a web app feel native on a phone, stress-testing a component with worst-case data, prototyping variants, picking a library, or turning design corrections into project rules.
 
-Credit: Emil Kowalski (MIT). The original has 20 separate skills. This template condenses the workflows. For the full skills, with recipes and reference files, install them from the repo.
+Credit: Emil Kowalski (MIT). The original has 17 separate skills. This template condenses the workflows. For the full skills, with recipes and reference files, install them from the repo.
 
 ## Always
 
@@ -49,7 +49,7 @@ Write the timeline (element, role, relationship, delay, duration) before coding,
 
 ## 4. Gestures (drag, swipe, sheets)
 
-- **For a bottom sheet or drawer, use Vaul** rather than hand-rolling one. Build a gesture yourself only when no library covers it.
+- **For a bottom sheet or drawer, use Base UI's Drawer** (or the library the project already has, such as Vaul) rather than hand-rolling one. Build a gesture yourself only when no library covers it.
 - **Track phase** (pointer down): position maps 1:1 to the finger. No easing, no spring, no React state per move; write `transform` on the dragged element directly, never through an inherited CSS variable. Rubber-band past the edges (about 0.2 elasticity) instead of hard stops.
 - **Release phase:** a spring seeded with the release velocity. Dismiss on distance (about 40 to 50% of travel) **or** a fast flick. Bounce (0.1 to 0.3) only after a drag, never when a button closes it. Snap back quickly.
 - **Always interruptible:** the user can catch a closing sheet and drag it back. Never keyframes on anything a gesture touches.
@@ -89,7 +89,7 @@ Build 3 versions of a UI piece by default (up to 5 if the user asks), each named
 
 ## 9. Pick a library
 
-Check `package.json` first and use what's installed. Recommend one library, not a menu: base-ui (accessible primitives), cmdk (command menus), Sonner (toasts), Vaul (drawers), input-otp (code inputs), Motion (springs, layout and exit animations), NumberFlow (animated numbers), recharts (charts), dnd kit (drag and drop), Virtuoso (long lists), zustand (state), clsx and cva (class names), next-themes (dark mode without a flash). Say so when you leave this list.
+Check `package.json` first and use what's installed. Recommend one library, not a menu: base-ui (accessible primitives), cmdk (command menus), Sonner (toasts), Base UI Drawer (drawers and bottom sheets), input-otp (code inputs), Motion (springs, layout and exit animations), NumberFlow (animated numbers), recharts (charts), dnd kit (drag and drop), Virtuoso (long lists), zustand (state), clsx and cva (class names), next-themes (dark mode without a flash). Say so when you leave this list.
 
 ## 10. Learn the user's taste
 

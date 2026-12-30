@@ -1,0 +1,87 @@
+---
+title: "Fix Layout Shift: Stop Pages From Jumping"
+description: "Load every page on a slow connection, record what moves, fix the cause and compare before and after videos"
+seoHook: "On your fast laptop the page looks perfect. On a train, it builds itself in four jumps and your customer taps the wrong button on the third one."
+targetAudience: "frontend engineers, web performance engineers, Next.js developers, SEO specialists, indie hackers"
+exampleUseCase: "\"Find the layout shifts in my app\" → A report of what moved on each page at phone and desktop width, the cause of each shift, a fix at its source with file and line, and side-by-side before and after videos"
+category: "developer-tools"
+difficulty: "advanced"
+timeToSetup: "15 minutes"
+author: "emilkowalski"
+sourceUrl: "https://github.com/emilkowalski/skills/tree/main/skills/fix-layout-shift"
+tags: ["layout-shift", "cls", "core-web-vitals", "performance", "playwright", "frontend"]
+createdAt: "2026-12-30"
+---
+
+## What This Does
+
+A layout shift is content that moves when you did nothing to move it. This playbook works in two sizes:
+
+- **One jump you can already see:** Claude looks up the symptom, fixes the cause and explains it in a line.
+- **The whole app:** Claude loads every page on a slow connection with an empty cache, at phone and desktop width. It records what moved, checks what happens after clicks, fixes the causes, and records everything again to prove it.
+
+It includes a catalogue of causes: fonts, images, late data, skeletons, changing numbers, scrollbars, third-party content and more.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Work in your web project, with a way to run it locally. A full check uses Google Chrome, Playwright and ffmpeg.
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in that folder. If you already have a `CLAUDE.md`, add the text to it instead of replacing it.
+
+### Step 3: Start Working
+
+Start Claude Code with `claude`, then ask:
+
+```
+The page jumps when the fonts load. Fix it.
+```
+
+### Optional: Install the Original Skill
+
+It's part of a free collection (MIT licence). This command lets you choose which skills to add:
+
+```bash
+npx skills@latest add emilkowalski/skills
+```
+
+It fetches the newest version each time, so read a skill before you install it.
+
+---
+
+## Examples of What to Ask
+
+- "Audit the layout shifts, but don't fix anything yet."
+- "The Save button moves when an error appears."
+- "The total jitters every time the price updates."
+- "Fix 1 and 3."
+
+---
+
+## Tips & Best Practices
+
+- **Fix the cause.** Hiding or fading content in doesn't remove a shift. It only makes the page slower.
+- **Watch the videos.** The browser's measurement misses some shifts.
+- **Sign in yourself.** For pages behind a login, Claude opens a browser and you sign in. Never give it your password.
+- **Keep the saved session private.** It's stored in `auth.json`, which must be in your `.gitignore`.
+
+---
+
+## Limitations
+
+- The full check adds a development dependency and a test script to your project.
+- Some shifts come from ads or embeds you don't control. Claude lists those separately.
+- Without a browser, Claude can only reason from the code, and says so.
+
+---
+
+## Related Playbooks
+
+- [Break Your UI](/playbooks/break-ui-worst-case-data)
+- [Mobile-Native Web App](/playbooks/mobile-native-web-app)
+- [Design Engineering Skills (overview)](/playbooks/emil-design-engineering-skills)

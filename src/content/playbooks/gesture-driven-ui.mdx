@@ -1,0 +1,90 @@
+---
+title: "Gesture-Driven UI: Drag, Swipe and Sheets That Feel Right"
+description: "Build drag, swipe and sheet interactions that follow the finger exactly, react to flicks and can be caught in the middle of an animation"
+seoHook: "People can't always say why a drawer feels wrong. It trails the finger by a few pixels, ignores a quick flick, or can't be caught once it starts closing."
+targetAudience: "frontend engineers, React developers, mobile web developers, design engineers"
+exampleUseCase: "\"Build a card I can swipe away\" → A card that follows the finger 1:1, leaves on distance or on a quick flick, springs back if you change your mind, and settles gently when reduced motion is on"
+category: "creative-design"
+difficulty: "advanced"
+timeToSetup: "5 minutes"
+author: "emilkowalski"
+sourceUrl: "https://github.com/emilkowalski/skills/tree/main/skills/gestures"
+tags: ["gestures", "drag", "swipe", "mobile-web", "react", "motion", "ui-design"]
+createdAt: "2026-12-30"
+---
+
+## What This Does
+
+A gesture has two parts. While the finger is down, the element follows it exactly. When the finger lifts, physics finishes the move. Most gestures that feel wrong mix the two.
+
+This playbook gives Claude the rules for each part, plus:
+
+- when to use a ready-made drawer instead of building one
+- how to tell a flick from a slow drag, and a cancelled gesture from a release
+- how to keep an overlay in step with the drag
+- hold-to-confirm buttons that can't fire early
+- a checklist for real phones
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Work in your web project. The examples use React with the Motion library, but the rules apply to any web stack.
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in that folder. If you already have a `CLAUDE.md`, add the text to it instead of replacing it.
+
+### Step 3: Start Working
+
+Start Claude Code with `claude`, then ask:
+
+```
+Build a swipe-to-dismiss card that I can catch while it's still moving.
+```
+
+### Optional: Install the Original Skill
+
+It's part of a free collection (MIT licence). This command lets you choose which skills to add:
+
+```bash
+npx skills@latest add emilkowalski/skills
+```
+
+It fetches the newest version each time, so read a skill before you install it.
+
+---
+
+## Examples of What to Ask
+
+- "The sheet jumps when I let go. Why?"
+- "A quick flick doesn't close the drawer."
+- "Dragging gets slower as the list grows."
+- "Make a hold-to-delete button."
+
+---
+
+## Tips & Best Practices
+
+- **Don't build a bottom sheet from scratch.** The guide suggests Base UI's Drawer, or the drawer library you already use.
+- **Test on a real phone.** A trackpad doesn't show how touch feels.
+- **Make touch targets at least 44 by 44 pixels.**
+
+---
+
+## Limitations
+
+- It's for the web. For React Native, use the Expo playbook.
+- Feel can't be judged from code alone, so you still need to try it by hand.
+
+---
+
+## Related Playbooks
+
+- [Apple Fluid Interface Design](/playbooks/apple-fluid-interface-design)
+- [UI Motion and Polish](/playbooks/ui-motion-design-engineering)
+- [Mobile-Native Web App](/playbooks/mobile-native-web-app)
+- [Expo and React Native Animation](/playbooks/expo-react-native-animation)
+- [Design Engineering Skills (overview)](/playbooks/emil-design-engineering-skills)

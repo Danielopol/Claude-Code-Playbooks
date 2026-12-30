@@ -15,7 +15,7 @@ createdAt: "2026-11-28"
 
 ## What This Does
 
-Emil Kowalski (who made Sonner and Vaul, and has worked at Vercel and Linear) published 20 skills for designers and engineers (MIT). This playbook condenses the workflows into one template. The easing and duration basics are already on the site as [Web Animation Design](/playbooks/web-animation-design), so this one is about the jobs around them:
+Emil Kowalski (who made Sonner and Vaul, and has worked at Vercel and Linear) publishes a collection of skills for designers and engineers (MIT), 17 of them in December 2026. This playbook condenses the workflows into one template. The easing and duration basics are already on the site as [Web Animation Design](/playbooks/web-animation-design), so this one is about the jobs around them:
 
 | Workflow | What Claude does |
 | --- | --- |
@@ -30,7 +30,26 @@ Emil Kowalski (who made Sonner and Vaul, and has worked at Vercel and Linear) pu
 | **Pick a library** | One recommendation from a curated list |
 | **Learn taste** | Turns your design corrections into rules in `DESIGN.md` |
 
-Two of the skills already have their own pages here: [Apple Fluid Interface Design](/playbooks/apple-fluid-interface-design) and [Expo React Native Animation](/playbooks/expo-react-native-animation). The repo also has a modern Swift skill and a Sonner guide, which aren't condensed here.
+This page is the short version of the whole set. For the full instructions on one job, use its own playbook:
+
+| Job | Playbook |
+| --- | --- |
+| Name an effect | [Animation Vocabulary](/playbooks/animation-vocabulary) |
+| Build one animation | [UI Motion and Polish](/playbooks/ui-motion-design-engineering) |
+| Drag, swipe and sheets | [Gesture-Driven UI](/playbooks/gesture-driven-ui) |
+| Apple-style interfaces | [Apple Fluid Interface Design](/playbooks/apple-fluid-interface-design) |
+| React Native and Expo | [Expo and React Native Animation](/playbooks/expo-react-native-animation) |
+| Mobile web | [Mobile-Native Web App](/playbooks/mobile-native-web-app) |
+| Jumping pages | [Fix Layout Shift](/playbooks/fix-layout-shift) |
+| Worst-case data | [Break Your UI](/playbooks/break-ui-worst-case-data) |
+| Several versions of a design | [Prototype UI Variants](/playbooks/prototype-ui-variants) |
+| Research before design | [UI Research](/playbooks/ui-research) |
+| Choose a library | [Pick a UI Library](/playbooks/pick-ui-library) |
+| Toasts | [Sonner Toast Guide](/playbooks/sonner-toast-guide) |
+| Turn corrections into rules | [Teach Claude Your Design Taste](/playbooks/learn-design-taste) |
+| Swift | [Write Modern Swift](/playbooks/write-modern-swift) |
+
+The collection also has `ask-emil`, which helps you choose between the skills. The table above does that job here. Choreographing groups and improving existing motion are covered in this template only.
 
 ---
 
@@ -55,10 +74,10 @@ Try: "Review the animations in the settings drawer" or "What could be animated o
 ### Optional: Install the Original Skills
 
 ```bash
-npx skills add emilkowalski/skills
+npx skills@latest add emilkowalski/skills
 ```
 
-The full skills include recipes, a worst-case data catalogue, review standards and a variant picker. Each one is explained with examples at [aiforui.dev/skills](https://aiforui.dev/skills).
+The full skills include recipes, a worst-case data catalogue, review standards and a variant picker. In December 2026 six older skills were merged: `animate` is now part of `emil-design-eng`, and the review, find, remove, interrupt and performance skills are now part of `improve-animations`. If you installed them earlier, follow the update steps in the [repo README](https://github.com/emilkowalski/skills#updating-from-an-earlier-version). Each one is explained with examples at [aiforui.dev/skills](https://aiforui.dev/skills).
 
 ---
 
@@ -95,7 +114,7 @@ The full skills include recipes, a worst-case data catalogue, review standards a
 
 ## Safety Notes
 
-An automated security scan of the 20 upstream skills flagged two of them, `choreograph` and `improve-animations`, as high risk (DO_NOT_INSTALL), and coverage was partial. We read those findings in context. The prompt-injection hits are the skills' own defensive rules telling the agent to *ignore* instructions found in repository files. The hidden-character hits are zero-width spaces used to show nested code blocks in the documentation. Neither is malicious, and this playbook's template contains neither. A static scan isn't proof of safety, so the usual care applies:
+An automated security scan of the 17 upstream skills (December 2026) flagged two of them, `choreograph` and `improve-animations`, as high risk (DO_NOT_INSTALL), and coverage was partial. We read those findings in context. The prompt-injection hits are the skills' own defensive rules telling the agent to *ignore* instructions found in repository files. The other hits say that long reference files weren't fully scanned. We found nothing harmful in the lines it flagged, and this playbook's template contains none of them. A static scan isn't proof of safety, so the usual care applies:
 
 - **The install command pulls the latest version.** `npx skills add` fetches whatever is published now. Read the skills before installing, especially if you install them globally.
 - **Some workflows edit code.** Remove, Break and Prototype change files. Find and Improve are read-only on your source. Commit before letting Claude remove animations.

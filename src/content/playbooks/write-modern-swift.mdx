@@ -1,0 +1,91 @@
+---
+title: "Write Modern Swift: Swift 6 Concurrency and Best Practices"
+description: "Rules for modern Swift: value types, Swift 6 concurrency, generics, performance, memory, Swift Testing, macros and moving old code to Swift 6"
+seoHook: "AI agents still write Swift the way it looked years ago, then hide the data-race errors with @unchecked Sendable. This playbook teaches them the current rules."
+targetAudience: "iOS developers, macOS developers, Swift developers, mobile engineers, teams moving to Swift 6"
+exampleUseCase: "\"Fix this data-race error\" → A fix that starts by not sharing the object at all, then tries a value type or an actor, and uses an unchecked escape hatch only as a last resort"
+category: "developer-tools"
+difficulty: "advanced"
+timeToSetup: "5 minutes"
+author: "emilkowalski"
+sourceUrl: "https://github.com/emilkowalski/skills/tree/main/skills/write-swift"
+tags: ["swift", "ios", "swiftui", "concurrency", "swift-6", "testing", "xcode"]
+createdAt: "2026-12-30"
+---
+
+## What This Does
+
+A long, detailed guide that keeps Claude on current Swift. Its main idea is to start with the simplest thing that works and add complexity only for a reason you can name.
+
+It covers:
+
+- structs and enums before classes
+- staying on the main thread until a profiler shows a problem
+- how `async`, `@concurrent` and actors work since Swift 6.2
+- what to try, in order, when you hit a data-race error
+- `some` and `any`, API design, speed and memory
+- Swift Testing, macros and logging
+- a step-by-step order for moving a project to Swift 6
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Work in your Swift project. The guide assumes Swift 6.3, so run `swift --version` first.
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in that folder. If you already have a `CLAUDE.md`, add the text to it instead of replacing it.
+
+### Step 3: Start Working
+
+Start Claude Code with `claude`, then ask:
+
+```
+Review this file for Swift 6 concurrency problems.
+```
+
+### Optional: Install the Original Skill
+
+It's part of a free collection (MIT licence). This command lets you choose which skills to add:
+
+```bash
+npx skills@latest add emilkowalski/skills
+```
+
+It fetches the newest version each time, so read a skill before you install it.
+
+---
+
+## Examples of What to Ask
+
+- "The app freezes while it processes photos. Move that work off the main thread."
+- "Convert these XCTest tests to Swift Testing."
+- "Plan the move of this app to Swift 6."
+- "Find the retain cycle in this view model."
+
+---
+
+## Tips & Best Practices
+
+- **Measure first.** Use Instruments before you add concurrency.
+- **Turn on Approachable Concurrency** in your build settings before you start.
+- **Don't refactor and migrate together.** Finish the move to Swift 6, then clean up.
+
+---
+
+## Limitations
+
+- On Swift 6.1 or earlier, the advice on `async` and `@concurrent` doesn't apply.
+- Features marked with a warning sign belong to Swift 6.4, which was unreleased when the guide was written.
+- It's a long file. If you use Swift in only one part of a project, save it in that folder.
+
+---
+
+## Related Playbooks
+
+- [Swift CSP Advisor](/playbooks/swift-csp-advisor)
+- [Expo and React Native Animation](/playbooks/expo-react-native-animation)
+- [Design Engineering Skills (overview)](/playbooks/emil-design-engineering-skills)

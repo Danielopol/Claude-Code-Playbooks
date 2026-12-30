@@ -1,0 +1,92 @@
+---
+title: "UI Motion and Polish: Build Animations That Feel Right"
+description: "Decide whether something should animate at all, then pick the tool, easing, duration and exit, with ready recipes for buttons, dropdowns, modals, toasts and more"
+seoHook: "Most AI-made animations are a little too slow, start from nothing and run when nobody needed them. This playbook makes Claude ask \"should this move?\" before it writes a line."
+targetAudience: "frontend engineers, design engineers, designers who code, React developers, indie hackers polishing a product"
+exampleUseCase: "\"Animate this dropdown\" → A dropdown that grows from its trigger in 150 to 250 ms with a strong ease-out, a slightly faster exit, reduced-motion support and a short note on why it earns the motion"
+category: "creative-design"
+difficulty: "intermediate"
+timeToSetup: "5 minutes"
+author: "emilkowalski"
+sourceUrl: "https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng"
+tags: ["animation", "ui-design", "design-engineering", "css", "motion", "react", "frontend"]
+createdAt: "2026-12-30"
+---
+
+## What This Does
+
+This is the main skill in Emil Kowalski's collection (he made Sonner and Vaul). It builds or polishes one piece of interface motion, in a fixed order:
+
+1. **Should it animate?** Things people do a hundred times a day get no animation.
+2. **What is it for?** If the purpose has no name, it isn't built.
+3. **Which tool?** The cheapest one that works, usually plain CSS.
+4. **Which properties, easing and duration?** Taken from tables, not guessed.
+5. **How does it stop?** Interruption, exit, reduced motion and touch are part of the job.
+
+It includes recipes for a button press, dropdown, tooltip, modal, drawer, toast, accordion, tab indicator, hold-to-confirm, comparison slider and more.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Work in the repo of the app you want to polish, so Claude can use your existing easing and duration tokens.
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in that folder. If you already have a `CLAUDE.md`, add the text to it instead of replacing it.
+
+### Step 3: Start Working
+
+Start Claude Code with `claude`, then ask:
+
+```
+Animate the account dropdown. Tell me if it shouldn't animate.
+```
+
+### Optional: Install the Original Skill
+
+It's part of a free collection (MIT licence). This command lets you choose which skills to add:
+
+```bash
+npx skills@latest add emilkowalski/skills
+```
+
+It fetches the newest version each time, so read a skill before you install it.
+
+---
+
+## Examples of What to Ask
+
+- "Add press feedback to our buttons."
+- "What would you change about this card?"
+- "This modal feels slow. Fix it."
+- "Build a hold-to-delete button."
+
+If you ask what to change, Claude answers with a Before / After / Why table and leaves the code alone until you say so.
+
+---
+
+## Tips & Best Practices
+
+- **Accept a no.** "This shouldn't animate" is often the right answer.
+- **Check the result in slow motion.** Use the Animations panel in your browser's DevTools.
+- **Look again the next day.** Some problems only show with fresh eyes.
+
+---
+
+## Limitations
+
+- It handles one animation at a time. For groups, drag gestures or a whole app, use the related playbooks below.
+- It's written for the web. For React Native, use the Expo playbook.
+- Claude can't feel the motion. It tells you what to check yourself.
+
+---
+
+## Related Playbooks
+
+- [Gesture-Driven UI](/playbooks/gesture-driven-ui)
+- [Expo and React Native Animation](/playbooks/expo-react-native-animation)
+- [Web Animation Design](/playbooks/web-animation-design)
+- [Design Engineering Skills (overview)](/playbooks/emil-design-engineering-skills)

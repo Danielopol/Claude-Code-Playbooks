@@ -1,0 +1,86 @@
+---
+title: "Pick the Right UI Library for the Job"
+description: "A short, opinionated list of frontend libraries for toasts, drawers, command menus, charts, drag and drop, long lists, state and styling"
+seoHook: "Left alone, an AI agent will build a dropdown from scratch or install a package nobody maintains. A short list of trusted picks prevents both."
+targetAudience: "React developers, frontend engineers, indie hackers, founders building with AI, tech leads"
+exampleUseCase: "\"I need a command menu\" → A check of what your project already uses, then one recommendation (cmdk) with the reason, instead of a list of ten options"
+category: "developer-tools"
+difficulty: "beginner"
+timeToSetup: "2 minutes"
+author: "emilkowalski"
+sourceUrl: "https://github.com/emilkowalski/skills/tree/main/skills/pick-ui-library"
+tags: ["react", "libraries", "frontend", "ui-components", "dependencies"]
+createdAt: "2026-12-30"
+---
+
+## What This Does
+
+This playbook gives Claude Emil Kowalski's personal list of frontend libraries. You name the task, and it gives you one answer.
+
+| Task | Pick |
+| --- | --- |
+| Dialogs, menus, popovers | Base UI |
+| Command menu | cmdk |
+| Toasts | Sonner |
+| Drawers and bottom sheets | Base UI Drawer |
+| Animation | Motion |
+| Charts | Recharts, or Liveline for live data |
+| Drag and drop | dnd kit |
+| Very long lists | Virtuoso |
+| State | Zustand |
+
+The full list also covers one-time code inputs, animated numbers, syntax highlighting, social images and styling helpers.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Work in your project, so Claude can check `package.json` first.
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in that folder. If you already have a `CLAUDE.md`, add the text to it instead of replacing it.
+
+### Step 3: Start Working
+
+Start Claude Code with `claude`, then ask:
+
+```
+What should I use for drag and drop?
+```
+
+### Optional: Install the Original Skill
+
+It's part of a free collection (MIT licence). This command lets you choose which skills to add:
+
+```bash
+npx skills@latest add emilkowalski/skills
+```
+
+It fetches the newest version each time, so read a skill before you install it.
+
+---
+
+## Tips & Best Practices
+
+- **Keep what works.** If your project already uses another library, Claude mentions the pick but doesn't swap it unless you ask.
+- **Skip the library for small things.** A simple fade needs only CSS.
+- **Check the package before you install it.** Look at its latest release and licence.
+
+---
+
+## Limitations
+
+- It's one designer's taste, and Sonner is his own library.
+- Most picks are for React.
+- If the task isn't on the list, Claude says so and answers from its general knowledge.
+
+---
+
+## Related Playbooks
+
+- [Sonner Toast Guide](/playbooks/sonner-toast-guide)
+- [UI Motion and Polish](/playbooks/ui-motion-design-engineering)
+- [Design Engineering Skills (overview)](/playbooks/emil-design-engineering-skills)

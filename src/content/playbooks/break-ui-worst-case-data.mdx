@@ -1,0 +1,89 @@
+---
+title: "Break Your UI: Test Components With Worst-Case Data"
+description: "Feed a component long names, missing fields, zero items, huge counts and other realistic extremes, then get a list of what broke and how to fix it"
+seoHook: "Your design was tested with \"Jane Doe\" and 12 members. Production has Aleksandra Wiśniewska-Kowalczyk, a 60-character email and exactly \"1 members\"."
+targetAudience: "frontend engineers, product designers, QA testers, design system teams, indie hackers"
+exampleUseCase: "\"Break the member list\" → A switch between demo and worst-case data, a ranked table of everything that broke with file and line, the choices that need you, and a list of what held up"
+category: "developer-tools"
+difficulty: "intermediate"
+timeToSetup: "5 minutes"
+author: "emilkowalski"
+sourceUrl: "https://github.com/emilkowalski/skills/tree/main/skills/break-ui"
+tags: ["testing", "edge-cases", "ui-design", "frontend", "qa", "components"]
+createdAt: "2026-12-30"
+---
+
+## What This Does
+
+Demo data makes every design look good. This playbook takes a screen or component, works out the worst realistic value for each field, and shows you what happens.
+
+Claude will:
+
+1. List every value the component shows, with its real limit if there is one
+2. Build one worst-case data set from a catalogue of awkward values
+3. Add a switch, for development only, between demo and worst-case data
+4. Check narrow, wide and zoomed-in views
+5. Report what broke, with a fix for each, and wait for you
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Work in the repo that holds the component. With no project, Claude builds a single HTML file instead.
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in that folder. If you already have a `CLAUDE.md`, add the text to it instead of replacing it.
+
+### Step 3: Start Working
+
+Start Claude Code with `claude`, then ask:
+
+```
+Break the member list with worst-case data.
+```
+
+### Optional: Install the Original Skill
+
+It's part of a free collection (MIT licence). This command lets you choose which skills to add:
+
+```bash
+npx skills@latest add emilkowalski/skills
+```
+
+It fetches the newest version each time, so read a skill before you install it.
+
+---
+
+## Examples of What to Ask
+
+- "Try the worst case on the invoice table."
+- "Fix 1 and 3."
+- "Only make the worst-case data. Skip the report."
+
+---
+
+## Tips & Best Practices
+
+- **Keep the data realistic.** A string of 5,000 letters proves nothing.
+- **Try the small cases too.** Zero items, exactly one item and a one-letter name break as many designs as long text.
+- **Never cut off numbers, amounts or dates.**
+- **Keep the worst-case data afterwards.** It's a good test for the next change.
+
+---
+
+## Limitations
+
+- It checks layout and content, not taste, motion or business logic.
+- Without a browser, Claude reasons from the code and tells you which findings it didn't see.
+
+---
+
+## Related Playbooks
+
+- [Fix Layout Shift](/playbooks/fix-layout-shift)
+- [Prototype UI Variants](/playbooks/prototype-ui-variants)
+- [UI Motion and Polish](/playbooks/ui-motion-design-engineering)
+- [Design Engineering Skills (overview)](/playbooks/emil-design-engineering-skills)

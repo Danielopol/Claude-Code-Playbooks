@@ -1,0 +1,90 @@
+---
+title: "Design Slop Cleanup: Seven Passes for AI-Made Screens"
+description: "Clean up a screen that looks AI-made in seven ordered passes: text, type, spacing, colour, icons, real data and motion, then save the rules in DESIGN.md"
+seoHook: "You can tell an AI made it, but \"make it look better\" only gets you a different kind of generic. This playbook gives Claude an order to work in, and the first step is deleting things."
+targetAudience: "product designers, founders building with AI, frontend developers, indie hackers, design agencies"
+exampleUseCase: "\"This dashboard looks AI-made. Clean it up\" → A numbered list of what to delete, resize, realign and recolour, each with its file and line, a short list of choices that need you, and design rules that stop it from happening again"
+category: "creative-design"
+difficulty: "beginner"
+timeToSetup: "5 minutes"
+author: "Hewar (@hewarsaber)"
+sourceUrl: "https://x.com/hewarsaber/status/2133864530132214094"
+tags: ["ui-design", "anti-slop", "design-review", "frontend", "design-system", "product-design"]
+createdAt: "2026-12-30"
+---
+
+## What This Does
+
+Hewar, a creative director, wrote an article about how he cleans up designs made by AI agents. This playbook turns his checks into a routine that Claude can follow on your own screens.
+
+| Pass | What Claude looks for |
+| --- | --- |
+| **1. Text** | Words, labels and symbols the screen doesn't need |
+| **2. Type** | Extra typefaces, too many sizes, headings that are too big |
+| **3. Spacing** | Values that are almost right, loose grouping, mismatched corners |
+| **4. Colour** | Accents with no job, and purple that isn't in your palette |
+| **5. Icons** | Mixed sets, custom drawings, wrong sizes |
+| **6. Data** | Perfect sample data that hides real problems |
+| **7. Motion** | Movement where nothing changes, or none where something does |
+
+Claude shows you what it found and waits for you to choose. Then it can save the rules in `DESIGN.md`, so the next screen starts cleaner.
+
+The checks come from the article. The report format, safety limits and `DESIGN.md` starter are our additions.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Use the folder that holds your website or app.
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in that folder. If you already have a `CLAUDE.md`, add the text to it instead of replacing it.
+
+### Step 3: Start Working
+
+Start Claude Code with `claude`, then ask:
+
+```
+This dashboard looks AI-made. Run the seven passes and show me what you find.
+```
+
+---
+
+## Examples of What to Ask
+
+- "Only do the text pass on the pricing page."
+- "Fix 1, 3 and 4."
+- "Check every spacing value against our scale."
+- "Fill this table with realistic, messy data. Read the schema first."
+- "Write a DESIGN.md from what we fixed today."
+
+---
+
+## Tips & Best Practices
+
+- **Delete before you polish.** It saves you from aligning things that are about to go.
+- **Put your rules in `DESIGN.md`.** It's easier to prevent slop than to remove it.
+- **Try a lighter colour before a bigger size.** It's a quieter way to show what matters less.
+- **Check nested corners.** The outer radius should equal the inner radius plus the padding between them.
+- **Watch for a serif creeping back in.** If your brand uses one only for marketing pages, write that down.
+
+---
+
+## Limitations
+
+- These are one designer's opinions. Lucide icons or a purple brand colour can be the right choice if you made it on purpose.
+- It cleans up a design. It won't give you a brand or a new idea.
+- Claude judges best when it can see the page in a browser. From code alone it can miss things.
+
+---
+
+## Related Playbooks
+
+- [Unslop UI](/playbooks/unslop-ui): scans code for signs of AI design, ranked by how often people complain about them
+- [Redesign Existing Projects](/playbooks/redesign-existing-projects): a longer audit and upgrade checklist
+- [Break Your UI](/playbooks/break-ui-worst-case-data): goes deeper on messy data
+- [Teach Claude Your Design Taste](/playbooks/learn-design-taste): turns your corrections into rules
+- [Taste Copywriting](/playbooks/taste-copywriting): better words for the text you keep

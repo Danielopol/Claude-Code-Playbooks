@@ -1,0 +1,87 @@
+---
+title: "Sonner Toast Guide: Setup, Styling and Fixes"
+description: "A guide to Sonner, the React toast library, from its author: setup, the right toast call for each job, styling, theming and fixes for common problems"
+seoHook: "Your toast fires twice, hides behind the modal, or ignores every Tailwind class you give it. The fix is usually one line, if you know where to look."
+targetAudience: "React developers, Next.js developers, frontend engineers, indie hackers"
+exampleUseCase: "\"My toast shows up twice\" → A check for a second Toaster in the layout and the page, or an effect that runs twice in development, with the one-line fix for whichever it is"
+category: "developer-tools"
+difficulty: "beginner"
+timeToSetup: "5 minutes"
+author: "emilkowalski"
+sourceUrl: "https://github.com/emilkowalski/skills/tree/main/skills/ask-sonner"
+tags: ["react", "sonner", "toast", "notifications", "nextjs", "frontend"]
+createdAt: "2026-12-30"
+---
+
+## What This Does
+
+Sonner is a toast library for React, made by Emil Kowalski. This is his guide to using it, written for coding agents. It covers:
+
+- **Setup:** one Toaster near the root, and `toast()` called from client code
+- **The right call for the job:** plain, success, error, loading, promise and custom toasts
+- **Styling:** from small tweaks up to your own markup
+- **Fixes** for toasts that don't appear, appear twice, lose their styles or ignore dark mode
+- **A reference** of props, types and defaults
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Use a React or Next.js project. If Sonner isn't installed yet, run `npm install sonner`.
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in that folder. If you already have a `CLAUDE.md`, add the text to it instead of replacing it.
+
+### Step 3: Start Working
+
+Start Claude Code with `claude`, then ask:
+
+```
+Show a toast while the file uploads, then turn it into a success or error message.
+```
+
+### Optional: Install the Original Skill
+
+It's part of a free collection (MIT licence). This command lets you choose which skills to add:
+
+```bash
+npx skills@latest add emilkowalski/skills
+```
+
+It fetches the newest version each time, so read a skill before you install it.
+
+---
+
+## Examples of What to Ask
+
+- "Add Sonner to this Next.js app."
+- "My toast is hidden behind the dialog. Why?"
+- "Make toasts follow our dark mode."
+- "Our Tailwind classes do nothing on the toast."
+- "Keep this toast open until the user closes it."
+
+---
+
+## Tips & Best Practices
+
+- **Mount one Toaster only.** Put it in the root layout, never on each page.
+- **`toast()` does nothing on the server.** In a server action, return the result and show the toast in the client code that receives it.
+- **Go to your own markup early.** If you need `!important` on more than a few classes, `toast.custom()` is the better route.
+
+---
+
+## Limitations
+
+- It covers Sonner only, not other toast libraries.
+- Props and defaults can change between versions. Check the [Sonner site](https://sonner.emilkowal.ski) if something doesn't match.
+
+---
+
+## Related Playbooks
+
+- [Pick a UI Library](/playbooks/pick-ui-library)
+- [UI Motion and Polish](/playbooks/ui-motion-design-engineering)
+- [Design Engineering Skills (overview)](/playbooks/emil-design-engineering-skills)

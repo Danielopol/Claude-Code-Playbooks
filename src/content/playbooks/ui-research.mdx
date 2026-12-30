@@ -1,0 +1,84 @@
+---
+title: "UI Research: Learn From the Best Interfaces First"
+description: "Study how good products solve an interface problem, with sources for every finding, and get one recommendation you can build"
+seoHook: "Ask an AI how the best apps do something and it answers from memory, with numbers it never measured. This playbook makes it open the real thing."
+targetAudience: "product designers, UX researchers, frontend engineers, product managers, founders"
+exampleUseCase: "\"What should our command menu show before you type?\" → A recommendation with exact behaviour and values, up to six findings that each say how they're known, what to skip and why, and what couldn't be checked"
+category: "creative-design"
+difficulty: "intermediate"
+timeToSetup: "5 minutes"
+author: "emilkowalski"
+sourceUrl: "https://github.com/emilkowalski/skills/tree/main/skills/ui-research"
+tags: ["ux-research", "ui-design", "competitive-analysis", "product-design", "handoff"]
+createdAt: "2026-12-30"
+---
+
+## What This Does
+
+Claude turns your question into a decision, picks four to six references, and studies each one the same way: states, keyboard, motion, wording and what was left out.
+
+The references include products known for doing this well, one from a different field, one open-source version and the accessibility guidance. Every finding says how it's known: measured, read in source, documented or seen in a screenshot.
+
+You get one recommendation, not a list of options. You can also ask for a handoff: a prompt of under 500 words for another agent.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Use your project's folder, so the advice fits your design and libraries. Claude needs web access, and a browser it can control gives better results.
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in that folder. If you already have a `CLAUDE.md`, add the text to it instead of replacing it.
+
+### Step 3: Start Working
+
+Start Claude Code with `claude`, then ask:
+
+```
+How do the best apps handle an empty search? Recommend one approach for ours.
+```
+
+### Optional: Install the Original Skill
+
+It's part of a free collection (MIT licence). This command lets you choose which skills to add:
+
+```bash
+npx skills@latest add emilkowalski/skills
+```
+
+It fetches the newest version each time, so read a skill before you install it.
+
+---
+
+## Examples of What to Ask
+
+- "Research onboarding checklists before we design ours."
+- "How should our date picker work with a keyboard?"
+- "Good. Make me a handoff for another agent."
+
+---
+
+## Tips & Best Practices
+
+- **Ask a question, not a topic.** "What should it show first?" works better than "research search".
+- **Check the "How I know" column.** Measured beats documented.
+- **Take the reason, not the look.** A detail may not suit a product with different users.
+
+---
+
+## Limitations
+
+- Claude won't sign up, submit forms or pay to see a product, so some screens stay out of reach. It lists those.
+- It's for interface questions, not market or user research.
+
+---
+
+## Related Playbooks
+
+- [Prototype UI Variants](/playbooks/prototype-ui-variants)
+- [Pick a UI Library](/playbooks/pick-ui-library)
+- [Break Your UI](/playbooks/break-ui-worst-case-data)
+- [Design Engineering Skills (overview)](/playbooks/emil-design-engineering-skills)

@@ -1,0 +1,125 @@
+---
+title: "Impeccable: 24 Design Commands for Claude Code"
+description: "A working guide to Impeccable, Paul Bakaus's free design skill. Use commands like critique, audit, bolder, quieter and polish on one part of a page at a time, and check your code for common signs of AI-made design."
+seoHook: "\"Make it look better\" leaves Claude to guess. Impeccable gives you a word for each kind of change, so you can ask for calmer, bolder, clearer or ready to ship, and get a ranked list of what to fix first."
+targetAudience: "frontend developers without a designer, founders polishing a product or landing page, designers who work in code, agencies reviewing AI-built sites, teams that want design checks on pull requests"
+exampleUseCase: "\"/impeccable critique the pricing cards\" → A scored review of that section with the problems ranked by importance. You agree on the fixes, Claude makes them, then audit checks accessibility, speed and phone layout"
+category: "developer-tools"
+difficulty: "intermediate"
+timeToSetup: "10 minutes"
+author: "Paul Bakaus"
+sourceUrl: "https://github.com/pbakaus/impeccable"
+tags: ["frontend", "design", "ui-review", "accessibility", "anti-slop", "redesign", "skill"]
+createdAt: "2026-12-30"
+---
+
+> **Before you install:** a SkillSpector security scan on 30 December 2026 rated this skill "do not install". We read the findings rated high and the flagged network requests, and they looked like false alarms: design instructions, and code that talks only to your own computer. The scan was partial, and we haven't run the skill. It also downloads a ready-made program that we didn't inspect. Read "What It Does on Your Computer" below before you decide.
+
+## What This Does
+
+Impeccable is a free, open-source design skill. It adds one command, `/impeccable`, with 24 smaller commands for specific jobs:
+
+- **Review:** `critique` scores the design and ranks what to fix. `audit` checks accessibility, speed and screen sizes.
+- **Change:** `bolder`, `quieter`, `distill`, `colorize`, `typeset`, `layout`, `animate` and others each make one kind of change.
+- **Finish:** `harden` covers errors and long text, `adapt` covers screen sizes, and `polish` is the last pass before shipping.
+- **Compare:** `live` lets you pick an element in the browser and try different versions of it.
+
+It also has a checker with 63 fixed rules for common signs of AI-made design, such as purple gradients and cards inside cards. The checker needs no AI model.
+
+The template on this page is a working guide, not the skill itself. It helps Claude pick the right command and work in a sensible order. You install the skill separately in Step 2.
+
+---
+
+## Quick Start
+
+### Step 1: Add the template
+
+Click **Download** above and save it as `CLAUDE.md` in your project folder. If you already have a `CLAUDE.md`, add the text to it instead of replacing it.
+
+### Step 2: Install the skill
+
+In your project folder, run:
+
+```bash
+npx impeccable install
+```
+
+It asks whether to add the automatic checks, called hooks. To leave them out, run this instead:
+
+```bash
+npx impeccable install --no-hooks
+```
+
+### Step 3: Set up the project
+
+Restart Claude Code, then type:
+
+```
+/impeccable init
+```
+
+It asks who the product is for and saves your answers in `PRODUCT.md`.
+
+### Step 4: Start with one section
+
+```
+/impeccable critique the pricing cards
+```
+
+---
+
+## What It Does on Your Computer
+
+- **It downloads a program.** The skill runs on an engine from the project's GitHub releases, saved in `~/.impeccable/bin/`. The launcher is written to compare the file with a known fingerprint first.
+- **Hooks run on their own.** If you add them, they run when a session starts, after Claude edits a file and when Claude finishes. They run even if you deny Claude's own commands, so the first edit can start the download.
+- **It goes online.** It checks for updates daily and can fetch design ideas from impeccable.style. Set `IMPECCABLE_OFFLINE=1` to skip these requests.
+- **It asks about usage data.** The author says it asks once before sending anonymous data, and never sends your code or project name. Run `npx impeccable telemetry off` to refuse.
+- **Live mode changes your files.** When you accept a version, it writes the change to your code. Use it only on a local copy.
+
+---
+
+## Examples
+
+| You want | Type |
+|---|---|
+| A review of the sign-up page | `/impeccable critique the sign-up page` |
+| A calmer landing page | `/impeccable quieter the landing page` |
+| Clearer error messages | `/impeccable clarify the checkout errors` |
+| A checkout that survives bad input | `/impeccable harden checkout` |
+| A check with no AI involved | `npx impeccable detect src/` |
+
+---
+
+## Tips & Best Practices
+
+- **Work on one section at a time.** The author says a narrow target gives better results than a whole page.
+- **Review before you change.** Start with `critique`, agree on the fixes, then use the commands that make them.
+- **Record your look first.** `/impeccable document` saves your current style in `DESIGN.md`, so changes stay on brand.
+- **Check the running page too.** Low contrast and tiny text only show up when the page is rendered.
+- **Keep what's yours.** If the checker flags your brand font, you can allow it and note the reason.
+
+---
+
+## Limitations
+
+- It works best on pages that already exist. The author calls new pages the harder job.
+- The checker, live mode and automatic checks are for the web only. The design commands also cover iOS and Android apps.
+- The checker finds known patterns. It can't tell you whether a design suits your customers.
+- `critique` gives an opinion. Test important changes with real users.
+
+---
+
+## Troubleshooting
+
+- **`/impeccable` isn't recognised:** restart Claude Code after installing.
+- **The engine won't download:** check whether your network blocks GitHub releases.
+- **The checks interrupt you:** type `/impeccable hooks off` to turn them off for the project.
+- **Something else is broken:** type `/impeccable doctor`.
+
+---
+
+## Related Playbooks
+
+- [Taste Skill](/playbooks/design-taste-frontend) for building a new website from a brief
+- [Unslop UI](/playbooks/unslop-ui) for removing signs of AI-made design with nothing to install
+- [/jury](/playbooks/jury-website-scorecard) for a second opinion on a finished site

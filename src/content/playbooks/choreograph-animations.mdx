@@ -1,0 +1,90 @@
+---
+title: "Choreograph Animations: Make Several Elements Move as One"
+description: "Decide what leads, what follows and what stays still when several elements animate together, then write a timeline before the code"
+seoHook: "Each element animates smoothly, yet together they feel like a queue. The usual cause is the same delay on everything, and nobody deciding what should stay still."
+targetAudience: "frontend engineers, design engineers, motion designers, React developers, landing page builders"
+exampleUseCase: "\"The hero entrance feels mechanical. Choreograph it\" → A role for each element, a timeline with start times and distances, a list of what no longer moves and why, and the code"
+category: "creative-design"
+difficulty: "advanced"
+timeToSetup: "5 minutes"
+author: "emilkowalski"
+sourceUrl: "https://github.com/emilkowalski/skills/tree/main/skills/choreograph"
+tags: ["animation", "choreography", "stagger", "motion", "react", "css", "ui-design"]
+createdAt: "2026-12-30"
+---
+
+> **Before you install:** an automated security scan rated the original skill "do not install", and the scan was only partial. We read each high-severity finding. One is the skill's own rule telling the agent to ignore instructions hidden in files, which matched two checks. The others say that a recipes file wasn't fully scanned. We think these are false alarms, but a scan or a quick read can't prove a file is safe. The skill is text only, with no scripts. Read it before you use it.
+
+## What This Does
+
+This playbook handles the relationships between animations. Claude gives every element a role:
+
+- **Lead:** the one thing people must notice
+- **Support:** follows, with smaller motion
+- **Decoration:** fades only, or does nothing
+- **Static:** stays still
+
+Then it decides which elements move together, which overlap and which must wait. It writes the timeline before the code, and checks what happens when someone clicks again halfway through. Recipes in CSS and Motion are included.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Work in the repo that holds the interface.
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in that folder. If you already have a `CLAUDE.md`, add the text to it instead of replacing it.
+
+### Step 3: Start Working
+
+Start Claude Code with `claude`, then ask:
+
+```
+The hero entrance feels mechanical. Choreograph it.
+```
+
+### Optional: Install the Original Skill
+
+It's part of a free collection (MIT licence). This command lets you choose which skills to add:
+
+```bash
+npx skills@latest add emilkowalski/skills
+```
+
+It fetches the newest version each time, so read a skill before you install it.
+
+---
+
+## Examples of What to Ask
+
+- "The panel slides in and then the items trickle in. Fix it."
+- "Close the gap as soon as an item is removed."
+- "Next and Back slide the same way. Make them match the direction."
+
+---
+
+## Tips & Best Practices
+
+- **Cut first.** Most groups improve when fewer things move.
+- **Don't stagger menus.** It looks nice once and slows down every use after that.
+- **Avoid equal delays.** Vary the timing by importance.
+- **Record it and step through the frames.** A wave and a queue are easy to tell apart on a recording.
+
+---
+
+## Limitations
+
+- It's for groups. For a single animation, use the UI motion playbook.
+- Values in the recipes are starting points, so tune them by eye.
+
+---
+
+## Related Playbooks
+
+- [UI Motion and Polish](/playbooks/ui-motion-design-engineering)
+- [Improve Animations](/playbooks/improve-animations)
+- [Gesture-Driven UI](/playbooks/gesture-driven-ui)
+- [Design Engineering Skills (overview)](/playbooks/emil-design-engineering-skills)

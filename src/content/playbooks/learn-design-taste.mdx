@@ -1,0 +1,83 @@
+---
+title: "Teach Claude Your Design Taste"
+description: "Turn the design corrections from a working session into rules with reasons, saved in DESIGN.md so the next session starts smarter"
+seoHook: "You told Claude \"a soft shadow, not a border\" on Monday, and again on Wednesday. If a correction isn't written down, you'll make it again."
+targetAudience: "designers working with AI, frontend engineers, design system teams, founders"
+exampleUseCase: "\"We're done for today. Turn my design corrections into rules\" → A table of what you said, the rule it becomes, the reason and where it goes, plus questions about anything unclear. Nothing is saved until you approve it"
+category: "creative-design"
+difficulty: "beginner"
+timeToSetup: "5 minutes"
+author: "emilkowalski"
+sourceUrl: "https://github.com/emilkowalski/skills/tree/main/skills/learn-taste"
+tags: ["design-system", "design-rules", "ui-design", "workflow", "memory"]
+createdAt: "2026-12-30"
+---
+
+## What This Does
+
+Run this at the end of a design session. Claude reads back through the conversation and collects every correction you made, including edits you made to files yourself. For each one it proposes a rule and the reason behind it.
+
+You approve the rules you want. Claude then writes them to `DESIGN.md`, where the next session can read them. If a rule can be checked by a tool, such as a banned colour value, it suggests a lint rule or test instead.
+
+---
+
+## Quick Start
+
+### Step 1: Open Your Project
+
+Use the repo where you've been designing. This works best in the same session, before you clear the conversation.
+
+### Step 2: Download the Template
+
+Click **Download** above and save it as `CLAUDE.md` in that folder. If you already have a `CLAUDE.md`, add the text to it instead of replacing it.
+
+### Step 3: Start Working
+
+Start Claude Code with `claude`, then ask:
+
+```
+Turn my design corrections from this session into rules.
+```
+
+### Optional: Install the Original Skill
+
+It's part of a free collection (MIT licence). This command lets you choose which skills to add:
+
+```bash
+npx skills@latest add emilkowalski/skills
+```
+
+It fetches the newest version each time, so read a skill before you install it.
+
+---
+
+## Examples of What to Ask
+
+- "Write all."
+- "Write 1 and 3. Skip the second."
+- "Prune DESIGN.md: find duplicates and rules that disagree."
+
+---
+
+## Tips & Best Practices
+
+- **Say why when you correct something.** The reason helps Claude apply the rule to new cases.
+- **Check the reasons marked as inferred.** Those are guesses until you confirm them.
+- **Make sure the file gets read.** Add this line to your `CLAUDE.md`: "Before building or changing UI, read DESIGN.md."
+
+---
+
+## Limitations
+
+- It only records your taste. It doesn't add design advice of its own.
+- It skips bugs and one-off content changes.
+- If you ask about earlier sessions, Claude may read saved transcripts on your computer. They can hold private details, so name only the ones you want read.
+
+---
+
+## Related Playbooks
+
+- [UI Motion and Polish](/playbooks/ui-motion-design-engineering)
+- [Design Taste Frontend](/playbooks/design-taste-frontend)
+- [Prototype UI Variants](/playbooks/prototype-ui-variants)
+- [Design Engineering Skills (overview)](/playbooks/emil-design-engineering-skills)

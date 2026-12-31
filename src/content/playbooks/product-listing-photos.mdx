@@ -1,0 +1,99 @@
+---
+title: "Product Listing Photos: Turn One Phone Photo into a Listing Set"
+description: "Claude cuts your product out of a phone photo, places it on pure white for the main picture, then plans up to three pictures of it in use. It checks each one against your original so the listing shows what buyers will receive."
+seoHook: "A dim phone photo can make a good product look cheap, but an AI picture that changes the colour or invents a label can bring returns and complaints. This playbook gets you cleaner listing photos and checks that the product is still yours."
+targetAudience: "Etsy and eBay sellers, Amazon sellers, Shopify shop owners, makers and craft businesses, anyone listing products without a photo studio"
+exampleUseCase: "\"Here is a phone photo of my ceramic dog bowl, make me a listing set, kitchen floor, morning light\" → A main picture on pure white made from the real photo, a plan and prompts for three pictures in use, and a list of colours and markings to compare with the real bowl"
+category: "sales-revenue"
+difficulty: "beginner"
+timeToSetup: "10 minutes"
+author: "Imagera"
+sourceUrl: "https://github.com/alexadams6ix/imagera-skills/tree/main/skills/imagera-product-listing-set"
+sourceNofollow: true
+tags: ["product-photos", "ecommerce", "etsy", "amazon", "shopify", "image-editing"]
+createdAt: "2026-12-31"
+---
+
+> **Disclosure:** this workflow was submitted by someone on the team at Imagera, a paid image service, and is based on their MIT-licensed skill. We rewrote it so you don't need Imagera. We haven't tested their service or the original skill.
+
+## What This Does
+
+You give Claude one sharp photo and say what the product is. Claude then:
+
+1. Checks that the photo is good enough to use.
+2. Cuts the product out and places it on pure white for the **main picture**. This uses your real photo, not an AI drawing of it.
+3. Plans three **pictures in use**: a wide view, one in use and one close up.
+4. Makes those pictures with an image tool you choose, or gives you the prompts or a shot list.
+5. Compares every picture with your original and rejects any that change the product.
+
+---
+
+## Quick Start
+
+### Step 1: Create a project folder
+
+```bash
+mkdir listing-photos && cd listing-photos
+```
+
+Click **Download** above and save the template in that folder as `CLAUDE.md`. Put your product photo in the same folder.
+
+### Step 2: Choose your tools
+
+- **Main picture:** any background remover works. If you have none, Claude can offer `rembg`, a free Python tool that runs on your computer.
+- **Pictures in use:** you need an image tool that accepts a reference photo. Without one, Claude writes prompts for you to paste elsewhere, or a shot list for your phone.
+
+### Step 3: Ask for the set
+
+```
+My shop photos look amateur. Here is bowl.jpg, a ceramic dog bowl with a blue glaze.
+Make me a listing set for Etsy: kitchen floor, morning light.
+The box contains one bowl and nothing else.
+```
+
+---
+
+## Tips & Best Practices
+
+- **Take the photo by a window with the flash off.** Keep the whole product in frame and in focus.
+- **Use a plain background that contrasts with the product.** It makes a cleaner cutout.
+- **Say exactly what is in the box.** Claude uses this to reject pictures that show extras.
+- **Approve one picture in use before paying for the rest.**
+- **Hold the real product next to the screen** and compare colours, markings and proportions.
+
+---
+
+## Using Imagera Instead
+
+The original skill runs on Imagera, where the whole set, including the main picture, is made on their service. It needs an account with paid credits. According to its instructions, it shows the price first and starts only after you agree. The setup steps are on the source page linked above. Their plugin installs more than 100 skills, not only this one.
+
+---
+
+## Limitations
+
+- Glass, clear plastic, fur and very shiny products are hard to cut out. A photo on a white background may work better.
+- Claude can't confirm the exact colour from a photo, so you need to check it.
+- AI pictures can change small details even when told not to. Expect to reject some.
+- A blurred or very small photo can't be rescued. Take a new one.
+
+---
+
+## Troubleshooting
+
+- **There is a grey edge around the product:** ask Claude to tighten the cutout by a pixel or two, or take the photo again on a plainer background.
+- **The background looks white but was rejected:** ask Claude to read the corner pixels. They should be exactly 255, 255, 255.
+- **The product changed in a picture in use:** check that the tool received your photo, not just the text prompt.
+
+---
+
+## Before You Publish
+
+- **Check your marketplace's current rules.** They can limit AI-made pictures or ask you to label AI-made people, including hands.
+- **Online image tools receive your photo.** Don't upload an unreleased product unless you accept the service's terms.
+
+---
+
+## Related Playbooks
+
+- [Amazon Seller](/playbooks/amazon-seller)
+- [Marketing Image Generation](/playbooks/marketing-image-generation)

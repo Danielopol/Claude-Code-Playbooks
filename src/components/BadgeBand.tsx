@@ -59,14 +59,18 @@ export function BadgeBand() {
                   tabIndex={isCopy ? -1 : undefined}
                   className="block"
                 >
-                  <Image
-                    src={badge.src}
-                    alt={badge.alt}
-                    width={badge.width}
-                    height={badge.height}
-                    className="h-10 w-auto max-w-none"
-                    unoptimized
-                  />
+                  {'html' in badge ? (
+                    <span className="block h-10" dangerouslySetInnerHTML={{ __html: badge.html }} />
+                  ) : (
+                    <Image
+                      src={badge.src}
+                      alt={badge.alt}
+                      width={badge.width}
+                      height={badge.height}
+                      className="h-10 w-auto max-w-none"
+                      unoptimized
+                    />
+                  )}
                 </a>
               </li>
             ))}

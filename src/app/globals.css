@@ -238,3 +238,72 @@
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* Footer band of directory badges (src/components/BadgeBand.tsx) */
+.badge-band {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+}
+
+.badge-band-track {
+  display: flex;
+  width: max-content;
+  min-width: 200%;
+  animation: badge-band-scroll var(--badge-band-duration, 30s) linear infinite;
+}
+
+/* Each list is at least as wide as the band, so even a few badges fill it. */
+.badge-band-list {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: space-around;
+  gap: 2rem;
+  padding-inline: 1rem;
+}
+
+.badge-band:hover .badge-band-track {
+  animation-play-state: paused;
+}
+
+@keyframes badge-band-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/*
+ * A still row you can scroll by hand, for visitors who ask for less motion and
+ * while a badge has keyboard focus (it could otherwise be off-screen).
+ */
+@media (prefers-reduced-motion: reduce) {
+  .badge-band {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    mask-image: none;
+  }
+
+  .badge-band-track {
+    min-width: 100%;
+    animation: none;
+  }
+
+  .badge-band-list[aria-hidden] {
+    display: none;
+  }
+}
+
+.badge-band:has(:focus-visible) {
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: none;
+
+  .badge-band-track {
+    min-width: 100%;
+    animation: none;
+  }
+
+  .badge-band-list[aria-hidden] {
+    display: none;
+  }
+}

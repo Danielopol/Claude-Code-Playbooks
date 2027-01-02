@@ -55,7 +55,7 @@ export function BadgeBand() {
                 <a
                   href={badge.href}
                   target="_blank"
-                  rel="noopener"
+                  rel={badge.rel ? `noopener ${badge.rel}` : 'noopener'}
                   tabIndex={isCopy ? -1 : undefined}
                   className="block"
                 >

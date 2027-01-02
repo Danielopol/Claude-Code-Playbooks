@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Home, BookOpen, Phone, Mail, Layers } from 'lucide-react';
 import { PostHogInit } from '@/components/PostHogInit';
+import { BadgeBand } from '@/components/BadgeBand';
 import { Newsletter } from '@/components/Newsletter';
 import { getDirectoryTools } from '@/lib/sponsors';
 import './globals.css';
@@ -181,16 +182,8 @@ function Footer() {
             </div>
           </div>
         </div>
-        <div className="flex justify-center items-center gap-4 pt-6 border-t border-border/50">
-          <a href="https://neeed.directory/products/claude-code-playbooks?utm_source=claude-code-playbooks" target="_blank" rel="noopener">
-            <Image src="https://neeed.directory/badges/neeed-badge-light.svg" alt="Featured on neeed.directory" width={139} height={32} unoptimized />
-          </a>
-          <a href="https://www.foundrlist.com/product/claudecodeplaybooks?utm_source=badge&utm_medium=embed" target="_blank" rel="noopener">
-            <Image src="https://www.foundrlist.com/api/badge/claudecodeplaybooks" alt="Featured on FoundrList" width={150} height={48} unoptimized />
-          </a>
-          <a href="https://www.claudeai.directory/launches/claude-code-playbooks" target="_blank" rel="noopener">
-            <Image src="https://www.claudeai.directory/badge/claude-code-playbooks?theme=dark" alt="Claude Code Playbooks - Listed on Claude AI Directory" width={220} height={54} className="h-12 w-auto" unoptimized />
-          </a>
+        <div className="pt-6 border-t border-border/50">
+          <BadgeBand />
         </div>
       </div>
     </footer>

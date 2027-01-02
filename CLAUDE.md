@@ -80,6 +80,7 @@ npm run deploy     # Manual cf:build + deploy (needs `npx wrangler login`); norm
 - Uses shadcn/ui (new-york style) with components in `src/components/ui/`
 - Tailwind CSS v4 with CSS variables for theming (oklch colors)
 - Custom components: PlaybookCard, CategoryBadge, DifficultyBadge, CopyButton, SearchBar, Newsletter
+- Footer badge band (`src/components/BadgeBand.tsx`): to add a directory badge, add an entry to `src/lib/directory-badges.ts` with the link and image address exactly as in the directory's badge code
 
 ### Path Aliases
 - `@/*` maps to `./src/*` (configured in tsconfig.json)
